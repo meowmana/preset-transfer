@@ -1,10 +1,11 @@
 import { getCurrentCharacterWorldbooks } from '../core/worldbook-api.js';
-import { escapeHtml, getJQuery } from '../core/utils.js';
+import { escapeHtml, getJQuery, getSillyTavernContext } from '../core/utils.js';
 import { worldEntryToPrompt } from '../preset/worldbook-to-prompt.js';
 import { CommonStyles } from '../styles/common-styles.js';
 import { createWorldbookTransferAdapter } from '../transfer/adapters/worldbook-adapter.js';
 import { makeSearchableSelect } from './searchable-select.js';
 import { createWorldbookEditEntryModal } from '../worldbook/edit-modal.js';
+import { countEntryTokens } from '../worldbook/entry-token-counts.js';
 import { bindRangeSelect } from './range-select.js';
 
 const DIALOG_ID = 'pt-wb-stitch-dialog';
@@ -25,6 +26,7 @@ function dialogHtml(names, pinnedNames) {
         <style>
           #preset-transfer-modal.pt-wb-docked { align-items:flex-start !important; padding-top:calc(var(--pt-wb-dock-h, 0px) + 8px) !important; }
           #preset-transfer-modal.pt-wb-docked .transfer-modal-content { max-height:calc(var(--pt-vh, 1vh) * 100 - var(--pt-wb-dock-h, 0px) - 32px) !important; overflow-y:auto !important; }
+          #preset-transfer-modal.pt-wb-docked .entries-side:has(.entry-checkbox:checked) .side-actions { position:sticky; bottom:0; z-index:20; grid-template-columns:repeat(4,1fr) !important; gap:6px; padding:8px 0; background:${opaque(vars.bgColor)}; }
           #${DIALOG_ID}.pt-wb-folded .pt-wb-stitch-panel { height:auto !important; }
           #${DIALOG_ID}.pt-wb-folded .pt-wb-stitch-body { display:none !important; }
           #${DIALOG_ID}:not(.pt-wb-folded) .pt-wb-stitch-mini { display:none; }
@@ -62,7 +64,7 @@ function rowHtml(entry, index) {
       <label style="display:flex;gap:8px;align-items:flex-start;padding:8px 6px;border-bottom:1px solid ${vars.borderColor};cursor:pointer;">
         <input type="checkbox" class="pt-wb-stitch-pick" data-index="${index}" style="margin-top:3px;flex:none;">
         <span style="min-width:0;flex:1;">
-          <span style="display:block;word-break:break-word;">${escapeHtml(title)} <small style="color:${vars.tipColor};">${escapeHtml(tag)}</small>${done}</span>
+          <span style="display:block;word-break:break-word;">${escapeHtml(title)} <small style="color:${vars.tipColor};">${escapeHtml(tag)}</small><small class="pt-wb-stitch-tokens" data-index="${index}" style="color:${vars.tipColor};"></small>${done}</span>
           <small style="display:block;color:${vars.tipColor};word-break:break-word;">${escapeHtml(preview)}</small>
           <button type="button" class="pt-wb-stitch-edit" data-index="${index}" style="margin-top:4px;background:transparent;color:${vars.textColor};border:1px solid ${vars.borderColor};border-radius:6px;padding:2px 10px;box-shadow:none;font-size:.8em;">编辑</button>
         </span>
@@ -98,6 +100,16 @@ export async function openWorldbookStitchDialog(apiInfo) {
     makeSearchableSelect($dialog.find('.pt-wb-stitch-book'), { label: '世界书', dropdownParent: $dialog.find('.pt-wb-stitch-panel') });
     let entries = [];
     let bookName = '';
+    const renderList = () => {
+        const shown = entries;
+        $dialog.find('.pt-wb-stitch-list').html(shown.length ? shown.map(rowHtml).join('') : '这本是空的');
+        countEntryTokens(
+            shown,
+            getSillyTavernContext()?.getTokenCountAsync,
+            (i, tokens) => $dialog.find(`.pt-wb-stitch-tokens[data-index="${i}"]`).text(` · ${tokens} token`),
+            () => shown === entries,
+        );
+    };
 
     const disarm = () => {
         if (window.transferMode?.fromSide === 'worldbook') window.transferMode = null;
@@ -201,7 +213,7 @@ export async function openWorldbookStitchDialog(apiInfo) {
         } catch {
             return;
         }
-        $dialog.find('.pt-wb-stitch-list').html(entries.length ? entries.map(rowHtml).join('') : '这本是空的');
+        renderList();
         for (const i of checked) $dialog.find(`.pt-wb-stitch-pick[data-index="${i}"]`).prop('checked', true);
         for (const i of done) $dialog.find('.pt-wb-stitch-done').eq(i).show();
         updateCount();
@@ -219,7 +231,7 @@ export async function openWorldbookStitchDialog(apiInfo) {
             $list.text('读不出这本: ' + error.message);
             return;
         }
-        $list.html(entries.length ? entries.map(rowHtml).join('') : '这本是空的');
+        renderList();
         updateCount();
     });
 }

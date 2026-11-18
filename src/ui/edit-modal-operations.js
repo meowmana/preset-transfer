@@ -37,7 +37,7 @@ async function deleteSelectedEntries(apiInfo, side) {
         await performDelete(apiInfo, presetName, selectedEntries);
         console.log(`成功删除 ${selectedEntries.length} 个条目`);
 
-        if ($('#auto-close-modal').prop('checked')) {
+        if ($('#auto-close-modal').prop('checked') && !$('#pt-wb-stitch-dialog').length) {
           $('#preset-transfer-modal').remove();
           return;
         }
