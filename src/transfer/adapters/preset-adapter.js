@@ -47,7 +47,7 @@ async function insertEntry(apiInfo, targetPreset, newEntry, insertPosition, auto
 }
 
 // 目标用柏宝箱分组时，把插进来的条目登记进柏宝箱的组：优先点中的组，其次上面那条所在的组。
-function tagBaibaiGroup(presetData, identifiers, { targetGroupId, targetIdentifier } = {}) {
+export function tagBaibaiGroup(presetData, identifiers, { targetGroupId, targetIdentifier } = {}) {
     const store = presetData?.extensions?.baibaiToolkit?.presetPromptGroups;
     if (!store || !Array.isArray(store.groups)) return null;
     if (!store.prompts || typeof store.prompts !== 'object') store.prompts = {};

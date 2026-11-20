@@ -8,6 +8,7 @@ import { getPresetNameForSide } from '../batch/batch-modifications.js';
 import { getActiveTransferAdapter } from '../transfer/transfer-context.js';
 import { getPresetGroupingIdForIdentifier, reassignPresetGroupingMembers, applyGroupingChangesToPresetData } from '../features/entry-grouping.js';
 import { syncNativePromptManagerIfActive } from '../preset/native-sync.js';
+import { tagBaibaiGroup } from '../transfer/adapters/preset-adapter.js';
 // ==================== 新增功能模块 ====================
 
 // QuickCopy模块已移除 - 复制功能已被"在此处新建"功能替代
@@ -343,6 +344,13 @@ async function applyMoveToPosition(apiInfo, presetName, selectedEntries, targetI
       targetGroupId: String(options?.targetGroupId ?? '').trim(),
     },
   });
+
+  if (targetIndex !== 'top' && targetIndex !== 'bottom') {
+    tagBaibaiGroup(presetData, [...selectedIdentifiers], {
+      targetGroupId: options?.targetGroupId,
+      targetIdentifier,
+    });
+  }
 
   await apiInfo.presetManager.savePreset(presetName, presetData, { skipUpdate: true });
   await syncNativePromptManagerIfActive(apiInfo, presetName, presetData);
