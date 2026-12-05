@@ -150,6 +150,42 @@ function readBaibaiStore(presetData) {
   return store;
 }
 
+// 只有本工具分组（成员表）、没有柏宝箱登记的预设：照它搭一份柏宝箱形状的登记表。柏宝箱头回载入这种预设时就是照成员表搭组的
+function storeFromEntryGrouping(presetData) {
+  const list = presetData?.extensions?.entryGrouping;
+  if (!Array.isArray(list)) return null;
+  const groups = [];
+  const prompts = {};
+  for (const g of list) {
+    if (!Array.isArray(g?.memberIdentifiers) || g.id == null) continue;
+    const id = String(g.id);
+    groups.push({ id, name: String(g.name ?? '').trim() });
+    for (const member of g.memberIdentifiers) prompts[member] ??= { groupId: id };
+  }
+  return groups.length ? { groups, prompts } : null;
+}
+
+function readGroupStore(presetData) {
+  const baibai = readBaibaiStore(presetData);
+  return baibai?.groups.length ? baibai : storeFromEntryGrouping(presetData);
+}
+
+function writeBackEntryGrouping(presetData, store, identifiers) {
+  const list = presetData.extensions.entryGrouping;
+  for (const g of store.groups) {
+    if (!list.some(x => String(x?.id ?? '') === g.id)) list.push({ id: g.id, name: g.name, memberIdentifiers: [], mode: 'inclusive' });
+  }
+  for (const identifier of identifiers) {
+    const groupId = store.prompts[identifier]?.groupId;
+    if (!groupId) continue;
+    for (const g of list) {
+      if (!Array.isArray(g?.memberIdentifiers)) continue;
+      g.memberIdentifiers = g.memberIdentifiers.filter(m => m !== identifier);
+      if (String(g.id) === groupId) g.memberIdentifiers.push(identifier);
+    }
+  }
+}
+
 function getBaibaiGroupName(store, identifier) {
   if (!store) return '';
   const groupId = String(store.prompts?.[identifier]?.groupId ?? '');
@@ -158,10 +194,14 @@ function getBaibaiGroupName(store, identifier) {
   return group ? String(group.name ?? '').trim() : '';
 }
 
-// 缝进来的条目登记进柏宝箱的组：先找同名组；源预设里整组都是缝合条目的就照原样建组；否则跟正上方那条（顶上没有就跟正下方那条）
-function tagStitchesIntoBaibaiGroups(targetData, stitchGroups) {
-  const store = readBaibaiStore(targetData);
-  if (!store || stitchGroups.size === 0) return 0;
+// 缝进来的条目进组：先找同名组；源预设里整组都是缝合条目的就照原样建组；否则跟正上方那条（顶上没有就跟正下方那条）
+// 有柏宝箱登记就登记进柏宝箱，没有就进本工具分组的成员表
+function tagStitchesIntoGroups(targetData, stitchGroups) {
+  if (stitchGroups.size === 0) return 0;
+  const found = readBaibaiStore(targetData);
+  const baibai = found?.groups.length ? found : null;
+  const store = baibai ?? storeFromEntryGrouping(targetData);
+  if (!store) return 0;
 
   const groupIdByName = name => String(store.groups.find(g => String(g?.name ?? '').trim() === name)?.id ?? '');
   const groupIdOf = identifier => {
@@ -191,6 +231,7 @@ function tagStitchesIntoBaibaiGroups(targetData, stitchGroups) {
     store.prompts[identifier] = { ...(store.prompts[identifier] || {}), groupId };
     tagged += 1;
   });
+  if (!baibai) writeBackEntryGrouping(targetData, store, stitchGroups.keys());
   return tagged;
 }
 
@@ -222,8 +263,7 @@ function extractStitchPatch(presetData, options = {}) {
   const { includeUninserted = true, anchorWindowSize = 5, compressForSnapshot = false } = options;
 
   const promptMap = buildPromptMapByIdentifier(presetData);
-  const baibaiStore = presetData?.extensions?.baibaiToolkit?.presetPromptGroups;
-  const sourceStore = baibaiStore && Array.isArray(baibaiStore.groups) ? baibaiStore : null;
+  const sourceStore = readGroupStore(presetData);
   const groupsWithOtherEntries = new Set();
   if (sourceStore) {
     for (const [identifier, tag] of Object.entries(sourceStore.prompts ?? {})) {
@@ -561,7 +601,7 @@ function applyStitchPatch(targetData, patch, options = {}) {
     });
   }
 
-  const groupedStitches = tagStitchesIntoBaibaiGroups(targetData, stitchGroups);
+  const groupedStitches = tagStitchesIntoGroups(targetData, stitchGroups);
   const reasoningCarried = carryReasoningBinding(patch.reasoningBinding, targetData);
 
   return {
@@ -575,4 +615,4 @@ function applyStitchPatch(targetData, patch, options = {}) {
   };
 }
 
-export { STITCH_PATCH_SCHEMA_VERSION, extractStitchPatch, applyStitchPatch };
+export { STITCH_PATCH_SCHEMA_VERSION, extractStitchPatch, applyStitchPatch, readGroupStore };

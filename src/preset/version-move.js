@@ -120,6 +120,10 @@ function applyVersionMove(oldData, newData, plan, choices = {}) {
     }
     const groupId = store?.prompts?.[item.targetIdentifier]?.groupId;
     if (groupId) store.prompts[copy.identifier] = { groupId };
+    else if (!store?.groups?.length) {
+      const owner = (newData.extensions?.entryGrouping ?? []).find(g => g?.memberIdentifiers?.includes?.(item.targetIdentifier));
+      if (owner) owner.memberIdentifiers.push(copy.identifier);
+    }
     copied += 1;
   }
 

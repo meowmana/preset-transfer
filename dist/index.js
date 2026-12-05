@@ -1,4 +1,4 @@
-import { SCRIPT_TYPES as na, getScriptsByType as Lb, saveScriptsByType as Gb } from "../../../regex/engine.js";
+import { SCRIPT_TYPES as na, getScriptsByType as Rb, saveScriptsByType as Db } from "../../../regex/engine.js";
 function me(e) {
   if (e === null || typeof e != "object")
     return e;
@@ -31,7 +31,7 @@ function ie() {
 function q() {
   return window.parent && window.parent !== window ? window.parent : window;
 }
-function S() {
+function k() {
   return q().$ ?? window.$;
 }
 function K() {
@@ -64,19 +64,19 @@ function xe() {
   };
   e.__presetTransferViewportCssVarsBound = !0, e.__presetTransferViewportCssVarsHandler = n, n(), e.addEventListener("resize", n, { passive: !0 }), e.addEventListener("orientationchange", n, { passive: !0 });
 }
-function D(e) {
+function G(e) {
   const t = document.createElement("div");
   return t.textContent = e, t.innerHTML;
 }
 function te(e) {
   return String(e ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
 }
-function Rb(e, t) {
+function Wb(e, t) {
   const n = (e || "").split(/(\s+)/), r = (t || "").split(/(\s+)/), o = n.length, i = r.length;
   if (!t || i === 0)
-    return '<span class="diff-highlight">' + D(t || "") + "</span>";
+    return '<span class="diff-highlight">' + G(t || "") + "</span>";
   if (o === 0 || o * i > 25e4)
-    return '<span class="diff-highlight">' + D(t) + "</span>";
+    return '<span class="diff-highlight">' + G(t) + "</span>";
   const s = Array(o + 1);
   for (let d = 0; d <= o; d++)
     s[d] = new Array(i + 1).fill(0);
@@ -92,12 +92,12 @@ function Rb(e, t) {
   for (; c > 0; )
     a.push({ value: r[c - 1], changed: !0 }), c--;
   return a.reverse(), a.map(
-    (d) => d.changed ? '<span class="diff-highlight">' + D(d.value) + "</span>" : D(d.value)
+    (d) => d.changed ? '<span class="diff-highlight">' + G(d.value) + "</span>" : G(d.value)
   ).join("");
 }
 function du(e, t) {
   const n = e || "", r = t || "";
-  if (n === r) return D(r);
+  if (n === r) return G(r);
   const o = n.length, i = r.length;
   let s = 0;
   for (; s < o && s < i && n[s] === r[s]; )
@@ -107,9 +107,9 @@ function du(e, t) {
     a--, l--;
   const c = r.substring(0, s), d = r.substring(l), u = n.substring(s, a), p = r.substring(s, l);
   if (!p)
-    return D(c + d);
-  const f = Rb(u, p);
-  return D(c) + f + D(d);
+    return G(c + d);
+  const f = Wb(u, p);
+  return G(c) + f + G(d);
 }
 function pu(e) {
   return e.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
@@ -137,7 +137,7 @@ function mo(e, t = null) {
     r = Te();
   return r;
 }
-function Db(e, t, n) {
+function Fb(e, t, n) {
   if (!e || !Array.isArray(e))
     return null;
   if (t) {
@@ -147,7 +147,7 @@ function Db(e, t, n) {
   }
   return n ? e.find((r) => r.name === n) : null;
 }
-function Wb(e) {
+function Ub(e) {
   if (!e || !Array.isArray(e))
     return /* @__PURE__ */ new Map();
   const t = /* @__PURE__ */ new Map();
@@ -158,7 +158,7 @@ function Wb(e) {
     }
   }), t;
 }
-function Fb(e, t, n) {
+function Hb(e, t, n) {
   if (!e || e.size === 0)
     return null;
   if (t && e.has(t))
@@ -173,24 +173,24 @@ function Fb(e, t, n) {
 const rc = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
   __proto__: null,
   cloneDeep: me,
-  createIdentifierMap: Wb,
+  createIdentifierMap: Ub,
   debounce: Ve,
   ensureUniqueIdentifier: mo,
   ensureViewportCssVars: xe,
   escapeAttr: te,
-  escapeHtml: D,
+  escapeHtml: G,
   escapeRegExp: pu,
-  findEntryByIdentifierOrName: Db,
-  findEntryFromMap: Fb,
+  findEntryByIdentifierOrName: Fb,
+  findEntryFromMap: Hb,
   generateUUID: Te,
   getCurrentApiInfo: K,
   getDeviceInfo: Le,
-  getJQuery: S,
+  getJQuery: k,
   getParentWindow: q,
   getSillyTavernContext: ie,
   highlightDiff: du
 }, Symbol.toStringTag, { value: "Module" }));
-function Ub() {
+function Vb() {
   return {
     eventOn(e, t) {
       const n = ie(), r = n == null ? void 0 : n.eventSource;
@@ -198,15 +198,15 @@ function Ub() {
     }
   };
 }
-function Hb(e) {
+function Kb(e) {
   var r;
   const t = (e == null ? void 0 : e.mainApi) === "koboldhorde" ? "kobold" : e == null ? void 0 : e.mainApi, n = (r = e == null ? void 0 : e.getPresetManager) == null ? void 0 : r.call(e, t);
   if (!n) throw new Error("无法获取 PresetManager（请确认已在 SillyTavern 主界面运行）");
   return n;
 }
-function Vb() {
+function Yb() {
   var n;
-  const e = ie(), t = Hb(e);
+  const e = ie(), t = Kb(e);
   return ((n = t.getSelectedPresetName) == null ? void 0 : n.call(t)) ?? null;
 }
 function ra() {
@@ -216,35 +216,35 @@ function ra() {
     throw new Error("无法获取 PresetManager（请确认已在 SillyTavern 主界面运行）");
   return n;
 }
-function Pd(e, t) {
+function Ad(e, t) {
   var n;
   return e !== "in_use" ? e : ((n = t.getSelectedPresetName) == null ? void 0 : n.call(t)) || e;
 }
-function Kb(e, ...t) {
+function qb(e, ...t) {
   try {
     if (typeof e == "function") return e(...t);
   } catch (n) {
     console.warn("调用函数失败:", n);
   }
 }
-function Yb() {
+function Xb() {
   return {
     // Preset read: prefer completion preset (includes prompts + prompt_order).
     getPreset(e) {
       var o, i;
-      const t = ra(), n = Pd(e, t), r = (o = t.getCompletionPresetByName) == null ? void 0 : o.call(t, n);
-      return r || Kb((i = t.getPresetSettings) == null ? void 0 : i.bind(t), n);
+      const t = ra(), n = Ad(e, t), r = (o = t.getCompletionPresetByName) == null ? void 0 : o.call(t, n);
+      return r || qb((i = t.getPresetSettings) == null ? void 0 : i.bind(t), n);
     },
     // Preset write: save via PresetManager.
     async replacePreset(e, t) {
-      const n = ra(), r = Pd(e, n);
+      const n = ra(), r = Ad(e, n);
       if (typeof n.savePreset != "function")
         throw new Error("PresetManager.savePreset 不可用");
       return await n.savePreset(r, t), !0;
     },
     // Current preset name: sourced from PresetManager UI state.
     getLoadedPresetName() {
-      return Vb();
+      return Yb();
     },
     // Switch preset: select by option value.
     loadPreset(e) {
@@ -274,7 +274,7 @@ function fu(e) {
   const t = Object.prototype.hasOwnProperty.call(e, "enabled"), n = Object.prototype.hasOwnProperty.call(e, "disabled");
   return t ? e.disabled = !e.enabled : n && (e.enabled = !e.disabled), e;
 }
-function qb(e) {
+function Jb(e) {
   if (Array.isArray(e == null ? void 0 : e.placement)) return [...e.placement];
   const t = (e == null ? void 0 : e.source) ?? {}, n = [];
   return t.user_input && n.push(_r.USER_INPUT), t.ai_output && n.push(_r.AI_OUTPUT), t.slash_command && n.push(_r.SLASH_COMMAND), t.world_info && n.push(_r.WORLD_INFO), t.reasoning && n.push(_r.REASONING), n;
@@ -298,7 +298,7 @@ function gu(e) {
     findRegex: String(r ?? ""),
     replaceString: String(o ?? ""),
     trimStrings: Array.isArray(e.trimStrings) ? e.trimStrings : [],
-    placement: qb(e),
+    placement: Jb(e),
     disabled: Object.prototype.hasOwnProperty.call(e, "enabled") ? !e.enabled : !!(e.disabled ?? !1),
     markdownOnly: !!l,
     promptOnly: !!c,
@@ -310,22 +310,22 @@ function gu(e) {
   };
   return d.enabled = !d.disabled, d.script_name = d.scriptName, d;
 }
-function Xb(e, t) {
+function Qb(e, t) {
   return t === "enabled" ? e.filter((n) => n && n.enabled === !0) : t === "disabled" ? e.filter((n) => n && n.enabled === !1) : e;
 }
-function Ad(e) {
+function Pd(e) {
   return e ? !!(e.characterId !== void 0 && e.characterId !== null && e.characterId !== "" || e.groupId) : !1;
 }
 let Bo = null, zo = null, oa = null;
-function Jb(e) {
+function Zb(e) {
   const t = e ?? ie();
-  return typeof (t == null ? void 0 : t.reloadCurrentChat) != "function" || !Ad(t) ? null : (zo || (zo = new Promise((n) => {
+  return typeof (t == null ? void 0 : t.reloadCurrentChat) != "function" || !Pd(t) ? null : (zo || (zo = new Promise((n) => {
     oa = n;
   })), Bo && clearTimeout(Bo), Bo = setTimeout(async () => {
     const n = oa;
     oa = null, zo = null, Bo = null;
     try {
-      Ad(t) && await t.reloadCurrentChat();
+      Pd(t) && await t.reloadCurrentChat();
     } catch {
     } finally {
       n == null || n(!0);
@@ -334,35 +334,35 @@ function Jb(e) {
 }
 function qo(e = {}) {
   const t = ie(), n = t == null ? void 0 : t.extensionSettings, o = (Array.isArray(n == null ? void 0 : n.regex) ? n.regex : []).map((i) => gu(uu(i))).filter(Boolean).map(fu);
-  return Xb(o, (e == null ? void 0 : e.enable_state) ?? "all");
+  return Qb(o, (e == null ? void 0 : e.enable_state) ?? "all");
 }
-async function Qb(e) {
+async function ey(e) {
   var l, c, d, u, p, f;
   const t = ie(), n = t == null ? void 0 : t.extensionSettings;
   if (!n) throw new Error("无法访问 SillyTavern extensionSettings");
   const r = qo({ enable_state: "all" }), o = (typeof e == "function" ? await e(r) : r) ?? r, s = (Array.isArray(o) ? o : r).map((g) => gu(uu(g))).filter(Boolean).map((g) => {
-    const { enabled: h, script_name: m, ...w } = g;
-    return fu(w), delete w.enabled, delete w.script_name, w;
+    const { enabled: m, script_name: b, ...y } = g;
+    return fu(y), delete y.enabled, delete y.script_name, y;
   });
   if ((() => {
     if (!Array.isArray(n.regex) || n.regex.length !== s.length) return !1;
     for (let g = 0; g < s.length; g++) {
-      const h = n.regex[g], m = s[g];
-      if (!h || !m || String(h.id ?? "") !== String(m.id ?? "") || !!h.disabled != !!m.disabled || String(h.scriptName ?? "") !== String(m.scriptName ?? "") || String(h.findRegex ?? "") !== String(m.findRegex ?? "") || String(h.replaceString ?? "") !== String(m.replaceString ?? "") || !!h.markdownOnly != !!m.markdownOnly || !!h.promptOnly != !!m.promptOnly || !!h.runOnEdit != !!m.runOnEdit || Number(h.substituteRegex ?? 0) !== Number(m.substituteRegex ?? 0) || h.minDepth !== m.minDepth || h.maxDepth !== m.maxDepth || JSON.stringify(h.placement ?? []) !== JSON.stringify(m.placement ?? []) || JSON.stringify(h.trimStrings ?? []) !== JSON.stringify(m.trimStrings ?? [])) return !1;
+      const m = n.regex[g], b = s[g];
+      if (!m || !b || String(m.id ?? "") !== String(b.id ?? "") || !!m.disabled != !!b.disabled || String(m.scriptName ?? "") !== String(b.scriptName ?? "") || String(m.findRegex ?? "") !== String(b.findRegex ?? "") || String(m.replaceString ?? "") !== String(b.replaceString ?? "") || !!m.markdownOnly != !!b.markdownOnly || !!m.promptOnly != !!b.promptOnly || !!m.runOnEdit != !!b.runOnEdit || Number(m.substituteRegex ?? 0) !== Number(b.substituteRegex ?? 0) || m.minDepth !== b.minDepth || m.maxDepth !== b.maxDepth || JSON.stringify(m.placement ?? []) !== JSON.stringify(b.placement ?? []) || JSON.stringify(m.trimStrings ?? []) !== JSON.stringify(b.trimStrings ?? [])) return !1;
     }
     return !0;
   })())
     return qo({ enable_state: "all" });
   if (Array.isArray(n.regex)) {
     const g = new Map(
-      n.regex.filter((m) => m && typeof m == "object" && m.id != null).map((m) => [String(m.id), m])
-    ), h = s.map((m) => {
-      const w = String((m == null ? void 0 : m.id) ?? ""), v = w ? g.get(w) : null;
+      n.regex.filter((b) => b && typeof b == "object" && b.id != null).map((b) => [String(b.id), b])
+    ), m = s.map((b) => {
+      const y = String((b == null ? void 0 : b.id) ?? ""), v = y ? g.get(y) : null;
       return v ? (Object.keys(v).forEach((_) => {
-        Object.prototype.hasOwnProperty.call(m, _) || delete v[_];
-      }), Object.assign(v, m), v) : m;
+        Object.prototype.hasOwnProperty.call(b, _) || delete v[_];
+      }), Object.assign(v, b), v) : b;
     });
-    n.regex.length = 0, n.regex.push(...h);
+    n.regex.length = 0, n.regex.push(...m);
   } else
     n.regex = s;
   try {
@@ -377,26 +377,26 @@ async function Qb(e) {
     (f = t == null ? void 0 : t.saveSettingsDebounced) == null || f.call(t);
   } catch {
   }
-  return Jb(t), qo({ enable_state: "all" });
+  return Zb(t), qo({ enable_state: "all" });
 }
-function Zb() {
+function ty() {
   return {
     getTavernRegexes(e = {}) {
       return ((e == null ? void 0 : e.scope) || "global") !== "global" ? [] : qo(e);
     },
     async updateTavernRegexesWith(e, t = {}) {
-      return ((t == null ? void 0 : t.scope) || "global") !== "global" ? [] : await Qb(e);
+      return ((t == null ? void 0 : t.scope) || "global") !== "global" ? [] : await ey(e);
     }
   };
 }
 const V = (() => {
-  const e = Yb(), t = Zb(), n = Ub();
+  const e = Xb(), t = ty(), n = Vb();
   return { API: {
     ...e,
     ...t,
     ...n
   } };
-})(), ey = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
+})(), ny = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
   __proto__: null,
   PT: V
 }, Symbol.toStringTag, { value: "Module" })), $e = {
@@ -409,7 +409,7 @@ const V = (() => {
   swipe: "Swipe",
   regenerate: "重新生成",
   quiet: "Quiet"
-}, ty = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
+}, ry = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
   __proto__: null,
   NEW_FIELD_DEFAULTS: $e,
   TRIGGER_TYPES: mu,
@@ -459,8 +459,8 @@ const Y = {
     const e = typeof getDeviceInfo == "function" ? getDeviceInfo() : { isMobile: !1, isSmallScreen: !1 }, { isMobile: t, isSmallScreen: n } = e, r = localStorage.getItem("preset-transfer-font-size");
     let o = 16;
     try {
-      const O = window.parent && window.parent !== window ? window.parent : window, B = O.getComputedStyle(O.document.body).fontSize, T = parseInt(B, 10);
-      !Number.isNaN(T) && T > 8 && T < 40 && (o = T);
+      const O = window.parent && window.parent !== window ? window.parent : window, z = O.getComputedStyle(O.document.body).fontSize, M = parseInt(z, 10);
+      !Number.isNaN(M) && M > 8 && M < 40 && (o = M);
     } catch {
     }
     const i = r || String(o), s = String(o);
@@ -479,19 +479,19 @@ const Y = {
       Math.abs(O - c) < 60 && (u = d ? "#f9fafb" : "#111827", p = Oo(u));
     } else
       u = d ? "#f9fafb" : "#111827", p = Oo(u);
-    const f = u, g = d ? 0.82 : 0.9, h = d ? 0.76 : 0.85, m = d ? 0.62 : 0.75, w = tn(l, g), v = tn(l, h), _ = tn(l, m), P = tn(l, d ? 0.55 : 0.25), x = tn(p || l, d ? 0.65 : 0.55), y = d ? 0.5 : 0.35, k = d ? 0.4 : 0.28, I = tn(l, y), M = tn(l, k);
+    const f = u, g = d ? 0.82 : 0.9, m = d ? 0.76 : 0.85, b = d ? 0.62 : 0.75, y = tn(l, g), v = tn(l, m), _ = tn(l, b), A = tn(l, d ? 0.55 : 0.25), w = tn(p || l, d ? 0.65 : 0.55), x = d ? 0.5 : 0.35, C = d ? 0.4 : 0.28, I = tn(l, x), T = tn(l, C);
     return {
       // Theme colors
-      bgColor: w,
+      bgColor: y,
       textColor: f,
-      borderColor: P,
+      borderColor: A,
       inputBg: _,
-      inputBorder: P,
+      inputBorder: A,
       sectionBg: v,
       subBg: _,
-      tipColor: x,
+      tipColor: w,
       accentColor: I,
-      accentMutedColor: M,
+      accentMutedColor: T,
       dangerColor: I,
       // Font sizes
       fontSize: `${i}px`,
@@ -927,7 +927,7 @@ function Ua(e) {
     } catch (d) {
       console.warn("从预设管理器获取预设名称失败:", d);
     }
-  const n = S(), o = n(e === "left" ? "#left-preset" : "#right-preset");
+  const n = k(), o = n(e === "left" ? "#left-preset" : "#right-preset");
   if (!t) {
     E.error(
       `无法获取当前预设名称，请确保已选择预设。
@@ -997,7 +997,7 @@ function rr(e, t = "default") {
     }
   }), o;
 }
-function ny(e, t, n) {
+function oy(e, t, n) {
   if (!e || !t)
     return [];
   const r = lt(e), o = lt(t), i = new Set(r.map((a) => a.name)), s = new Set(o.map((a) => a.name));
@@ -1015,14 +1015,14 @@ async function ys(e, t) {
 }
 const ho = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
   __proto__: null,
-  getNewEntries: ny,
+  getNewEntries: oy,
   getOrderedPromptEntries: rr,
   getPresetDataFromManager: ee,
   getPromptEntries: lt,
   setCurrentPreset: Ua,
   switchToPreset: ys
 }, Symbol.toStringTag, { value: "Module" }));
-function ry(e) {
+function iy(e) {
   return e.hasOwnProperty("injection_order") || e.hasOwnProperty("injection_trigger");
 }
 function wu(e) {
@@ -1064,7 +1064,7 @@ function Su(e, t = {}) {
     injection_trigger: t.triggers ? [...t.triggers] : [...$e.injection_trigger]
   };
 }
-function oy(e) {
+function sy(e) {
   return e.slice().sort((t, n) => {
     const r = t.injection_order ?? $e.injection_order, o = n.injection_order ?? $e.injection_order;
     return r - o;
@@ -1085,8 +1085,8 @@ const _u = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
   ensureAllEntriesHaveNewFields: ku,
   ensureNewVersionFields: ct,
   extractNewVersionFields: wu,
-  hasNewVersionFields: ry,
-  sortEntriesByOrder: oy,
+  hasNewVersionFields: iy,
+  sortEntriesByOrder: sy,
   transferEntryWithNewFields: xu
 }, Symbol.toStringTag, { value: "Module" })), vt = "pt_meta", to = "presetTransfer", Cu = 1, ws = "stitch";
 function Xo(e) {
@@ -1120,7 +1120,7 @@ function Je(e) {
   const t = Oi(e);
   return !!(t && t.kind === ws && Lt(e));
 }
-function Pu(e, t = {}) {
+function Au(e, t = {}) {
   const { now: n = (/* @__PURE__ */ new Date()).toISOString() } = t;
   if (Lt(e)) return e;
   const o = {
@@ -1140,7 +1140,7 @@ function Ha(e, t = {}) {
     createdAt: n
   });
 }
-function Au(e, t = "default") {
+function Pu(e, t = "default") {
   var n;
   try {
     const r = K();
@@ -1195,17 +1195,17 @@ function vs(e) {
     ]
   }, e.prompt_order.push(n)), n;
 }
-const iy = "=== 条目: ", sy = " ===";
-function ay(e) {
+const ay = "=== 条目: ", ly = " ===";
+function cy(e) {
   return !Array.isArray(e) || e.length === 0 ? "" : e.map((t) => {
     const r = String((t == null ? void 0 : t.name) ?? "").trim() || "未命名条目", o = String((t == null ? void 0 : t.content) ?? "");
-    return `${iy}${r}${sy}
+    return `${ay}${r}${ly}
 ${o}`;
   }).join(`
 
 `);
 }
-function ly(e) {
+function dy(e) {
   if (!e || typeof e != "string")
     return [];
   const t = e.split(/\r?\n/), n = /^(?:={2,}\s*(?:条目|Entry)\s*[:：]\s*(.*?)\s*={2,}|#{2,4}\s*(?:条目|Entry)\s*[:：]\s*(.*?))$/i, r = /^={2,}\s*(.*?)\s*={2,}$/, i = t.some((c) => n.test(c.trim())) ? n : r, s = [];
@@ -1229,10 +1229,10 @@ function Td(e) {
   return t > n ? "" : e.slice(t, n + 1).join(`
 `);
 }
-function cy(e, t) {
+function py(e, t) {
   if (!Array.isArray(e) || e.length === 0 || !t || typeof t != "string" || !t.trim())
     return e;
-  const n = ly(t);
+  const n = dy(t);
   if (n.length === 0)
     return e;
   const r = me(e), o = /* @__PURE__ */ new Set(), i = /* @__PURE__ */ new Set();
@@ -1275,9 +1275,9 @@ const Eu = {
   },
   // 显示批量编辑对话框
   showBatchEditDialog(e, t) {
-    const n = S(), r = Y.getVars();
+    const n = k(), r = Y.getVars();
     xe(), n("#batch-edit-modal").remove();
-    const o = ay(e), i = `
+    const o = cy(e), i = `
       <div id="batch-edit-modal" style="--pt-font-size: ${r.fontSize}; position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; height: 100dvh; height: calc(var(--pt-vh, 1vh) * 100); background: rgba(0, 0, 0, 0.5); backdrop-filter: blur(8px); z-index: 10002; display: flex; align-items: center; justify-content: center; padding: ${r.margin}; padding-top: calc(${r.margin} + env(safe-area-inset-top)); padding-bottom: calc(${r.margin} + env(safe-area-inset-bottom));">
         <div style="background: ${r.bgColor}; border-radius: ${r.borderRadius}; padding: ${r.padding}; max-width: 600px; width: 100%; max-height: ${r.maxHeight}; max-height: 80dvh; max-height: calc(var(--pt-vh, 1vh) * 80); overflow-y: auto; color: ${r.textColor}; box-shadow: 0 20px 40px rgba(0,0,0,0.1);">
           <div style="text-align: center; margin-bottom: ${r.margin}; padding-bottom: ${r.paddingSmall}; border-bottom: 1px solid ${r.borderColor};">
@@ -1344,12 +1344,12 @@ const Eu = {
   // 应用批量修改
   applyBatchModifications(e, t) {
     let n = [...e];
-    return t != null && t.textBlock && (n = cy(n, t.textBlock)), t != null && t.findText && (t == null ? void 0 : t.replaceText) !== void 0 && (n = this.findReplace(n, t.findText, t.replaceText)), t != null && t.renamePattern && (n = this.batchRename(n, t.renamePattern)), n;
+    return t != null && t.textBlock && (n = py(n, t.textBlock)), t != null && t.findText && (t == null ? void 0 : t.replaceText) !== void 0 && (n = this.findReplace(n, t.findText, t.replaceText)), t != null && t.renamePattern && (n = this.batchRename(n, t.renamePattern)), n;
   }
 }, Tu = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
   __proto__: null,
   BatchEditor: Eu
-}, Symbol.toStringTag, { value: "Module" })), Va = 100001, dy = [
+}, Symbol.toStringTag, { value: "Module" })), Va = 100001, uy = [
   { identifier: "main", enabled: !0 },
   { identifier: "worldInfoBefore", enabled: !0 },
   { identifier: "personaDescription", enabled: !0 },
@@ -1372,10 +1372,10 @@ function Mu(e) {
   );
   return t || (t = {
     character_id: Va,
-    order: dy.map((n) => ({ ...n }))
+    order: uy.map((n) => ({ ...n }))
   }, e.prompt_order.push(t)), Array.isArray(t.order) || (t.order = []), t;
 }
-function py(e, t, n) {
+function fy(e, t, n) {
   if (!e || !Array.isArray(e.prompts))
     throw new Error("目标预设数据无效或缺少 prompts 数组");
   const r = e.prompts.findIndex(
@@ -1392,7 +1392,7 @@ function py(e, t, n) {
     updatedPrompt: e.prompts[r]
   };
 }
-function uy(e, t, n, r, o = {}) {
+function gy(e, t, n, r, o = {}) {
   if (!e) throw new Error("无法获取目标预设数据");
   Array.isArray(e.prompts) || (e.prompts = []);
   const i = Mu(e), s = {
@@ -1405,7 +1405,7 @@ function uy(e, t, n, r, o = {}) {
     marker: !!t.marker
   };
   delete s.isNewEntry;
-  const a = Pu(s);
+  const a = Au(s);
   e.prompts.push(a);
   const l = { identifier: a.identifier, enabled: !!r };
   let c = String((o == null ? void 0 : o.targetIdentifier) ?? "").trim() || null;
@@ -1430,32 +1430,32 @@ function uy(e, t, n, r, o = {}) {
     resolvedTargetIdentifier: c
   };
 }
-function fy(e, t, n, r, o = {}) {
+function my(e, t, n, r, o = {}) {
   if (!e) throw new Error("无法获取目标预设数据");
   Array.isArray(e.prompts) || (e.prompts = []);
   const i = Mu(e), s = new Map(e.prompts.map((p, f) => [p.name, f])), a = [], l = /* @__PURE__ */ new Map();
   let c = String((o == null ? void 0 : o.targetIdentifier) ?? "").trim() || null;
   const d = Array.isArray(o == null ? void 0 : o.referencePromptList) ? o.referencePromptList : null;
   if ($u(t).forEach((p, f) => {
-    var h;
-    const g = String(((h = t == null ? void 0 : t[f]) == null ? void 0 : h.identifier) ?? (p == null ? void 0 : p.identifier) ?? "").trim();
+    var m;
+    const g = String(((m = t == null ? void 0 : t[f]) == null ? void 0 : m.identifier) ?? (p == null ? void 0 : p.identifier) ?? "").trim();
     if (s.has(p.name)) {
-      const m = s.get(p.name), w = e.prompts[m].identifier;
-      e.prompts[m] = {
-        ...e.prompts[m],
+      const b = s.get(p.name), y = e.prompts[b].identifier;
+      e.prompts[b] = {
+        ...e.prompts[b],
         ...p,
-        identifier: w,
+        identifier: y,
         injection_order: p.injection_order ?? $e.injection_order,
         injection_trigger: Array.isArray(p.injection_trigger) ? [...p.injection_trigger] : [...$e.injection_trigger]
-      }, i.order.find((_) => _.identifier === w) || a.push({ identifier: w, enabled: !!r }), g && l.set(g, w);
+      }, i.order.find((_) => _.identifier === y) || a.push({ identifier: y, enabled: !!r }), g && l.set(g, y);
     } else {
-      const m = {
+      const b = {
         ...p,
         identifier: mo(e, p.identifier || Te()),
         injection_order: p.injection_order ?? $e.injection_order,
         injection_trigger: Array.isArray(p.injection_trigger) ? [...p.injection_trigger] : [...$e.injection_trigger]
-      }, w = Pu(m);
-      e.prompts.push(w), a.push({ identifier: w.identifier, enabled: !!r }), g && l.set(g, w.identifier);
+      }, y = Au(b);
+      e.prompts.push(y), a.push({ identifier: y.identifier, enabled: !!r }), g && l.set(g, y.identifier);
     }
   }), a.length > 0)
     if (n === "top")
@@ -1465,7 +1465,7 @@ function fy(e, t, n, r, o = {}) {
       if (d && p >= 0 && p < d.length) {
         const f = d[p];
         c = String((f == null ? void 0 : f.identifier) ?? "").trim() || null;
-        const g = i.order.findIndex((h) => h.identifier === f.identifier);
+        const g = i.order.findIndex((m) => m.identifier === f.identifier);
         g !== -1 ? i.order.splice(g + 1, 0, ...a) : i.order.push(...a);
       } else
         i.order.push(...a);
@@ -1478,7 +1478,7 @@ function fy(e, t, n, r, o = {}) {
     resolvedTargetIdentifier: c
   };
 }
-function gy(e, t) {
+function hy(e, t) {
   if (!e) throw new Error("无法获取源预设数据");
   Array.isArray(e.prompts) || (e.prompts = []), Array.isArray(e.prompt_order) || (e.prompt_order = []);
   const n = Va;
@@ -1492,7 +1492,7 @@ function gy(e, t) {
     deletedCount: a
   };
 }
-function my(e, t) {
+function by(e, t) {
   if (!e || !Array.isArray(e.prompts))
     throw new Error("预设数据无效或缺少 prompts 数组");
   if (!Array.isArray(t) || t.length === 0)
@@ -1507,7 +1507,7 @@ function my(e, t) {
     }, n++);
   }), { presetData: e, updatedCount: n };
 }
-function hy(e, t) {
+function yy(e, t) {
   var r, o, i, s, a;
   if (!e) return !1;
   const n = String(e).trim().toLowerCase();
@@ -1524,7 +1524,7 @@ function hy(e, t) {
   } catch {
   }
   try {
-    const c = S()("#settings_preset_openai option:selected").text();
+    const c = k()("#settings_preset_openai option:selected").text();
     if (c && c.trim().toLowerCase() === n)
       return !0;
   } catch {
@@ -1537,7 +1537,7 @@ function hy(e, t) {
   }
   return !1;
 }
-async function by(e) {
+async function wy(e) {
   var t, n, r, o;
   try {
     const i = (n = (t = globalThis.SillyTavern) == null ? void 0 : t.getContext) == null ? void 0 : n.call(t), s = (r = i == null ? void 0 : i.eventTypes) == null ? void 0 : r.OAI_PRESET_IMPORT_READY;
@@ -1546,78 +1546,78 @@ async function by(e) {
   } catch {
   }
 }
-async function Pt(e, t, n = null) {
-  var r, o, i, s, a, l, c, d, u, p, f, g, h, m, w, v, _;
+async function At(e, t, n = null) {
+  var r, o, i, s, a, l, c, d, u, p, f, g, m, b, y, v, _;
   try {
     if (!t) return !1;
-    let A = n;
-    if (!A && ((r = e == null ? void 0 : e.presetManager) != null && r.getCompletionPresetByName) && (A = e.presetManager.getCompletionPresetByName(t)), !A)
+    let P = n;
+    if (!P && ((r = e == null ? void 0 : e.presetManager) != null && r.getCompletionPresetByName) && (P = e.presetManager.getCompletionPresetByName(t)), !P)
       try {
-        A = (i = (o = V.API).getPreset) == null ? void 0 : i.call(o, t);
+        P = (i = (o = V.API).getPreset) == null ? void 0 : i.call(o, t);
       } catch {
       }
-    if ((s = e == null ? void 0 : e.presetManager) != null && s.getPresetList && A)
+    if ((s = e == null ? void 0 : e.presetManager) != null && s.getPresetList && P)
       try {
-        const { presets: x, preset_names: y } = e.presetManager.getPresetList();
-        if (x) {
-          if (Array.isArray(y)) {
-            const k = y.indexOf(t);
-            k !== -1 && (x[k] = A);
-          } else if (y && typeof y == "object") {
-            const k = y[t];
-            k !== void 0 && (x[k] = A);
+        const { presets: w, preset_names: x } = e.presetManager.getPresetList();
+        if (w) {
+          if (Array.isArray(x)) {
+            const C = x.indexOf(t);
+            C !== -1 && (w[C] = P);
+          } else if (x && typeof x == "object") {
+            const C = x[t];
+            C !== void 0 && (w[C] = P);
           }
         }
-      } catch (x) {
-        console.warn("[preset-transfer] Failed to sync preset cache:", x);
+      } catch (w) {
+        console.warn("[preset-transfer] Failed to sync preset cache:", w);
       }
-    if (!hy(t, e) || !A) return !1;
-    let P = null;
+    if (!yy(t, e) || !P) return !1;
+    let A = null;
     try {
-      P = await import("/scripts/openai.js");
+      A = await import("/scripts/openai.js");
     } catch {
     }
-    const C = (P == null ? void 0 : P.oai_settings) || ((c = (l = (a = e == null ? void 0 : e.presetManager) == null ? void 0 : a.getPresetList) == null ? void 0 : l.call(a)) == null ? void 0 : c.settings) || ((d = e == null ? void 0 : e.context) == null ? void 0 : d.chatCompletionSettings);
-    C && (Array.isArray(A.prompts) && (C.prompts = structuredClone(A.prompts)), Array.isArray(A.prompt_order) && (C.prompt_order = structuredClone(A.prompt_order)), A.extensions && (C.extensions = structuredClone(A.extensions))), await by(t);
-    const b = P == null ? void 0 : P.promptManager;
-    if (b) {
-      b.serviceSettings && (Array.isArray(A.prompts) && (b.serviceSettings.prompts = (C == null ? void 0 : C.prompts) ?? structuredClone(A.prompts)), Array.isArray(A.prompt_order) && (b.serviceSettings.prompt_order = (C == null ? void 0 : C.prompt_order) ?? structuredClone(A.prompt_order)), A.extensions && (b.serviceSettings.extensions = (C == null ? void 0 : C.extensions) ?? structuredClone(A.extensions)));
+    const S = (A == null ? void 0 : A.oai_settings) || ((c = (l = (a = e == null ? void 0 : e.presetManager) == null ? void 0 : a.getPresetList) == null ? void 0 : l.call(a)) == null ? void 0 : c.settings) || ((d = e == null ? void 0 : e.context) == null ? void 0 : d.chatCompletionSettings);
+    S && (Array.isArray(P.prompts) && (S.prompts = structuredClone(P.prompts)), Array.isArray(P.prompt_order) && (S.prompt_order = structuredClone(P.prompt_order)), P.extensions && (S.extensions = structuredClone(P.extensions))), await wy(t);
+    const h = A == null ? void 0 : A.promptManager;
+    if (h) {
+      h.serviceSettings && (Array.isArray(P.prompts) && (h.serviceSettings.prompts = (S == null ? void 0 : S.prompts) ?? structuredClone(P.prompts)), Array.isArray(P.prompt_order) && (h.serviceSettings.prompt_order = (S == null ? void 0 : S.prompt_order) ?? structuredClone(P.prompt_order)), P.extensions && (h.serviceSettings.extensions = (S == null ? void 0 : S.extensions) ?? structuredClone(P.extensions)));
       try {
-        const x = (u = b.getPromptById) == null ? void 0 : u.call(b, "main");
-        x && ((p = b.updateQuickEdit) == null || p.call(b, "main", x));
-        const y = (f = b.getPromptById) == null ? void 0 : f.call(b, "nsfw");
-        y && ((g = b.updateQuickEdit) == null || g.call(b, "nsfw", y));
-        const k = (h = b.getPromptById) == null ? void 0 : h.call(b, "jailbreak");
-        k && ((m = b.updateQuickEdit) == null || m.call(b, "jailbreak", k));
+        const w = (u = h.getPromptById) == null ? void 0 : u.call(h, "main");
+        w && ((p = h.updateQuickEdit) == null || p.call(h, "main", w));
+        const x = (f = h.getPromptById) == null ? void 0 : f.call(h, "nsfw");
+        x && ((g = h.updateQuickEdit) == null || g.call(h, "nsfw", x));
+        const C = (m = h.getPromptById) == null ? void 0 : m.call(h, "jailbreak");
+        C && ((b = h.updateQuickEdit) == null || b.call(h, "jailbreak", C));
       } catch {
       }
       try {
-        (v = (w = b.tokenHandler) == null ? void 0 : w.clear) == null || v.call(w);
+        (v = (y = h.tokenHandler) == null ? void 0 : y.clear) == null || v.call(y);
       } catch {
       }
       try {
-        (_ = b.render) == null || _.call(b, !1);
-      } catch (x) {
-        console.warn("[preset-transfer] pm.render failed:", x);
+        (_ = h.render) == null || _.call(h, !1);
+      } catch (w) {
+        console.warn("[preset-transfer] pm.render failed:", w);
       }
     }
     try {
-      const { scheduleApplyGrouping: x } = await Promise.resolve().then(() => Fs);
-      x == null || x(0);
+      const { scheduleApplyGrouping: w } = await Promise.resolve().then(() => Fs);
+      w == null || w(0);
     } catch {
     }
     try {
-      const { updateNativeEntryStatesPanel: x } = await Promise.resolve().then(() => rd);
-      x == null || x(t);
+      const { updateNativeEntryStatesPanel: w } = await Promise.resolve().then(() => rd);
+      w == null || w(t);
     } catch {
     }
     return !0;
-  } catch (A) {
-    return console.warn("[preset-transfer] syncNativePromptManagerIfActive error:", A), !1;
+  } catch (P) {
+    return console.warn("[preset-transfer] syncNativePromptManagerIfActive error:", P), !1;
   }
 }
-function yy(e) {
-  const t = S(), n = [];
+function vy(e) {
+  const t = k(), n = [];
   return t(`#${e}-entries-list .entry-checkbox:checked`).each(function() {
     const r = t(this).closest(".entry-item"), o = parseInt(r.data("index")), i = r.attr("data-identifier");
     let s;
@@ -1627,25 +1627,25 @@ function yy(e) {
   }), n;
 }
 function En(e) {
-  const t = S();
+  const t = k();
   return e === "left" ? t("#left-preset").val() : e === "right" ? t("#right-preset").val() : e === "single" ? window.singlePresetName || t("#left-preset").val() || t("#right-preset").val() : null;
 }
-async function wy(e, t, n, r) {
+async function xy(e, t, n, r) {
   try {
     const o = En(e);
     if (!o)
       return E.warning("无法确定目标预设"), !1;
     const i = Eu.applyBatchModifications(t, n), s = ee(r, o);
-    return my(s, i), await r.presetManager.savePreset(o, s, { skipUpdate: !0 }), await Pt(r, o, s), E.success(`已对 ${t.length} 个条目应用批量修改`), ve(r, e), !0;
+    return by(s, i), await r.presetManager.savePreset(o, s, { skipUpdate: !0 }), await At(r, o, s), E.success(`已对 ${t.length} 个条目应用批量修改`), ve(r, e), !0;
   } catch (o) {
     return console.error("批量修改失败:", o), E.error("批量修改失败: " + o.message), !1;
   }
 }
 const Bu = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
   __proto__: null,
-  applyBatchModificationsToSide: wy,
+  applyBatchModificationsToSide: xy,
   getPresetNameForSide: En,
-  getSelectedEntriesForSide: yy
+  getSelectedEntriesForSide: vy
 }, Symbol.toStringTag, { value: "Module" })), $n = "分组", de = "inclusive", Cr = /* @__PURE__ */ new Map();
 function or() {
   var e;
@@ -1667,7 +1667,7 @@ function no(e) {
 function Ie(e) {
   return (e == null ? void 0 : e.name) || (e == null ? void 0 : e.groupName) || $n;
 }
-function vy(e) {
+function $y(e) {
   if (!no(e)) return "";
   if (ic(e))
     return [
@@ -1710,7 +1710,7 @@ function vy(e) {
     JSON.stringify(e)
   ].join("");
 }
-function xy(e) {
+function Sy(e) {
   let t = 0;
   const n = String(e ?? "");
   for (let r = 0; r < n.length; r += 1)
@@ -1719,7 +1719,7 @@ function xy(e) {
 }
 function Ue(e) {
   const t = typeof (e == null ? void 0 : e.id) == "string" ? e.id.trim() : "";
-  return t || `pt-eg-legacy-${xy(vy(e))}`;
+  return t || `pt-eg-legacy-${Sy($y(e))}`;
 }
 function oe(e) {
   const t = [], n = /* @__PURE__ */ new Set();
@@ -1748,7 +1748,7 @@ function ro(e, t, n) {
 function Ka(e, t, n) {
   return Array.isArray(e) ? oe(e) : ro(e, t, n);
 }
-function $y(e, t) {
+function ky(e, t) {
   if (!no(e)) return null;
   if (ic(e)) {
     const o = oe(e.memberIdentifiers ?? e.memberIds ?? e.members);
@@ -1805,7 +1805,7 @@ function $y(e, t) {
     endIdentifier: typeof (e == null ? void 0 : e.endIdentifier) == "string" ? e.endIdentifier : null
   } : null;
 }
-function Sy(e, t) {
+function _y(e, t) {
   if (!no(e)) return null;
   if (ic(e)) {
     const s = oe(e.memberIdentifiers ?? e.memberIds ?? e.members);
@@ -1862,7 +1862,7 @@ function Sy(e, t) {
   } : null;
 }
 function Ge(e, t) {
-  return bo(e).map((n) => Sy(n, t)).filter(Boolean);
+  return bo(e).map((n) => _y(n, t)).filter(Boolean);
 }
 function yo(e, t, n) {
   var r, o, i;
@@ -1878,7 +1878,7 @@ function yo(e, t, n) {
     console.warn("同步当前预设分组扩展数据失败:", s);
   }
 }
-function ky(e, t) {
+function Cy(e, t) {
   const n = String(e ?? "").trim();
   if (!n || !Array.isArray(t) || t.length === 0) return;
   const r = `${n}${JSON.stringify(t)}`;
@@ -1970,8 +1970,8 @@ function ju(e, t, n, r) {
       continue;
     }
     if (c < 0 || r != null && r.has(f)) continue;
-    const g = n ? !n.has(f) : !1, h = s[p] === c;
-    !g && !h || (l.has(c) || l.set(c, []), l.get(c).push(f));
+    const g = n ? !n.has(f) : !1, m = s[p] === c;
+    !g && !m || (l.has(c) || l.set(c, []), l.get(c).push(f));
   }
   if (l.size === 0) return { groupings: e, absorbed: [] };
   const d = [];
@@ -2007,15 +2007,15 @@ function Gu(e, t, n, r = {}) {
   ).trim() : "", c = a ? s : l, d = [];
   for (const p of e) {
     const f = oe(p == null ? void 0 : p.memberIdentifiers), g = new Set(f);
-    for (const m of o)
-      g.delete(m);
+    for (const b of o)
+      g.delete(b);
     if (c && String((p == null ? void 0 : p.id) ?? "").trim() === c)
-      for (const m of o)
-        g.add(m);
-    const h = Sn(Array.from(g), n);
-    h.length !== 0 && d.push({
+      for (const b of o)
+        g.add(b);
+    const m = Sn(Array.from(g), n);
+    m.length !== 0 && d.push({
       ...p,
-      memberIdentifiers: h
+      memberIdentifiers: m
     });
   }
   return d;
@@ -2059,37 +2059,37 @@ async function Du(e, t, n, r = {}) {
     if (!i || s.length === 0) return !1;
     const a = String((r == null ? void 0 : r.targetIdentifier) ?? "").trim(), l = String((r == null ? void 0 : r.targetGroupId) ?? "").trim(), c = Ge(It(i, n), n);
     if (c.length === 0) return !1;
-    const d = l ? c.some((m) => String((m == null ? void 0 : m.id) ?? "").trim() === l) : !1, u = a ? String(
-      ((o = c.find((m) => oe(m == null ? void 0 : m.memberIdentifiers).includes(a))) == null ? void 0 : o.id) ?? ""
+    const d = l ? c.some((b) => String((b == null ? void 0 : b.id) ?? "").trim() === l) : !1, u = a ? String(
+      ((o = c.find((b) => oe(b == null ? void 0 : b.memberIdentifiers).includes(a))) == null ? void 0 : o.id) ?? ""
     ).trim() : "", p = d ? l : u, f = Ou(i);
-    for (const m of s)
-      p ? f.loose.delete(m) : f.loose.add(m);
+    for (const b of s)
+      p ? f.loose.delete(b) : f.loose.add(b);
     Nu(i, f.seen, f.loose);
     let g = !1;
-    const h = [];
-    for (const m of c) {
-      const w = oe(m == null ? void 0 : m.memberIdentifiers), v = new Set(w);
-      for (const A of s)
-        v.delete(A);
-      if (p && String((m == null ? void 0 : m.id) ?? "").trim() === p)
-        for (const A of s)
-          v.add(A);
+    const m = [];
+    for (const b of c) {
+      const y = oe(b == null ? void 0 : b.memberIdentifiers), v = new Set(y);
+      for (const P of s)
+        v.delete(P);
+      if (p && String((b == null ? void 0 : b.id) ?? "").trim() === p)
+        for (const P of s)
+          v.add(P);
       const _ = Sn(Array.from(v), n);
       if (_.length === 0) {
-        w.length > 0 && (g = !0);
+        y.length > 0 && (g = !0);
         continue;
       }
-      !g && _.join("") !== w.join("") && (g = !0), h.push({
-        ...m,
+      !g && _.join("") !== y.join("") && (g = !0), m.push({
+        ...b,
         memberIdentifiers: _
       });
     }
-    return g ? (await lc(i, h), !0) : !1;
+    return g ? (await lc(i, m), !0) : !1;
   } catch (i) {
     return console.error("重新分配预设分组成员失败:", i), !1;
   }
 }
-async function _y(e, t, n) {
+async function Iy(e, t, n) {
   try {
     const r = String(e ?? "").trim();
     if (!r) return !1;
@@ -2139,8 +2139,8 @@ function It(e, t) {
     if (!n || !n.extensions) return [];
     const r = n.extensions.entryGrouping;
     if (!r) return [];
-    const o = bo(r), i = o.map((d) => $y(d, t)).filter(Boolean), s = Ge(o, t), a = Ni(o), l = Ni(s);
-    return s.length === i.length && a !== l && (n.extensions.entryGrouping = s, ky(e, s)), i;
+    const o = bo(r), i = o.map((d) => ky(d, t)).filter(Boolean), s = Ge(o, t), a = Ni(o), l = Ni(s);
+    return s.length === i.length && a !== l && (n.extensions.entryGrouping = s, Cy(e, s)), i;
   } catch (n) {
     return console.warn(`获取预设 "${e}" 的分组配置失败:`, n), [];
   }
@@ -2196,8 +2196,8 @@ async function Uu(e, t, n, r, o, i) {
         memberIdentifiers: Array.isArray(g) && g.length > 0 ? g : oe(f.memberIdentifiers),
         mode: f.mode || de
       }, u.extensions.entryGrouping = p, yo(s, e, p);
-      const h = V.API.getPreset(e);
-      return h && (h.extensions || (h.extensions = {}), h.extensions.entryGrouping = p), await s.presetManager.savePreset(e, u, { skipUpdate: !0 }), !0;
+      const m = V.API.getPreset(e);
+      return m && (m.extensions || (m.extensions = {}), m.extensions.entryGrouping = p), await s.presetManager.savePreset(e, u, { skipUpdate: !0 }), !0;
     }
     const a = V.API.getPreset(e);
     if (!a) throw new Error(`Preset "${e}" not found`);
@@ -2251,37 +2251,37 @@ const Vu = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
   getAllPresetGroupings: It,
   getPresetGroupingIdForIdentifier: Wu,
   planLooseEntryAbsorption: ju,
-  preserveTransferredPresetGroups: _y,
+  preserveTransferredPresetGroups: Iy,
   reassignPresetGroupingMembers: Du,
   removePresetGrouping: Hu,
   updatePresetGrouping: Uu
 }, Symbol.toStringTag, { value: "Module" }));
-function Cy(e) {
+function Ay(e) {
   return e.map((t) => ({
     ...t,
     ptKey: (t == null ? void 0 : t.name) || ""
   }));
 }
-async function Iy(e, t, n, r, o, i = "default", s = {}) {
+async function Py(e, t, n, r, o, i = "default", s = {}) {
   var f;
   const a = ee(e, t);
   if (!a) throw new Error("无法获取目标预设数据");
-  const l = Au(t, "include_disabled"), {
+  const l = Pu(t, "include_disabled"), {
     targetData: c,
     stitchedPrompt: d,
     resolvedTargetIdentifier: u
-  } = uy(a, n, r, o, {
+  } = gy(a, n, r, o, {
     ...s,
     referencePromptList: l
   }), p = String((s == null ? void 0 : s.targetGroupId) ?? "").trim();
   if (u || p) {
-    const h = (f = c.prompt_order) == null ? void 0 : f.find((w) => w.character_id === 100001), m = ((h == null ? void 0 : h.order) || []).map((w) => String((w == null ? void 0 : w.identifier) ?? "").trim()).filter(Boolean);
-    wo(c, m, {
+    const m = (f = c.prompt_order) == null ? void 0 : f.find((y) => y.character_id === 100001), b = ((m == null ? void 0 : m.order) || []).map((y) => String((y == null ? void 0 : y.identifier) ?? "").trim()).filter(Boolean);
+    wo(c, b, {
       movedIdentifiers: [d.identifier],
       reassignOptions: { targetIdentifier: u, targetGroupId: p }
     });
   }
-  cc(c, [d.identifier], { targetGroupId: p, targetIdentifier: u }), await e.presetManager.savePreset(t, c, { skipUpdate: !0 }), await Pt(e, t, c);
+  cc(c, [d.identifier], { targetGroupId: p, targetIdentifier: u }), await e.presetManager.savePreset(t, c, { skipUpdate: !0 }), await At(e, t, c);
 }
 function cc(e, t, { targetGroupId: n, targetIdentifier: r } = {}) {
   var l, c, d;
@@ -2295,7 +2295,7 @@ function cc(e, t, { targetGroupId: n, targetIdentifier: r } = {}) {
     o.prompts[u] = { ...o.prompts[u] || {}, groupId: a };
   return a;
 }
-function Py(e, t) {
+function Ey(e, t) {
   var o, i;
   const n = (i = (o = e == null ? void 0 : e.extensions) == null ? void 0 : o.baibaiToolkit) == null ? void 0 : i.presetPromptGroups;
   if (!n || !Array.isArray(n.groups)) return !1;
@@ -2319,46 +2319,46 @@ function Py(e, t) {
   }
   return r;
 }
-async function Ay(e, t, n, r, o, i, s = "default", a = {}) {
-  var b;
+async function Ty(e, t, n, r, o, i, s = "default", a = {}) {
+  var h;
   const l = ee(e, t), c = ee(e, n);
   if (!l || !c) throw new Error("无法获取预设数据");
-  const d = Au(n, "include_disabled"), u = String((a == null ? void 0 : a.targetGroupId) ?? "").trim(), p = Array.isArray(a == null ? void 0 : a.selectedGroups) ? a.selectedGroups : [], {
+  const d = Pu(n, "include_disabled"), u = String((a == null ? void 0 : a.targetGroupId) ?? "").trim(), p = Array.isArray(a == null ? void 0 : a.selectedGroups) ? a.selectedGroups : [], {
     targetData: f,
     insertedOrderEntries: g,
-    transferredIdentifierMap: h,
-    resolvedTargetIdentifier: m
-  } = fy(c, r, o, i, {
+    transferredIdentifierMap: m,
+    resolvedTargetIdentifier: b
+  } = my(c, r, o, i, {
     ...a,
     referencePromptList: d
-  }), w = 100001, v = (b = f.prompt_order) == null ? void 0 : b.find((x) => x.character_id === w), _ = ((v == null ? void 0 : v.order) || []).map((x) => String((x == null ? void 0 : x.identifier) ?? "").trim()).filter(Boolean);
-  let A = null;
-  p.length > 0 && (A = p.map((x) => {
-    const y = (Array.isArray(x == null ? void 0 : x.entryIdentifiers) ? x.entryIdentifiers : []).map((k) => h.get(String(k ?? "").trim())).filter(Boolean);
-    return y.length === 0 ? null : {
-      name: String((x == null ? void 0 : x.name) ?? "").trim() || "分组",
-      memberIdentifiers: y
+  }), y = 100001, v = (h = f.prompt_order) == null ? void 0 : h.find((w) => w.character_id === y), _ = ((v == null ? void 0 : v.order) || []).map((w) => String((w == null ? void 0 : w.identifier) ?? "").trim()).filter(Boolean);
+  let P = null;
+  p.length > 0 && (P = p.map((w) => {
+    const x = (Array.isArray(w == null ? void 0 : w.entryIdentifiers) ? w.entryIdentifiers : []).map((C) => m.get(String(C ?? "").trim())).filter(Boolean);
+    return x.length === 0 ? null : {
+      name: String((w == null ? void 0 : w.name) ?? "").trim() || "分组",
+      memberIdentifiers: x
     };
   }).filter(Boolean));
-  const P = (m || u) && g.length > 0;
-  P && cc(f, g.map((x) => x.identifier), {
+  const A = (b || u) && g.length > 0;
+  A && cc(f, g.map((w) => w.identifier), {
     targetGroupId: u,
-    targetIdentifier: m
+    targetIdentifier: b
   });
-  const C = !!(A != null && A.length) && !Py(f, A);
-  (P || C) && wo(f, _, {
-    movedIdentifiers: P ? g.map((x) => x.identifier) : null,
-    reassignOptions: { targetIdentifier: m, targetGroupId: u },
-    preservedGroups: C ? A : null
-  }), await e.presetManager.savePreset(n, f, { skipUpdate: !0 }), await Pt(e, n, f);
+  const S = !!(P != null && P.length) && !Ey(f, P);
+  (A || S) && wo(f, _, {
+    movedIdentifiers: A ? g.map((w) => w.identifier) : null,
+    reassignOptions: { targetIdentifier: b, targetGroupId: u },
+    preservedGroups: S ? P : null
+  }), await e.presetManager.savePreset(n, f, { skipUpdate: !0 }), await At(e, n, f);
 }
-async function Ey(e, t, n) {
+async function My(e, t, n) {
   const r = ee(e, t);
   if (!r) throw new Error("无法获取源预设数据");
-  const { presetData: o } = gy(r, n);
-  await e.presetManager.savePreset(t, o, { skipUpdate: !0 }), await Pt(e, t, o);
+  const { presetData: o } = hy(r, n);
+  await e.presetManager.savePreset(t, o, { skipUpdate: !0 }), await At(e, t, o);
 }
-function Ty() {
+function By() {
   return {
     id: "preset",
     ui: {
@@ -2379,10 +2379,10 @@ function Ty() {
     },
     async getEntries(e, t, n) {
       const r = ee(e, t), o = ku(rr(r, n));
-      return Cy(o);
+      return Ay(o);
     },
     async transfer(e, t) {
-      return await Ay(
+      return await Ty(
         e,
         t.sourceContainer,
         t.targetContainer,
@@ -2398,10 +2398,10 @@ function Ty() {
       );
     },
     async deleteEntries(e, t) {
-      return await Ey(e, t.container, t.entries);
+      return await My(e, t.container, t.entries);
     },
     async insertEntry(e, t) {
-      return await Iy(
+      return await Py(
         e,
         t.container,
         t.entry,
@@ -2424,23 +2424,23 @@ function Ya(e) {
   const t = String((e == null ? void 0 : e.comment) ?? "").trim(), n = Md(e == null ? void 0 : e.key), r = Md(e == null ? void 0 : e.keysecondary);
   return `${t}||${n}||${r}`;
 }
-function My(e, t) {
+function zy(e, t) {
   const n = Number((e == null ? void 0 : e.order) ?? 0), r = Number((t == null ? void 0 : t.order) ?? 0);
   if (n !== r) return r - n;
   const o = Number((e == null ? void 0 : e.uid) ?? 0), i = Number((t == null ? void 0 : t.uid) ?? 0);
   return o - i;
 }
-function By(e) {
+function Oy(e) {
   const t = e != null && e.entries && typeof e.entries == "object" ? e.entries : {}, n = new Set(Object.values(t).map((o) => Number(o == null ? void 0 : o.uid)).filter(Number.isFinite));
   let r = 0;
   for (; n.has(r); ) r += 1;
   return r;
 }
-function zy(e) {
+function Ny(e) {
   const t = JSON.parse(JSON.stringify(e ?? {}));
   return delete t.uid, t;
 }
-function Oy(e, t, n = {}) {
+function jy(e, t, n = {}) {
   if (!e || typeof e != "object")
     throw new Error("targetData 必须为对象");
   (!e.entries || typeof e.entries != "object") && (e.entries = {});
@@ -2451,20 +2451,20 @@ function Oy(e, t, n = {}) {
   } = n, s = /* @__PURE__ */ new Map();
   for (const g of Object.values(e.entries))
     g && s.set(Ya(g), Number(g.uid));
-  const a = o != null && o.entries && typeof o.entries == "object" ? o.entries : {}, l = new Map(Object.values(a).filter(Boolean).map((g) => [String(g.uid), g])), c = typeof i == "function" ? i : By;
+  const a = o != null && o.entries && typeof o.entries == "object" ? o.entries : {}, l = new Map(Object.values(a).filter(Boolean).map((g) => [String(g.uid), g])), c = typeof i == "function" ? i : Oy;
   let d = 0, u = 0;
   const p = /* @__PURE__ */ new Map(), f = Array.isArray(t) ? t : [];
   for (const g of f) {
-    const h = (g == null ? void 0 : g.raw) ?? l.get(String(g == null ? void 0 : g.identifier));
-    if (!h) continue;
-    const m = Ya(h), w = s.get(m), v = zy(h);
+    const m = (g == null ? void 0 : g.raw) ?? l.get(String(g == null ? void 0 : g.identifier));
+    if (!m) continue;
+    const b = Ya(m), y = s.get(b), v = Ny(m);
     r && (v.disable = !1);
-    const _ = String((g == null ? void 0 : g.identifier) ?? (h == null ? void 0 : h.uid) ?? "");
-    if (Number.isFinite(w))
-      e.entries[String(w)] = { uid: w, ...v }, d += 1, _ && p.set(_, w);
+    const _ = String((g == null ? void 0 : g.identifier) ?? (m == null ? void 0 : m.uid) ?? "");
+    if (Number.isFinite(y))
+      e.entries[String(y)] = { uid: y, ...v }, d += 1, _ && p.set(_, y);
     else {
-      const A = c(e);
-      e.entries[String(A)] = { uid: A, ...v }, s.set(m, A), u += 1, _ && p.set(_, A);
+      const P = c(e);
+      e.entries[String(P)] = { uid: P, ...v }, s.set(b, P), u += 1, _ && p.set(_, P);
     }
   }
   return {
@@ -2474,7 +2474,7 @@ function Oy(e, t, n = {}) {
     transferredUidMap: p
   };
 }
-function Ny(e, t, n = {}) {
+function Ly(e, t, n = {}) {
   var s;
   if (!e || typeof e != "object")
     throw new Error("targetData 必须为对象");
@@ -2496,7 +2496,7 @@ let ia = null;
 async function vo() {
   return ia || (ia = import("/scripts/world-info.js")), await ia;
 }
-async function jy(e, { timeoutMs: t = 800, intervalMs: n = 50 } = {}) {
+async function Gy(e, { timeoutMs: t = 800, intervalMs: n = 50 } = {}) {
   const r = Date.now();
   for (; Date.now() - r < t; ) {
     if (Array.isArray(e == null ? void 0 : e.world_names)) return !0;
@@ -2504,7 +2504,7 @@ async function jy(e, { timeoutMs: t = 800, intervalMs: n = 50 } = {}) {
   }
   return !1;
 }
-function Ly(e) {
+function Ry(e) {
   switch (Number(e)) {
     case 0:
       return "角色定义之前";
@@ -2524,9 +2524,9 @@ function Ly(e) {
       return String(e ?? "");
   }
 }
-async function Gy() {
+async function Dy() {
   const e = await vo();
-  return Array.isArray(e.world_names) || await jy(e) && Array.isArray(e.world_names) ? e.world_names.slice() : (typeof e.updateWorldInfoList == "function" && await e.updateWorldInfoList(), Array.isArray(e.world_names) ? e.world_names.slice() : []);
+  return Array.isArray(e.world_names) || await Gy(e) && Array.isArray(e.world_names) ? e.world_names.slice() : (typeof e.updateWorldInfoList == "function" && await e.updateWorldInfoList(), Array.isArray(e.world_names) ? e.world_names.slice() : []);
 }
 async function ji(e) {
   const t = await vo();
@@ -2543,10 +2543,10 @@ async function Ku(e, t) {
     throw new Error("World Info module missing saveWorldInfo");
   await n.saveWorldInfo(e, t, !0);
 }
-function Ry(e, t) {
+function Wy(e, t) {
   const n = e != null && e.entries && typeof e.entries == "object" ? e.entries : {}, r = Object.values(n).filter(Boolean), o = String(t ?? "").trim(), i = (a) => Array.isArray(a == null ? void 0 : a.key) && a.key.some((l) => String(l ?? "").trim());
   let s = r;
-  return o === "wb_constant" ? s = r.filter((a) => !!(a != null && a.constant)) : o === "wb_keyword" ? s = r.filter((a) => !(a != null && a.constant) && i(a)) : s = r, s.sort(My), s.map((a) => {
+  return o === "wb_constant" ? s = r.filter((a) => !!(a != null && a.constant)) : o === "wb_keyword" ? s = r.filter((a) => !(a != null && a.constant) && i(a)) : s = r, s.sort(zy), s.map((a) => {
     const l = Ya(a);
     return {
       identifier: String(a.uid ?? Te()),
@@ -2555,28 +2555,28 @@ function Ry(e, t) {
       enabled: !a.disable,
       ptKey: l,
       raw: a,
-      role: Dy(a),
-      injection_position: Ly(a.position),
+      role: Fy(a),
+      injection_position: Ry(a.position),
       injection_depth: Number(a.depth ?? 0),
       injection_order: Number(a.order ?? 0),
       injection_trigger: Array.isArray(a.triggers) ? a.triggers.map(String) : []
     };
   });
 }
-function Dy(e) {
+function Fy(e) {
   return e != null && e.constant ? "常驻" : Array.isArray(e == null ? void 0 : e.key) && e.key.map((n) => String(n ?? "").trim()).filter(Boolean).length > 0 ? "关键词" : "无关键词";
 }
-async function Wy(e, t, n, r, o) {
+async function Uy(e, t, n, r, o) {
   const i = await ji(t), s = await ji(n), a = await vo(), l = typeof a.getFreeWorldEntryUid == "function" ? a.getFreeWorldEntryUid : null;
-  Oy(s, r, {
+  jy(s, r, {
     autoEnable: o,
     sourceData: i,
     getFreeUidFn: l
   }), await Ku(n, s);
 }
-async function Fy(e, t, n) {
+async function Hy(e, t, n) {
   const r = await ji(t), o = await vo(), i = typeof o.deleteWorldInfoEntry == "function" ? o.deleteWorldInfoEntry : null;
-  Ny(r, n, {
+  Ly(r, n, {
     deleteEntryFn: i
   }), await Ku(t, r);
 }
@@ -2597,14 +2597,14 @@ function Yu() {
       supportsBatchDeleteContainers: !0
     },
     async listContainers(e) {
-      return await Gy();
+      return await Dy();
     },
     async getEntries(e, t, n) {
       const r = await ji(t);
-      return Ry(r, n);
+      return Wy(r, n);
     },
     async transfer(e, t) {
-      return await Wy(
+      return await Uy(
         e,
         t.sourceContainer,
         t.targetContainer,
@@ -2613,7 +2613,7 @@ function Yu() {
       );
     },
     async deleteEntries(e, t) {
-      return await Fy(e, t.container, t.entries);
+      return await Hy(e, t.container, t.entries);
     }
   };
 }
@@ -2670,11 +2670,11 @@ class qu {
   }
 }
 const Li = Object.freeze({
-  preset: Ty(),
+  preset: By(),
   worldbook: Yu()
 });
 let Gi = "preset", Xu = new qu(Li[Gi]);
-function Uy(e) {
+function Vy(e) {
   if (!Object.prototype.hasOwnProperty.call(Li, e))
     throw new Error(`Unknown transfer adapter: ${e}`);
   Gi = e, Xu = new qu(Li[Gi]);
@@ -2697,22 +2697,22 @@ function Qu() {
   return Date.now().toString(36) + Math.random().toString(36).substr(2);
 }
 let sa = null;
-async function Hy() {
+async function Ky() {
   return sa || (sa = import("/scripts/world-info.js")), await sa;
 }
-function Vy(e) {
+function Yy(e) {
   const t = e != null && e.entries && typeof e.entries == "object" ? e.entries : {}, n = new Set(Object.values(t).map((o) => Number(o == null ? void 0 : o.uid)).filter(Number.isFinite));
   let r = 0;
   for (; n.has(r); ) r += 1;
   return r;
 }
-function Ky(e) {
+function qy(e) {
   const t = JSON.parse(JSON.stringify(e ?? {}));
   return delete t.uid, t;
 }
-async function Yy(e, t) {
+async function Xy(e, t) {
   var u;
-  const n = S(), r = At(e), o = En(e), i = n("#auto-enable-entry").prop("checked");
+  const n = k(), r = Pt(e), o = En(e), i = n("#auto-enable-entry").prop("checked");
   if (r.length === 0) {
     E.warning("请选择要复制的条目");
     return;
@@ -2721,7 +2721,7 @@ async function Yy(e, t) {
     E.error("无法确定目标世界书");
     return;
   }
-  const s = await Hy();
+  const s = await Ky();
   if (typeof s.loadWorldInfo != "function" || typeof s.saveWorldInfo != "function")
     throw new Error("World Info module missing loadWorldInfo/saveWorldInfo");
   const a = await s.loadWorldInfo(o);
@@ -2732,19 +2732,19 @@ async function Yy(e, t) {
     const f = String(p ?? "").trim(), g = f ? `${f} 副本` : "副本";
     if (!c.has(g))
       return c.add(g), g;
-    let h = 2;
-    for (; c.has(`${g}${h}`); )
-      h += 1;
-    const m = `${g}${h}`;
-    return c.add(m), m;
+    let m = 2;
+    for (; c.has(`${g}${m}`); )
+      m += 1;
+    const b = `${g}${m}`;
+    return c.add(b), b;
   };
   for (const p of r) {
     const f = ((u = p == null ? void 0 : p.raw) == null ? void 0 : u.uid) ?? Number(p == null ? void 0 : p.identifier), g = (p == null ? void 0 : p.raw) ?? (Number.isFinite(f) ? a.entries[String(f)] : null);
     if (!g) continue;
-    const h = Ky(g);
-    h.comment = d(h.comment ?? ""), i && (h.disable = !1);
-    const m = l ? l(a) : Vy(a);
-    a.entries[String(m)] = { uid: m, ...h };
+    const m = qy(g);
+    m.comment = d(m.comment ?? ""), i && (m.disable = !1);
+    const b = l ? l(a) : Yy(a);
+    a.entries[String(b)] = { uid: b, ...m };
   }
   await s.saveWorldInfo(o, a, !0), ve(t, e);
 }
@@ -2754,59 +2754,59 @@ async function dc(e, t, n, r = {}) {
     throw new Error("Preset manager is not available.");
   if (!t)
     throw new Error("Preset name is required.");
-  const s = Array.isArray(n) ? n.filter((m) => m == null ? void 0 : m.identifier) : [];
+  const s = Array.isArray(n) ? n.filter((b) => b == null ? void 0 : b.identifier) : [];
   if (s.length === 0)
     throw new Error("No valid entries were provided for duplication.");
   const a = ee(e, t);
   a.prompts || (a.prompts = []);
-  const l = vs(a), c = l.order.map((m) => String((m == null ? void 0 : m.identifier) ?? "").trim()).filter(Boolean), d = new Map(l.order.map((m, w) => [m.identifier, w])), u = [], p = /* @__PURE__ */ new Map(), f = (m, w) => {
+  const l = vs(a), c = l.order.map((b) => String((b == null ? void 0 : b.identifier) ?? "").trim()).filter(Boolean), d = new Map(l.order.map((b, y) => [b.identifier, y])), u = [], p = /* @__PURE__ */ new Map(), f = (b, y) => {
     const v = Wu(
       t,
-      m,
+      b,
       c
     );
-    !v || !w || (p.has(v) || p.set(v, []), p.get(v).push(w));
-  }, g = (m, w = null) => {
+    !v || !y || (p.has(v) || p.set(v, []), p.get(v).push(y));
+  }, g = (b, y = null) => {
     const v = Ha({
-      ...m,
+      ...b,
       identifier: Qu(),
-      name: Ju(m.name)
+      name: Ju(b.name)
     });
-    a.prompts.push(v), typeof w == "number" && w >= 0 ? l.order.splice(w + 1, 0, {
+    a.prompts.push(v), typeof y == "number" && y >= 0 ? l.order.splice(y + 1, 0, {
       identifier: v.identifier,
       enabled: !0
     }) : l.order.push({
       identifier: v.identifier,
       enabled: !0
-    }), f(m.identifier, v.identifier), u.push(v);
-  }, h = s.map((m) => ({
-    entry: m,
-    orderIndex: d.get(m.identifier)
-  })).filter((m) => m.orderIndex !== void 0).sort((m, w) => w.orderIndex - m.orderIndex);
-  for (const { entry: m, orderIndex: w } of h)
-    g(m, w);
-  for (const m of s)
-    d.get(m.identifier) === void 0 && g(m);
+    }), f(b.identifier, v.identifier), u.push(v);
+  }, m = s.map((b) => ({
+    entry: b,
+    orderIndex: d.get(b.identifier)
+  })).filter((b) => b.orderIndex !== void 0).sort((b, y) => y.orderIndex - b.orderIndex);
+  for (const { entry: b, orderIndex: y } of m)
+    g(b, y);
+  for (const b of s)
+    d.get(b.identifier) === void 0 && g(b);
   if (p.size > 0) {
-    const m = l.order.map((w) => String((w == null ? void 0 : w.identifier) ?? "").trim()).filter(Boolean);
-    for (const [w, v] of p.entries())
-      wo(a, m, {
+    const b = l.order.map((y) => String((y == null ? void 0 : y.identifier) ?? "").trim()).filter(Boolean);
+    for (const [y, v] of p.entries())
+      wo(a, b, {
         movedIdentifiers: v,
-        reassignOptions: { targetGroupId: w }
+        reassignOptions: { targetGroupId: y }
       });
   }
-  return await e.presetManager.savePreset(t, a, { skipUpdate: !0 }), await Pt(e, t, a), o && ve(e, i || "both"), u;
+  return await e.presetManager.savePreset(t, a, { skipUpdate: !0 }), await At(e, t, a), o && ve(e, i || "both"), u;
 }
 async function Jo(e, t) {
   if (re().id === "worldbook") {
     try {
-      await Yy(e, t);
+      await Xy(e, t);
     } catch (i) {
       console.error("复制失败:", i), E.error("复制失败: " + i.message);
     }
     return;
   }
-  const r = At(e), o = En(e);
+  const r = Pt(e), o = En(e);
   if (r.length === 0) {
     E.info("请选择要复制的条目");
     return;
@@ -2822,7 +2822,7 @@ async function Jo(e, t) {
   }
 }
 function Zu(e, t) {
-  const n = S(), r = At(e), o = En(e);
+  const n = k(), r = Pt(e), o = En(e);
   if (r.length === 0) {
     E.warning("请选择要移动的条目");
     return;
@@ -2869,14 +2869,14 @@ async function ef(e, t, n, r, o, i = {}) {
   }), o !== "top" && o !== "bottom" && cc(s, [...l], {
     targetGroupId: i == null ? void 0 : i.targetGroupId,
     targetIdentifier: r
-  }), await e.presetManager.savePreset(t, s, { skipUpdate: !0 }), await Pt(e, t, s), console.log(
+  }), await e.presetManager.savePreset(t, s, { skipUpdate: !0 }), await At(e, t, s), console.log(
     `成功移动 ${n.length} 个条目到${o === "top" ? "顶部" : o === "bottom" ? "底部" : "指定位置"}`
   ), ve(e, i.side || "both");
 }
 async function qa(e, t, n, r, o = {}) {
-  const i = S();
+  const i = k();
   let s, a;
-  window.moveMode ? (s = window.moveMode.selectedEntries, a = window.moveMode.presetName) : (s = At(t), a = En(t));
+  window.moveMode ? (s = window.moveMode.selectedEntries, a = window.moveMode.presetName) : (s = Pt(t), a = En(t));
   try {
     await ef(e, a, s, n, r, { ...o, side: t });
   } catch (l) {
@@ -2948,8 +2948,8 @@ function af(e, t, n, r = 0) {
   const o = String(((s = n == null ? void 0 : n.grouping) == null ? void 0 : s.id) ?? (n == null ? void 0 : n.id) ?? "").trim(), i = String((n == null ? void 0 : n.name) ?? (n == null ? void 0 : n.groupName) ?? "").trim();
   return `${fc(e, t)}::${o || i || r}`;
 }
-function qy(e, t, n) {
-  const r = S();
+function Jy(e, t, n) {
+  const r = k();
   !(e != null && e.length) || !n || (sf.set(fc(t, n), e.scrollTop()), e.find(`.pt-transfer-group-header[data-side="${t}"]`).each(function(o) {
     const i = r(this), s = String(i.attr("data-group-key") ?? "").trim() || af(t, n, {
       id: i.attr("data-group-id"),
@@ -2958,7 +2958,7 @@ function qy(e, t, n) {
     uc.set(s, i.next(".pt-transfer-group-container").is(":visible"));
   }));
 }
-function Xy(e, t, n) {
+function Qy(e, t, n) {
   if (!(e != null && e.length) || !n) return;
   const r = sf.get(fc(t, n));
   if (!Number.isFinite(r)) return;
@@ -2967,7 +2967,7 @@ function Xy(e, t, n) {
   const i = Math.max(0, o.scrollHeight - o.clientHeight);
   o.scrollTop = Math.min(r, i);
 }
-function Jy(e) {
+function Zy(e) {
   var t, n, r;
   try {
     const o = (r = (n = (t = V.API.getPreset(e)) == null ? void 0 : t.extensions) == null ? void 0 : n.baibaiToolkit) == null ? void 0 : r.presetPromptGroups, i = Array.isArray(o == null ? void 0 : o.groups) ? o.groups : [], s = o != null && o.prompts && typeof o.prompts == "object" ? o.prompts : {};
@@ -2988,30 +2988,30 @@ function Jy(e) {
     return console.warn(`读取预设 "${e}" 的柏宝箱分组失败:`, o), [];
   }
 }
-function Qy(e, t, n) {
+function ew(e, t, n) {
   if (!e || !Array.isArray(e) || e.length === 0)
     return { groups: [], ungroupedEntries: e || [] };
   if (!n)
     return { groups: [], ungroupedEntries: e };
-  const r = e.map((c) => c.identifier).filter(Boolean), o = Jy(n), i = o.length > 0 ? o : It(n, r);
+  const r = e.map((c) => c.identifier).filter(Boolean), o = Zy(n), i = o.length > 0 ? o : It(n, r);
   if (!i || i.length === 0)
     return { groups: [], ungroupedEntries: e };
   const s = [], a = /* @__PURE__ */ new Set();
   for (const c of i) {
     if (c != null && c.unresolved) continue;
-    const d = Array.isArray(c == null ? void 0 : c.memberIdentifiers) ? c.memberIdentifiers.map((m) => String(m ?? "").trim()).filter(Boolean) : [];
+    const d = Array.isArray(c == null ? void 0 : c.memberIdentifiers) ? c.memberIdentifiers.map((b) => String(b ?? "").trim()).filter(Boolean) : [];
     if (d.length === 0) continue;
-    const u = new Set(d), p = e.filter((m) => u.has(String((m == null ? void 0 : m.identifier) ?? "").trim()));
+    const u = new Set(d), p = e.filter((b) => u.has(String((b == null ? void 0 : b.identifier) ?? "").trim()));
     if (p.length === 0) continue;
-    const f = p.map((m) => String((m == null ? void 0 : m.identifier) ?? "").trim()).filter(Boolean);
-    for (const m of f)
-      a.add(m);
-    const g = f[0] || "", h = g ? e.findIndex((m) => String((m == null ? void 0 : m.identifier) ?? "").trim() === g) : -1;
+    const f = p.map((b) => String((b == null ? void 0 : b.identifier) ?? "").trim()).filter(Boolean);
+    for (const b of f)
+      a.add(b);
+    const g = f[0] || "", m = g ? e.findIndex((b) => String((b == null ? void 0 : b.identifier) ?? "").trim() === g) : -1;
     s.push({
       name: (c == null ? void 0 : c.name) || "分组",
       entries: p,
       entryIdentifiers: f,
-      anchorIndex: h,
+      anchorIndex: m,
       grouping: c
     });
   }
@@ -3024,7 +3024,7 @@ function Qy(e, t, n) {
   );
   return { groups: s, ungroupedEntries: l };
 }
-function Zy(e, t, n = {}) {
+function tw(e, t, n = {}) {
   var l;
   const r = Y.getVars(), { isMobile: o } = r, i = n.isExpanded === !0, s = String(n.groupStateKey ?? "").trim(), a = String(((l = e == null ? void 0 : e.grouping) == null ? void 0 : l.id) ?? "").trim();
   return `
@@ -3070,8 +3070,8 @@ function Zy(e, t, n = {}) {
     </div>
   `;
 }
-function ew(e) {
-  const t = S();
+function nw(e) {
+  const t = k();
   !e || !e.length || (e.off("click.pt-group-toggle", ".pt-transfer-group-header").on("click.pt-group-toggle", ".pt-transfer-group-header", function(n) {
     if (t(n.target).hasClass("group-checkbox")) return;
     const r = t(this), o = String(r.attr("data-group-key") ?? "").trim(), i = r.next(".pt-transfer-group-container"), s = r.find(".pt-group-toggle-icon"), a = !i.is(":visible");
@@ -3085,8 +3085,8 @@ function ew(e) {
     a === 0 ? (i.prop("checked", !1), i.prop("indeterminate", !1)) : a === l ? (i.prop("checked", !0), i.prop("indeterminate", !1)) : (i.prop("checked", !1), i.prop("indeterminate", !0));
   }));
 }
-function tw(e, t) {
-  const n = S();
+function rw(e, t) {
+  const n = k();
   if (t || (t = n(`#${e}-entries-list`)), !t || !t.length) return [];
   const r = [];
   return t.find(`.pt-transfer-group-header[data-side="${e}"] .group-checkbox:checked`).each(function() {
@@ -3101,10 +3101,10 @@ function tw(e, t) {
     });
   }), r;
 }
-function nw(e, t, n, r) {
+function ow(e, t, n, r) {
   if (!e || !Array.isArray(e) || e.length === 0)
     return "";
-  const { groups: o } = Qy(e, t, n);
+  const { groups: o } = ew(e, t, n);
   if (!o || o.length === 0)
     return e.map((l, c) => r(l, c)).join("");
   const i = /* @__PURE__ */ new Set(), s = /* @__PURE__ */ new Map();
@@ -3118,30 +3118,30 @@ function nw(e, t, n, r) {
     const d = String((l == null ? void 0 : l.identifier) ?? "").trim();
     if (!i.has(d))
       if (s.has(d)) {
-        const { group: p, groupIndex: f } = s.get(d), g = af(t, n, p, f), h = uc.get(g) === !0, m = String(((u = p == null ? void 0 : p.grouping) == null ? void 0 : u.id) ?? (p == null ? void 0 : p.id) ?? "").trim(), w = Zy(p, t, { groupStateKey: g, isExpanded: h });
-        a.push(w), a.push(`
-        <div class="pt-transfer-group-container" data-side="${te(t)}" data-group-id="${te(m)}" data-group-name="${te(p.name)}" data-group-key="${te(g)}" style="
-          display: ${h ? "block" : "none"};
+        const { group: p, groupIndex: f } = s.get(d), g = af(t, n, p, f), m = uc.get(g) === !0, b = String(((u = p == null ? void 0 : p.grouping) == null ? void 0 : u.id) ?? (p == null ? void 0 : p.id) ?? "").trim(), y = tw(p, t, { groupStateKey: g, isExpanded: m });
+        a.push(y), a.push(`
+        <div class="pt-transfer-group-container" data-side="${te(t)}" data-group-id="${te(b)}" data-group-name="${te(p.name)}" data-group-key="${te(g)}" style="
+          display: ${m ? "block" : "none"};
           margin-bottom: 6px;
         ">
       `), p.entries.forEach((v) => {
           const _ = String((v == null ? void 0 : v.identifier) ?? "").trim();
           i.add(_);
-          const A = e.indexOf(v);
-          a.push(r(v, A !== -1 ? A : c));
+          const P = e.indexOf(v);
+          a.push(r(v, P !== -1 ? P : c));
         }), a.push("</div>");
       } else
         i.add(d), a.push(r(l, c));
   }), a.join("");
 }
-function rw(e) {
+function iw(e) {
   if (!e || typeof e != "object") return null;
   const t = e.extensionSettings ?? e.extension_settings;
   return t && typeof t == "object" ? t : null;
 }
 function Oe({ create: e = !1 } = {}) {
   try {
-    const t = ie(), n = rw(t);
+    const t = ie(), n = iw(t);
     if (!n) return { context: t, node: null };
     const r = n.presetTransfer;
     return r && typeof r == "object" ? { context: t, node: r } : e ? (n.presetTransfer = {}, { context: t, node: n.presetTransfer }) : { context: t, node: null };
@@ -3313,11 +3313,11 @@ function uf(e) {
   const t = Number(e.version) || 1, n = e.byAvatar && typeof e.byAvatar == "object" ? e.byAvatar : {};
   return { version: t, byAvatar: { ...n } };
 }
-function ow() {
+function sw() {
   const e = pe();
   return uf(e == null ? void 0 : e[df]);
 }
-function iw(e) {
+function aw(e) {
   const t = pe();
   t[df] = uf(e), ze(t);
 }
@@ -3329,7 +3329,7 @@ async function ff(e, { timeoutMs: t = 1200, intervalMs: n = 50 } = {}) {
   }
   return !1;
 }
-async function sw(e, { timeoutMs: t = 800, intervalMs: n = 50 } = {}) {
+async function lw(e, { timeoutMs: t = 800, intervalMs: n = 50 } = {}) {
   const r = Date.now();
   for (; Date.now() - r < t; ) {
     if (Array.isArray(e == null ? void 0 : e.world_names)) return !0;
@@ -3338,52 +3338,52 @@ async function sw(e, { timeoutMs: t = 800, intervalMs: n = 50 } = {}) {
   return !1;
 }
 async function Ri(e = {}) {
-  var a, l, c, d, u, p, f, g, h, m;
+  var a, l, c, d, u, p, f, g, m, b;
   const t = /* @__PURE__ */ new Set(), { unshallow: n = !1 } = e ?? {}, r = Math.max(1, Number((e == null ? void 0 : e.unshallowConcurrency) ?? 3)), o = Math.max(1, Number((e == null ? void 0 : e.unshallowYieldEvery) ?? 6));
   let i, s = !1;
   try {
-    i = ow();
-    const w = Object.values(i.byAvatar ?? {}).map((v) => nt(v)).filter(Boolean);
-    for (const v of w) t.add(v);
+    i = sw();
+    const y = Object.values(i.byAvatar ?? {}).map((v) => nt(v)).filter(Boolean);
+    for (const v of y) t.add(v);
   } catch {
     i = { version: 1, byAvatar: {} };
   }
   try {
-    const w = ie(), v = Array.isArray(w == null ? void 0 : w.characters) && w.characters.length ? w.characters : Array.isArray((a = q()) == null ? void 0 : a.characters) ? q().characters : [], _ = [];
-    for (let A = 0; A < v.length; A += 1) {
-      const P = v[A], C = nt(P == null ? void 0 : P.avatar), b = nt(((c = (l = P == null ? void 0 : P.data) == null ? void 0 : l.extensions) == null ? void 0 : c.world) ?? ((d = P == null ? void 0 : P.extensions) == null ? void 0 : d.world)), x = !!(P != null && P.shallow);
-      b && t.add(b), C && !x ? nt((u = i == null ? void 0 : i.byAvatar) == null ? void 0 : u[C]) !== b && ((!i.byAvatar || typeof i.byAvatar != "object") && (i.byAvatar = {}), b ? i.byAvatar[C] = b : delete i.byAvatar[C], s = !0) : n && x && _.push(A);
+    const y = ie(), v = Array.isArray(y == null ? void 0 : y.characters) && y.characters.length ? y.characters : Array.isArray((a = q()) == null ? void 0 : a.characters) ? q().characters : [], _ = [];
+    for (let P = 0; P < v.length; P += 1) {
+      const A = v[P], S = nt(A == null ? void 0 : A.avatar), h = nt(((c = (l = A == null ? void 0 : A.data) == null ? void 0 : l.extensions) == null ? void 0 : c.world) ?? ((d = A == null ? void 0 : A.extensions) == null ? void 0 : d.world)), w = !!(A != null && A.shallow);
+      h && t.add(h), S && !w ? nt((u = i == null ? void 0 : i.byAvatar) == null ? void 0 : u[S]) !== h && ((!i.byAvatar || typeof i.byAvatar != "object") && (i.byAvatar = {}), h ? i.byAvatar[S] = h : delete i.byAvatar[S], s = !0) : n && w && _.push(P);
     }
-    if (n && _.length && typeof (w == null ? void 0 : w.unshallowCharacter) == "function") {
-      let A = 0;
+    if (n && _.length && typeof (y == null ? void 0 : y.unshallowCharacter) == "function") {
+      let P = 0;
       for (; _.length; ) {
-        const P = _.splice(0, r);
-        await Promise.allSettled(P.map((C) => w.unshallowCharacter(C))), A += P.length, A % o === 0 && await new Promise((C) => setTimeout(C, 0));
+        const A = _.splice(0, r);
+        await Promise.allSettled(A.map((S) => y.unshallowCharacter(S))), P += A.length, P % o === 0 && await new Promise((S) => setTimeout(S, 0));
       }
-      for (const P of v) {
-        const C = nt(P == null ? void 0 : P.avatar), b = nt(((f = (p = P == null ? void 0 : P.data) == null ? void 0 : p.extensions) == null ? void 0 : f.world) ?? ((g = P == null ? void 0 : P.extensions) == null ? void 0 : g.world)), x = !!(P != null && P.shallow);
-        b && t.add(b), C && !x && nt((h = i == null ? void 0 : i.byAvatar) == null ? void 0 : h[C]) !== b && ((!i.byAvatar || typeof i.byAvatar != "object") && (i.byAvatar = {}), b ? i.byAvatar[C] = b : delete i.byAvatar[C], s = !0);
+      for (const A of v) {
+        const S = nt(A == null ? void 0 : A.avatar), h = nt(((f = (p = A == null ? void 0 : A.data) == null ? void 0 : p.extensions) == null ? void 0 : f.world) ?? ((g = A == null ? void 0 : A.extensions) == null ? void 0 : g.world)), w = !!(A != null && A.shallow);
+        h && t.add(h), S && !w && nt((m = i == null ? void 0 : i.byAvatar) == null ? void 0 : m[S]) !== h && ((!i.byAvatar || typeof i.byAvatar != "object") && (i.byAvatar = {}), h ? i.byAvatar[S] = h : delete i.byAvatar[S], s = !0);
       }
     }
   } catch {
   }
   try {
-    const w = await Ne();
-    await ff(w);
-    const v = (m = w == null ? void 0 : w.world_info) == null ? void 0 : m.charLore;
+    const y = await Ne();
+    await ff(y);
+    const v = (b = y == null ? void 0 : y.world_info) == null ? void 0 : b.charLore;
     if (Array.isArray(v))
       for (const _ of v) {
-        const A = _ == null ? void 0 : _.extraBooks;
-        if (Array.isArray(A))
-          for (const P of pf(A)) {
-            const C = nt(P);
-            C && t.add(C);
+        const P = _ == null ? void 0 : _.extraBooks;
+        if (Array.isArray(P))
+          for (const A of pf(P)) {
+            const S = nt(A);
+            S && t.add(S);
           }
       }
   } catch {
   }
   try {
-    s && iw(i);
+    s && aw(i);
   } catch {
   }
   return t;
@@ -3408,9 +3408,9 @@ async function gf() {
 }
 async function Xa() {
   const e = await Ne();
-  return Array.isArray(e.world_names) || await sw(e) && Array.isArray(e.world_names) ? e.world_names.slice() : (typeof e.updateWorldInfoList == "function" && await e.updateWorldInfoList(), Array.isArray(e.world_names) ? e.world_names.slice() : []);
+  return Array.isArray(e.world_names) || await lw(e) && Array.isArray(e.world_names) ? e.world_names.slice() : (typeof e.updateWorldInfoList == "function" && await e.updateWorldInfoList(), Array.isArray(e.world_names) ? e.world_names.slice() : []);
 }
-async function aw(e) {
+async function cw(e) {
   const t = [], n = [], r = await Ne();
   if (typeof r.deleteWorldInfo != "function")
     throw new Error("World Info module missing deleteWorldInfo");
@@ -3424,7 +3424,7 @@ async function aw(e) {
   return { results: t, errors: n };
 }
 function Ja(e, t = "AI 正在思考...") {
-  const n = S();
+  const n = k();
   if (n("#ai-loading-overlay").remove(), e) {
     localStorage.getItem("preset-transfer-font-size");
     const r = `
@@ -3520,28 +3520,28 @@ ${JSON.stringify(
       { role: "system", content: d },
       u,
       { role: "user", content: f }
-    ], h = await i.generateRaw({
+    ], m = await i.generateRaw({
       // SillyTavern 原生 generateRaw 支持 string 或 chat-style messages array
       prompt: g,
       // 尽量避免带入当前角色的说话口吻/名字
       quietToLoud: !0
-    }), m = (s = i.parseReasoningFromString) == null ? void 0 : s.call(i, h, { strict: !1 }), w = (m == null ? void 0 : m.content) ?? h, v = [], _ = w.match(/```(?:json)?\s*([\s\S]*?)\s*```/i);
-    _ != null && _[1] && v.push(_[1]), v.push(w);
-    let A = null;
-    for (const P of v) {
-      const C = P.match(/\{[\s\S]*\}/);
-      if (C)
+    }), b = (s = i.parseReasoningFromString) == null ? void 0 : s.call(i, m, { strict: !1 }), y = (b == null ? void 0 : b.content) ?? m, v = [], _ = y.match(/```(?:json)?\s*([\s\S]*?)\s*```/i);
+    _ != null && _[1] && v.push(_[1]), v.push(y);
+    let P = null;
+    for (const A of v) {
+      const S = A.match(/\{[\s\S]*\}/);
+      if (S)
         try {
-          A = JSON.parse(C[0]);
+          P = JSON.parse(S[0]);
           break;
         } catch {
         }
     }
-    if (!A)
-      throw new Error("AI 返回的不是有效的 JSON 对象。原始返回: " + w);
-    if (!A.name || typeof A.content > "u")
+    if (!P)
+      throw new Error("AI 返回的不是有效的 JSON 对象。原始返回: " + y);
+    if (!P.name || typeof P.content > "u")
       throw new Error('AI 返回的 JSON 对象缺少 "name" 或 "content" 字段。');
-    return A;
+    return P;
   } catch (a) {
     throw console.error("AI 辅助失败:", a), E.error("AI 辅助失败: " + a.message), a;
   } finally {
@@ -3553,37 +3553,37 @@ const hf = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
   callAIAssistant: mf,
   showAILoading: Ja
 }, Symbol.toStringTag, { value: "Module" }));
-function lw(e) {
+function dw(e) {
   return !e || typeof e != "object" ? {} : !e.entries || typeof e.entries != "object" ? {} : e.entries;
 }
-function cw(e, t) {
+function pw(e, t) {
   const n = Number((e == null ? void 0 : e.order) ?? 0), r = Number((t == null ? void 0 : t.order) ?? 0);
   if (n !== r) return r - n;
   const o = Number((e == null ? void 0 : e.uid) ?? 0), i = Number((t == null ? void 0 : t.uid) ?? 0);
   return o - i;
 }
-function dw(e) {
+function uw(e) {
   const t = String((e == null ? void 0 : e.comment) ?? "").trim() || "未命名条目", n = (e == null ? void 0 : e.uid) != null ? String(e.uid).trim() : "";
   return n ? `${t} (UID:${n})` : t;
 }
-async function pw(e) {
+async function fw(e) {
   const t = await Ne();
   if (typeof (t == null ? void 0 : t.loadWorldInfo) != "function")
     throw new Error("World Info module missing loadWorldInfo");
-  const n = await t.loadWorldInfo(e), r = Object.values(lw(n)).filter(Boolean);
-  return r.sort(cw), r;
+  const n = await t.loadWorldInfo(e), r = Object.values(dw(n)).filter(Boolean);
+  return r.sort(pw), r;
 }
 function ht(e) {
   return String(e ?? "");
 }
-async function uw(e, t) {
-  const n = S(), r = n("#pt-wi-ai-style-entry-selector"), o = n("#pt-wi-ai-additional-prompt"), i = n("#pt-wi-ai-convert-btn"), s = n("#pt-wi-ai-create-btn");
+async function gw(e, t) {
+  const n = k(), r = n("#pt-wi-ai-style-entry-selector"), o = n("#pt-wi-ai-additional-prompt"), i = n("#pt-wi-ai-convert-btn"), s = n("#pt-wi-ai-create-btn");
   if (!r.length || !o.length || !i.length || !s.length)
     return;
   r.find("option:not(:first)").remove();
   let a = [];
   try {
-    a = await pw(t);
+    a = await fw(t);
   } catch (d) {
     console.error("加载世界书条目列表失败:", d);
   }
@@ -3593,7 +3593,7 @@ async function uw(e, t) {
     u && (l.set(u, d), r.append(
       n("<option>", {
         value: u,
-        text: dw(d)
+        text: uw(d)
       })
     ));
   }
@@ -3602,14 +3602,14 @@ async function uw(e, t) {
     const u = String(r.val() ?? "").trim();
     let p;
     if (u) {
-      const h = l.get(u);
-      if (!h) {
+      const m = l.get(u);
+      if (!m) {
         E.info("找不到指定的参考条目");
         return;
       }
       p = {
-        name: ht(h.comment).trim() || `UID:${u}`,
-        content: ht(h.content)
+        name: ht(m.comment).trim() || `UID:${u}`,
+        content: ht(m.content)
       };
     } else if (p = {
       name: ht(n("#pt-wi-comment").val()).trim() || "当前条目",
@@ -3623,8 +3623,8 @@ async function uw(e, t) {
       content: ht(n("#pt-wi-content").val())
     }, g = ht(o.val());
     try {
-      const h = await mf(e, d, f, p, g);
-      n("#pt-wi-comment").val(ht(h.name)), n("#pt-wi-comment").trigger("input"), n("#pt-wi-content").val(ht(h.content)), console.log(`世界书 AI ${d === "convert" ? "格式转换" : "辅助创作"}完成`);
+      const m = await mf(e, d, f, p, g);
+      n("#pt-wi-comment").val(ht(m.name)), n("#pt-wi-comment").trigger("input"), n("#pt-wi-content").val(ht(m.content)), console.log(`世界书 AI ${d === "convert" ? "格式转换" : "辅助创作"}完成`);
     } catch {
     }
   };
@@ -3634,7 +3634,7 @@ let la = null;
 async function bf() {
   return la || (la = import("/scripts/world-info.js")), await la;
 }
-async function fw(e) {
+async function mw(e) {
   const t = await bf();
   if (typeof t.loadWorldInfo != "function")
     throw new Error("World Info module missing loadWorldInfo");
@@ -3643,7 +3643,7 @@ async function fw(e) {
     throw new Error(`无法加载世界书: ${e}`);
   return n;
 }
-async function gw(e, t) {
+async function hw(e, t) {
   const n = await bf();
   if (typeof n.saveWorldInfo != "function")
     throw new Error("World Info module missing saveWorldInfo");
@@ -3657,10 +3657,10 @@ function Od(e) {
 `) : "";
 }
 function gc(e, t, n) {
-  var h;
-  const r = S(), { isMobile: o, isSmallScreen: i } = Le();
+  var m;
+  const r = k(), { isMobile: o, isSmallScreen: i } = Le();
   xe(), r("#pt-worldbook-edit-modal").remove(), r("#pt-worldbook-edit-modal-styles").remove();
-  const s = ((h = n == null ? void 0 : n.raw) == null ? void 0 : h.uid) ?? Number(n == null ? void 0 : n.identifier);
+  const s = ((m = n == null ? void 0 : n.raw) == null ? void 0 : m.uid) ?? Number(n == null ? void 0 : n.identifier);
   if (!Number.isFinite(s)) {
     E.error("无法识别世界书条目的 UID，无法编辑");
     return;
@@ -3671,7 +3671,7 @@ function gc(e, t, n) {
         <div class="pt-wi-edit-header">
           <h2>编辑世界书条目</h2>
           <div class="pt-wi-subtitle">
-            <span>世界书: ${D(String(t ?? ""))}</span>
+            <span>世界书: ${G(String(t ?? ""))}</span>
             <span>UID: ${s}</span>
           </div>
         </div>
@@ -3679,7 +3679,7 @@ function gc(e, t, n) {
         <div class="pt-wi-top-row">
           <div class="pt-wi-current-entry">
             <div class="pt-wi-current-label">当前世界书条目</div>
-            <div class="pt-wi-current-value" title="${D(l)}">${D(l)}</div>
+            <div class="pt-wi-current-value" title="${G(l)}">${G(l)}</div>
           </div>
           <label class="pt-wi-toggle">
             <span>启用</span>
@@ -3707,22 +3707,22 @@ function gc(e, t, n) {
 
           <div class="pt-wi-row">
             <label class="pt-wi-label" for="pt-wi-comment">标题/注释</label>
-            <input type="text" id="pt-wi-comment" value="${D(String(a.comment ?? (n == null ? void 0 : n.name) ?? ""))}" placeholder="用于显示/判重的注释...">
+            <input type="text" id="pt-wi-comment" value="${G(String(a.comment ?? (n == null ? void 0 : n.name) ?? ""))}" placeholder="用于显示/判重的注释...">
           </div>
 
           <div class="pt-wi-row">
             <label class="pt-wi-label" for="pt-wi-key">主关键词 (key)</label>
-            <textarea id="pt-wi-key" rows="3" placeholder="每行一个关键词，或用逗号分隔">${D(Od(a.key))}</textarea>
+            <textarea id="pt-wi-key" rows="3" placeholder="每行一个关键词，或用逗号分隔">${G(Od(a.key))}</textarea>
           </div>
 
           <div class="pt-wi-row">
             <label class="pt-wi-label" for="pt-wi-keysecondary">次关键词 (keysecondary)</label>
-            <textarea id="pt-wi-keysecondary" rows="3" placeholder="每行一个关键词，或用逗号分隔">${D(Od(a.keysecondary))}</textarea>
+            <textarea id="pt-wi-keysecondary" rows="3" placeholder="每行一个关键词，或用逗号分隔">${G(Od(a.keysecondary))}</textarea>
           </div>
 
           <div class="pt-wi-row">
             <label class="pt-wi-label" for="pt-wi-content">内容</label>
-            <textarea id="pt-wi-content" rows="${o ? 10 : 12}" placeholder="世界书条目内容...">${D(String(a.content ?? (n == null ? void 0 : n.content) ?? ""))}</textarea>
+            <textarea id="pt-wi-content" rows="${o ? 10 : 12}" placeholder="世界书条目内容...">${G(String(a.content ?? (n == null ? void 0 : n.content) ?? ""))}</textarea>
           </div>
 
           <div class="pt-wi-row pt-wi-ai-assistant">
@@ -3755,12 +3755,12 @@ function gc(e, t, n) {
 
             <div class="pt-wi-row">
               <label class="pt-wi-label" for="pt-wi-order">顺序 (order)</label>
-              <input type="number" id="pt-wi-order" value="${D(String(a.order ?? 100))}" step="1">
+              <input type="number" id="pt-wi-order" value="${G(String(a.order ?? 100))}" step="1">
             </div>
 
             <div class="pt-wi-row">
               <label class="pt-wi-label" for="pt-wi-depth">深度 (depth)</label>
-              <input type="number" id="pt-wi-depth" value="${D(String(a.depth ?? 4))}" step="1">
+              <input type="number" id="pt-wi-depth" value="${G(String(a.depth ?? 4))}" step="1">
             </div>
           </div>
         </div>
@@ -4029,49 +4029,49 @@ function gc(e, t, n) {
       background: ${c.accentColor};
     }
   `;
-  r("head").append(`<style id="pt-worldbook-edit-modal-styles">${u}</style>`), uw(e, t), r("#pt-wi-comment").on("input", function() {
-    const m = String(r(this).val() ?? "").trim() || "未命名条目";
-    r("#pt-worldbook-edit-modal .pt-wi-current-value").text(m).attr("title", m);
+  r("head").append(`<style id="pt-worldbook-edit-modal-styles">${u}</style>`), gw(e, t), r("#pt-wi-comment").on("input", function() {
+    const b = String(r(this).val() ?? "").trim() || "未命名条目";
+    r("#pt-worldbook-edit-modal .pt-wi-current-value").text(b).attr("title", b);
   });
   const p = () => {
-    const w = Number(r("#pt-wi-position").val()) === 4;
-    r("#pt-wi-depth").prop("disabled", !w);
+    const y = Number(r("#pt-wi-position").val()) === 4;
+    r("#pt-wi-depth").prop("disabled", !y);
   };
   r("#pt-wi-position").on("change", p), p();
   const f = () => {
-    const m = String(r("#pt-wi-trigger-mode").val() ?? "") === "constant", w = ca(r("#pt-wi-keysecondary").val()).length > 0;
-    r("#pt-wi-selective-logic").prop("disabled", m || !w), r("#pt-wi-key, #pt-wi-keysecondary").prop("disabled", m);
+    const b = String(r("#pt-wi-trigger-mode").val() ?? "") === "constant", y = ca(r("#pt-wi-keysecondary").val()).length > 0;
+    r("#pt-wi-selective-logic").prop("disabled", b || !y), r("#pt-wi-key, #pt-wi-keysecondary").prop("disabled", b);
   };
   r("#pt-wi-trigger-mode").on("change", f), r("#pt-wi-keysecondary").on("input", f), f();
   const g = () => {
     r("#pt-worldbook-edit-modal").remove(), r("#pt-worldbook-edit-modal-styles").remove(), r(document).off("keydown.pt-worldbook-edit");
   };
-  r("#pt-wi-cancel").on("click", g), r("#pt-worldbook-edit-modal").on("click", function(m) {
-    m.target === this && g();
-  }), r(document).on("keydown.pt-worldbook-edit", function(m) {
-    m.key === "Escape" && g();
+  r("#pt-wi-cancel").on("click", g), r("#pt-worldbook-edit-modal").on("click", function(b) {
+    b.target === this && g();
+  }), r(document).on("keydown.pt-worldbook-edit", function(b) {
+    b.key === "Escape" && g();
   }), r("#pt-wi-save").on("click", async function() {
-    const m = r(this), w = m.text();
-    m.prop("disabled", !0).text("保存中...");
+    const b = r(this), y = b.text();
+    b.prop("disabled", !0).text("保存中...");
     try {
-      const v = await fw(t);
+      const v = await mw(t);
       (!v.entries || typeof v.entries != "object") && (v.entries = {});
       const _ = v.entries[String(s)];
       if (!_)
         throw new Error(`未找到 UID=${s} 的条目`);
-      const A = r("#pt-wi-enabled").is(":checked"), P = String(r("#pt-wi-trigger-mode").val() ?? "") === "constant", C = Number(r("#pt-wi-selective-logic").val());
-      _.disable = !A, _.constant = P, _.selective = !0, Number.isFinite(C) && (_.selectiveLogic = C), _.comment = String(r("#pt-wi-comment").val() ?? ""), _.key = ca(r("#pt-wi-key").val()), _.keysecondary = ca(r("#pt-wi-keysecondary").val()), _.content = String(r("#pt-wi-content").val() ?? "");
-      const b = Number(r("#pt-wi-position").val()), x = Number(r("#pt-wi-order").val()), y = Number(r("#pt-wi-depth").val()), k = b === 4;
-      if (Number.isFinite(b) && (_.position = b), Number.isFinite(x) && (_.order = x), Number.isFinite(y) && (_.depth = y), k) {
-        const I = Number.isFinite(Number(a.role)) ? Number(a.role) : 0, M = Number.isFinite(Number(_.role)) ? Number(_.role) : I;
-        _.role = M;
+      const P = r("#pt-wi-enabled").is(":checked"), A = String(r("#pt-wi-trigger-mode").val() ?? "") === "constant", S = Number(r("#pt-wi-selective-logic").val());
+      _.disable = !P, _.constant = A, _.selective = !0, Number.isFinite(S) && (_.selectiveLogic = S), _.comment = String(r("#pt-wi-comment").val() ?? ""), _.key = ca(r("#pt-wi-key").val()), _.keysecondary = ca(r("#pt-wi-keysecondary").val()), _.content = String(r("#pt-wi-content").val() ?? "");
+      const h = Number(r("#pt-wi-position").val()), w = Number(r("#pt-wi-order").val()), x = Number(r("#pt-wi-depth").val()), C = h === 4;
+      if (Number.isFinite(h) && (_.position = h), Number.isFinite(w) && (_.order = w), Number.isFinite(x) && (_.depth = x), C) {
+        const I = Number.isFinite(Number(a.role)) ? Number(a.role) : 0, T = Number.isFinite(Number(_.role)) ? Number(_.role) : I;
+        _.role = T;
       } else
         _.role = null;
-      await gw(t, v), g(), await ve(e);
+      await hw(t, v), g(), await ve(e);
     } catch (v) {
       console.error("保存世界书条目失败:", v), E.error("保存失败: " + v.message);
     } finally {
-      m.prop("disabled", !1).text(w);
+      b.prop("disabled", !1).text(y);
     }
   });
 }
@@ -4080,7 +4080,7 @@ let da = null;
 async function wf() {
   return da || (da = import("/scripts/world-info.js")), await da;
 }
-async function mw(e) {
+async function bw(e) {
   const t = await wf();
   if (typeof t.loadWorldInfo != "function")
     throw new Error("World Info module missing loadWorldInfo");
@@ -4089,25 +4089,25 @@ async function mw(e) {
     throw new Error(`无法加载世界书: ${e}`);
   return n;
 }
-async function hw(e, t) {
+async function yw(e, t) {
   const n = await wf();
   if (typeof n.saveWorldInfo != "function")
     throw new Error("World Info module missing saveWorldInfo");
   await n.saveWorldInfo(e, t, !0);
 }
-function bw(e) {
+function ww(e) {
   return String(e ?? "").split(/[\n,，;；|]/g).map((n) => n.trim()).filter(Boolean);
 }
-function yw(e) {
+function vw(e) {
   var n;
   const t = ((n = e == null ? void 0 : e.raw) == null ? void 0 : n.uid) ?? Number(e == null ? void 0 : e.identifier);
   return Number.isFinite(t) ? Number(t) : null;
 }
 function Nd() {
-  const e = S();
+  const e = k();
   e(`#${le}`).remove(), e(`#${yf}`).remove(), e(document).off("keydown.pt-wb-batch-edit");
 }
-function ww() {
+function xw() {
   const e = Y.getVars();
   return `
     #${le} {
@@ -4221,10 +4221,10 @@ function ww() {
     }
   `;
 }
-function vw(e, t, n) {
-  const r = S();
+function $w(e, t, n) {
+  const r = k();
   xe();
-  const o = String(t ?? "").trim(), s = (Array.isArray(n) ? n : []).map(yw).filter((d) => Number.isFinite(d));
+  const o = String(t ?? "").trim(), s = (Array.isArray(n) ? n : []).map(vw).filter((d) => Number.isFinite(d));
   if (!o) {
     E.warning("请先选择世界书");
     return;
@@ -4237,14 +4237,14 @@ function vw(e, t, n) {
     E.warning("请选择要编辑的条目");
     return;
   }
-  Nd(), r("head").append(`<style id="${yf}">${ww()}</style>`);
+  Nd(), r("head").append(`<style id="${yf}">${xw()}</style>`);
   const a = `
     <div id="${le}" class="pt-wb-batch-edit-modal" tabindex="-1">
       <div class="pt-wb-batch-edit-content">
         <div class="pt-wb-batch-edit-header">
           <h2>批量编辑世界书条目</h2>
           <div class="pt-wb-batch-edit-subtitle">
-            <span>世界书: ${D(o)}</span>
+            <span>世界书: ${G(o)}</span>
             <span>已选: ${s.length}</span>
           </div>
         </div>
@@ -4305,19 +4305,19 @@ function vw(e, t, n) {
     const d = r(this), u = d.text();
     d.prop("disabled", !0).text("应用中...");
     try {
-      const p = String(r("#pt-wb-batch-trigger-mode").val() ?? "").trim(), f = String(r("#pt-wb-batch-enabled").val() ?? "").trim(), g = f === "" ? null : f === "true", h = String(r("#pt-wb-batch-depth").val() ?? "").trim(), m = h === "" ? null : Number(h), w = String(r("#pt-wb-batch-order").val() ?? "").trim(), v = w === "" ? null : Number(w), _ = bw(r("#pt-wb-batch-key").val()), A = _.length > 0, P = await mw(o);
-      (!P.entries || typeof P.entries != "object") && (P.entries = {});
-      let C = 0, b = 0;
-      for (const y of s) {
-        const k = String(y), I = P.entries[k];
+      const p = String(r("#pt-wb-batch-trigger-mode").val() ?? "").trim(), f = String(r("#pt-wb-batch-enabled").val() ?? "").trim(), g = f === "" ? null : f === "true", m = String(r("#pt-wb-batch-depth").val() ?? "").trim(), b = m === "" ? null : Number(m), y = String(r("#pt-wb-batch-order").val() ?? "").trim(), v = y === "" ? null : Number(y), _ = ww(r("#pt-wb-batch-key").val()), P = _.length > 0, A = await bw(o);
+      (!A.entries || typeof A.entries != "object") && (A.entries = {});
+      let S = 0, h = 0;
+      for (const x of s) {
+        const C = String(x), I = A.entries[C];
         if (!I || typeof I != "object") continue;
         g !== null && (I.disable = !g);
-        let M = null;
-        p === "constant" ? M = !0 : p === "keywords" && (M = !1), M !== null && (I.constant = M), m !== null && Number.isFinite(m) && (I.depth = m), v !== null && Number.isFinite(v) && (I.order = v), A && ((M !== null ? M : !!I.constant) ? b += 1 : I.key = _.slice()), C += 1;
+        let T = null;
+        p === "constant" ? T = !0 : p === "keywords" && (T = !1), T !== null && (I.constant = T), b !== null && Number.isFinite(b) && (I.depth = b), v !== null && Number.isFinite(v) && (I.order = v), P && ((T !== null ? T : !!I.constant) ? h += 1 : I.key = _.slice()), S += 1;
       }
-      await hw(o, P), c(), await ve(e);
-      const x = b ? `已批量更新 ${C} 个条目（其中 ${b} 个常驻条目未修改关键词）` : `已批量更新 ${C} 个条目`;
-      E.success(x);
+      await yw(o, A), c(), await ve(e);
+      const w = h ? `已批量更新 ${S} 个条目（其中 ${h} 个常驻条目未修改关键词）` : `已批量更新 ${S} 个条目`;
+      E.success(w);
     } catch (p) {
       console.error("批量编辑世界书条目失败:", p);
       const f = "批量编辑失败: " + ((p == null ? void 0 : p.message) ?? p);
@@ -4327,16 +4327,16 @@ function vw(e, t, n) {
     }
   });
 }
-function xw(e) {
+function Sw(e) {
   const t = String((e == null ? void 0 : e.comment) ?? "").trim();
   if (t) return t;
   const n = String((e == null ? void 0 : e.content) ?? "").split(`
 `).map((r) => r.trim()).find(Boolean) || "";
   return n ? n.slice(0, 20) : `世界书条目 ${(e == null ? void 0 : e.uid) ?? ""}`.trim();
 }
-function $w(e) {
+function kw(e) {
   return {
-    name: xw(e),
+    name: Sw(e),
     content: String((e == null ? void 0 : e.content) ?? ""),
     role: "system",
     system_prompt: !1,
@@ -4346,7 +4346,7 @@ function $w(e) {
     injection_depth: 4
   };
 }
-function Sw(e, t, n) {
+function _w(e, t, n) {
   const r = new Set(Array.from(t || [], (i) => String(i ?? ""))), o = String(n ?? "").trim() || "世界书";
   return e.map((i) => {
     let s = i.name;
@@ -4359,11 +4359,11 @@ function Sw(e, t, n) {
   });
 }
 function Qo(e) {
-  const t = S(), n = t(`#${e}-entries-list .entry-checkbox`).length, r = t(`#${e}-entries-list .entry-checkbox:checked`).length;
+  const t = k(), n = t(`#${e}-entries-list .entry-checkbox`).length, r = t(`#${e}-entries-list .entry-checkbox:checked`).length;
   t(`#${e}-selection-count`).text(`已选择 ${r}/${n}`), t(`#${e}-edit`).prop("disabled", r === 0), t(`#${e}-delete`).prop("disabled", r === 0), t(`#${e}-copy`).prop("disabled", r === 0), e === "left" ? t("#transfer-to-right").prop("disabled", r === 0 || !t("#right-preset").val()) : e === "right" ? t("#transfer-to-left").prop("disabled", r === 0 || !t("#left-preset").val()) : e === "single" && t(`#${e}-move`).prop("disabled", r === 0);
 }
 function Jt() {
-  S()("#single-container").is(":visible") ? Qo("single") : (Qo("left"), Qo("right"));
+  k()("#single-container").is(":visible") ? Qo("single") : (Qo("left"), Qo("right"));
 }
 const vf = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
   __proto__: null,
@@ -4371,17 +4371,17 @@ const vf = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
   updateSelectionCount: Jt
 }, Symbol.toStringTag, { value: "Module" }));
 let pa = null;
-async function kw() {
+async function Cw() {
   return pa || (pa = import("/scripts/world-info.js")), await pa;
 }
-function _w(e) {
+function Iw(e) {
   const t = e != null && e.entries && typeof e.entries == "object" ? e.entries : {}, n = new Set(Object.values(t).map((o) => Number(o == null ? void 0 : o.uid)).filter(Number.isFinite));
   let r = 0;
   for (; n.has(r); ) r += 1;
   return r;
 }
 async function Zo(e, t) {
-  const n = S(), r = re();
+  const n = k(), r = re();
   if ((r == null ? void 0 : r.id) !== "worldbook") {
     xf(e, t);
     return;
@@ -4393,7 +4393,7 @@ async function Zo(e, t) {
   }
   const i = n("#auto-enable-entry").prop("checked");
   try {
-    const s = await kw();
+    const s = await Cw();
     if (typeof s.loadWorldInfo != "function")
       throw new Error("World Info module missing loadWorldInfo");
     if (typeof s.saveWorldInfo != "function")
@@ -4402,7 +4402,7 @@ async function Zo(e, t) {
     (!a.entries || typeof a.entries != "object") && (a.entries = {});
     let l = null;
     if (typeof s.createWorldInfoEntry == "function" && (l = s.createWorldInfoEntry(o, a)), !l || !Number.isFinite(Number(l.uid))) {
-      const c = typeof s.getFreeWorldEntryUid == "function" ? s.getFreeWorldEntryUid : null, d = c ? c(a) : _w(a);
+      const c = typeof s.getFreeWorldEntryUid == "function" ? s.getFreeWorldEntryUid : null, d = c ? c(a) : Iw(a);
       if (!Number.isInteger(d))
         throw new Error("无法为新条目分配 UID");
       const u = s.newWorldInfoEntryTemplate && typeof s.newWorldInfoEntryTemplate == "object" ? s.newWorldInfoEntryTemplate : {
@@ -4433,7 +4433,7 @@ async function Zo(e, t) {
 }
 async function Di(e, t, n) {
   var c, d;
-  const r = S(), o = re(), i = At(t), s = (o == null ? void 0 : o.id) === "preset" ? tw(t) : [], a = i.filter((u) => !u.marker);
+  const r = k(), o = re(), i = Pt(t), s = (o == null ? void 0 : o.id) === "preset" ? rw(t) : [], a = i.filter((u) => !u.marker);
   if (a.length === 0 && i.length > 0) {
     E.warning("选中的条目都是 Marker 类型，无法转移（Marker 条目没有实际内容）");
     return;
@@ -4467,19 +4467,19 @@ async function Di(e, t, n) {
       E.warning("请选择目标预设");
       return;
     }
-    const p = l, f = r(`#${n}-display-mode`).val(), g = r("#auto-enable-entry").prop("checked"), h = String(((c = window.transferMode) == null ? void 0 : c.targetGroupId) ?? "").trim(), m = String(((d = window.transferMode) == null ? void 0 : d.targetIdentifier) ?? "").trim();
+    const p = l, f = r(`#${n}-display-mode`).val(), g = r("#auto-enable-entry").prop("checked"), m = String(((c = window.transferMode) == null ? void 0 : c.targetGroupId) ?? "").trim(), b = String(((d = window.transferMode) == null ? void 0 : d.targetIdentifier) ?? "").trim();
     try {
       if (await Rr(e, p, u, a, null, g, f, {
         selectedGroups: s,
-        targetGroupId: h,
-        targetIdentifier: m
+        targetGroupId: m,
+        targetIdentifier: b
       }), r("#auto-close-modal").prop("checked")) {
         r("#preset-transfer-modal").remove();
         return;
       }
       await ve(e, n || "both");
-    } catch (w) {
-      console.error("转移失败:", w), E.error("转移失败: " + w.message);
+    } catch (y) {
+      console.error("转移失败:", y), E.error("转移失败: " + y.message);
     }
     return;
   }
@@ -4493,7 +4493,7 @@ async function Di(e, t, n) {
   }, n ? (E.info(`转移模式已激活！请点击${n === "left" ? "左侧" : n === "right" ? "右侧" : "目标"}面板中的条目来选择插入位置。`), r(`#${n}-side`).addClass("transfer-target")) : (E.info("转移模式已激活！请点击目标面板中的条目来选择插入位置。"), r("#left-side, #right-side, #single-container").addClass("transfer-target")), t !== "favorites" && r(`#${t}-side`).addClass("transfer-source");
 }
 function xf(e, t) {
-  const n = S();
+  const n = k();
   let r;
   if (t === "single" ? r = window.singlePresetName : r = n(`#${t}-preset`).val(), !r) {
     E.warning("请先选择预设");
@@ -4507,76 +4507,76 @@ function xf(e, t) {
   let o = t === "single" ? "当前" : t === "left" ? "左侧" : "右侧";
   E.info(`新建模式已激活！请点击${o}面板中的条目来选择插入位置。`), n(`#${t}-side`).addClass("new-entry-target");
 }
-function Cw(e) {
+function Aw(e) {
   var n, r;
   if (!["left", "right", "single"].includes(e)) return;
-  S()(`#${e}-entries-list`).find(".entry-checkbox, .group-checkbox").prop("checked", !1).prop("indeterminate", !1), (r = (n = document.getElementById(`${e}-entries-list`)) == null ? void 0 : n.ptRangeSelect) == null || r.clearAnchor(), Jt();
+  k()(`#${e}-entries-list`).find(".entry-checkbox, .group-checkbox").prop("checked", !1).prop("indeterminate", !1), (r = (n = document.getElementById(`${e}-entries-list`)) == null ? void 0 : n.ptRangeSelect) == null || r.clearAnchor(), Jt();
 }
 async function Wi(e, t, n, r) {
-  var g, h, m, w, v, _, A;
-  const o = S(), i = window.transferMode.selectedEntries, s = (g = window.transferMode) == null ? void 0 : g.sourceContainer, a = Array.isArray((h = window.transferMode) == null ? void 0 : h.selectedGroups) ? window.transferMode.selectedGroups : [], l = String(((m = window.transferMode) == null ? void 0 : m.targetGroupId) ?? "").trim(), c = String(((w = window.transferMode) == null ? void 0 : w.targetIdentifier) ?? "").trim(), d = (v = window.transferMode) == null ? void 0 : v.ptStitchIndexes;
+  var g, m, b, y, v, _, P;
+  const o = k(), i = window.transferMode.selectedEntries, s = (g = window.transferMode) == null ? void 0 : g.sourceContainer, a = Array.isArray((m = window.transferMode) == null ? void 0 : m.selectedGroups) ? window.transferMode.selectedGroups : [], l = String(((b = window.transferMode) == null ? void 0 : b.targetGroupId) ?? "").trim(), c = String(((y = window.transferMode) == null ? void 0 : y.targetIdentifier) ?? "").trim(), d = (v = window.transferMode) == null ? void 0 : v.ptStitchIndexes;
   let u, p = !1, f;
   n === "single" ? (u = window.singlePresetName, f = o("#single-display-mode").val()) : (u = o(`#${n}-preset`).val(), f = o(`#${n}-display-mode`).val());
   try {
     if (!u)
       throw new Error("请选择目标预设");
-    let P;
-    typeof r == "string" ? P = r : P = `after-${r}`;
-    const C = o("#auto-enable-entry").prop("checked");
+    let A;
+    typeof r == "string" ? A = r : A = `after-${r}`;
+    const S = o("#auto-enable-entry").prop("checked");
     if (t === "worldbook") {
-      const b = (((_ = ee(e, u)) == null ? void 0 : _.prompts) || []).map((y) => y == null ? void 0 : y.name), x = Sw(i, b, (A = window.transferMode) == null ? void 0 : A.worldbookName);
-      await Rr(e, u, u, x, P, C, f, {
+      const h = (((_ = ee(e, u)) == null ? void 0 : _.prompts) || []).map((x) => x == null ? void 0 : x.name), w = _w(i, h, (P = window.transferMode) == null ? void 0 : P.worldbookName);
+      await Rr(e, u, u, w, A, S, f, {
         selectedGroups: [],
         targetGroupId: l,
         targetIdentifier: c
       });
     } else if (t === "favorites" && !s) {
-      const b = /* @__PURE__ */ new Map();
-      for (const y of i) {
-        const k = String((y == null ? void 0 : y.ptFavoriteContainer) ?? "").trim();
-        k && (b.has(k) || b.set(k, []), b.get(k).push(y));
+      const h = /* @__PURE__ */ new Map();
+      for (const x of i) {
+        const C = String((x == null ? void 0 : x.ptFavoriteContainer) ?? "").trim();
+        C && (h.has(C) || h.set(C, []), h.get(C).push(x));
       }
-      const x = [];
-      for (const [y, k] of b)
+      const w = [];
+      for (const [x, C] of h)
         try {
-          await Rr(e, y, u, k, P, C, f, {
+          await Rr(e, x, u, C, A, S, f, {
             selectedGroups: a,
             targetGroupId: l,
             targetIdentifier: c
           });
         } catch (I) {
-          x.push({ source: y, error: I });
+          w.push({ source: x, error: I });
         }
-      if (x.length > 0) {
-        const y = x.map((k) => `从 ${k.source}: ${k.error.message}`).join(`
+      if (w.length > 0) {
+        const x = w.map((C) => `从 ${C.source}: ${C.error.message}`).join(`
 `);
-        console.error("部分转移失败:", x), E.error(`部分转移失败:
-${y}`);
+        console.error("部分转移失败:", w), E.error(`部分转移失败:
+${x}`);
       }
     } else {
-      const b = s || (t ? o(`#${t}-preset`).val() : "");
-      if (!b)
+      const h = s || (t ? o(`#${t}-preset`).val() : "");
+      if (!h)
         throw new Error("请选择源预设");
-      await Rr(e, b, u, i, P, C, f, {
+      await Rr(e, h, u, i, A, S, f, {
         selectedGroups: a,
         targetGroupId: l,
         targetIdentifier: c
       });
     }
-    if (console.log(`成功转移 ${i.length} 个条目`), p = !0, Cw(t), o("#auto-close-modal").prop("checked")) {
+    if (console.log(`成功转移 ${i.length} 个条目`), p = !0, Aw(t), o("#auto-close-modal").prop("checked")) {
       o("#preset-transfer-modal").remove();
       return;
     }
     await ve(e, n || "both");
-  } catch (P) {
-    console.error("转移失败:", P), E.error("转移失败: " + P.message);
+  } catch (A) {
+    console.error("转移失败:", A), E.error("转移失败: " + A.message);
   } finally {
     window.transferMode = null, o(".transfer-target, .transfer-source").removeClass("transfer-target transfer-source"), t === "worldbook" && window.dispatchEvent(new CustomEvent("pt-worldbook-stitched", { detail: { ok: p, indexes: d } }));
   }
 }
 function Qa(e, t, n) {
   var d, u;
-  const r = S();
+  const r = k();
   let o, i;
   t === "single" ? (o = window.singlePresetName, i = r("#single-display-mode").val()) : (o = window.newEntryMode.presetName, i = r(`#${t}-display-mode`).val());
   let s;
@@ -4607,8 +4607,8 @@ async function Za(e, t, n, r, o) {
     const i = ee(e, n);
     if (!i)
       throw new Error(`无法获取预设 "${n}" 的数据`);
-    const { targetData: s } = py(i, o, r);
-    await e.presetManager.savePreset(n, s, { skipUpdate: !0 }), await Pt(e, n, s), await ve(e, "right"), S()("#compare-modal").remove();
+    const { targetData: s } = fy(i, o, r);
+    await e.presetManager.savePreset(n, s, { skipUpdate: !0 }), await At(e, n, s), await ve(e, "right"), k()("#compare-modal").remove();
     const { showCompareModal: l } = await Promise.resolve().then(() => bc);
     l(e);
   } catch (i) {
@@ -4625,7 +4625,7 @@ function el(e, t, n, r, o = !1) {
 }
 function ei(e, t) {
   var l;
-  const n = S(), r = re(), o = At(t);
+  const n = k(), r = re(), o = Pt(t);
   let i, s, a;
   if (t === "single" ? (i = window.singlePresetName, s = window.singleEntries, a = n("#single-display-mode").val()) : (i = n(`#${t}-preset`).val(), s = t === "left" ? window.leftEntries : window.rightEntries, a = n(`#${t}-display-mode`).val()), !i) {
     E.warning(`请先选择${((l = r == null ? void 0 : r.ui) == null ? void 0 : l.containerLabel) ?? "预设"}`);
@@ -4640,7 +4640,7 @@ function ei(e, t) {
       gc(e, i, o[0]);
       return;
     }
-    vw(e, i, o);
+    $w(e, i, o);
     return;
   }
   if (o.length === 0) {
@@ -4678,18 +4678,18 @@ const $f = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
   startNewEntryMode: xf,
   startTransferMode: Di
 }, Symbol.toStringTag, { value: "Module" }));
-function Iw(e) {
+function Pw(e) {
   const t = document.createElement("div");
   t.innerHTML = String(e ?? "");
   const n = /* @__PURE__ */ new Set(["B", "BR"]), r = (o) => {
     var a, l;
     if (o.nodeType === Node.TEXT_NODE)
-      return D(o.nodeValue ?? "");
+      return G(o.nodeValue ?? "");
     if (o.nodeType !== Node.ELEMENT_NODE)
       return "";
     const i = ((l = (a = o.tagName) == null ? void 0 : a.toUpperCase) == null ? void 0 : l.call(a)) ?? "";
     if (!n.has(i))
-      return D(o.textContent ?? "");
+      return G(o.textContent ?? "");
     if (i === "BR")
       return "<br>";
     const s = Array.from(o.childNodes).map(r).join("");
@@ -4697,8 +4697,8 @@ function Iw(e) {
   };
   return Array.from(t.childNodes).map(r).join("");
 }
-function Pw() {
-  const e = S(), t = e("#left-preset").val(), n = e("#right-preset").val(), r = t && n && t !== n;
+function Ew() {
+  const e = k(), t = e("#left-preset").val(), n = e("#right-preset").val(), r = t && n && t !== n;
   e("#compare-entries").prop("disabled", !r);
 }
 function Sf(e, t) {
@@ -4706,9 +4706,9 @@ function Sf(e, t) {
   return r === "relative" && o === "relative" ? !1 : r !== o;
 }
 function tl(e, t) {
-  const n = S();
+  const n = k();
   xe(), n("#confirm-dialog-modal").remove();
-  const r = Y.getVars(), o = Iw(e), i = `
+  const r = Y.getVars(), o = Pw(e), i = `
     <div id="confirm-dialog-modal" style="--pt-font-size:${r.fontSize};position:fixed;top:0;left:0;width:100vw;height:100vh;height:100dvh;height:calc(var(--pt-vh, 1vh) * 100);background:rgba(0,0,0,0.6);backdrop-filter:blur(8px);z-index:10010;display:flex;align-items:center;justify-content:center;padding:20px;padding-top:calc(20px + env(safe-area-inset-top));padding-bottom:calc(20px + env(safe-area-inset-bottom));animation:pt-fadeIn .2s ease-out">
         <div style="background:${r.bgColor};border-radius:16px;padding:24px;max-width:400px;width:90%;color:${r.textColor};box-shadow:0 10px 30px rgba(0,0,0,0.15);border:1px solid ${r.borderColor};animation:pt-slideUp .2s ease-out">
             <div style="margin-bottom:16px;padding-bottom:12px;border-bottom:1px solid ${r.borderColor}">
@@ -4734,10 +4734,10 @@ const _f = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
   isEntryDifferent: kf,
   shouldHighlightPositionDifference: Sf,
   showConfirmDialog: tl,
-  updateCompareButton: Pw
+  updateCompareButton: Ew
 }, Symbol.toStringTag, { value: "Module" }));
 function mc(e) {
-  const t = S();
+  const t = k();
   xe();
   const n = t("#left-preset").val(), r = t("#right-preset").val();
   if (!n || !r || n === r) {
@@ -4767,7 +4767,7 @@ function mc(e) {
   }
 }
 function hc(e, t, n, r) {
-  const o = S(), { isMobile: i, isSmallScreen: s, isPortrait: a } = Le();
+  const o = k(), { isMobile: i, isSmallScreen: s, isPortrait: a } = Le();
   o("#compare-modal").remove();
   const l = r.filter((p) => p.isDifferent), c = `
         <div id="compare-modal">
@@ -4778,7 +4778,7 @@ function hc(e, t, n, r) {
                         <div class="title-row">
                             <h2>预设比较</h2>
                         </div>
-                        <div class="compare-info">${D(t)} vs ${D(n)}</div>
+                        <div class="compare-info">${G(t)} vs ${G(n)}</div>
                     </div>
                     <div class="compare-stats">
                         <div class="stat-item">
@@ -4805,10 +4805,10 @@ function hc(e, t, n, r) {
   `;
   o("body").append(c);
   const d = document.getElementById("compare-modal");
-  d && d.style.setProperty("--pt-font-size", Y.getVars().fontSize), S()("#compare-modal").find(".compare-action-btn.edit-btn").each(function() {
-    const p = S()(this), f = p.text().trim().replace(/^\S+\s+/, "");
+  d && d.style.setProperty("--pt-font-size", Y.getVars().fontSize), k()("#compare-modal").find(".compare-action-btn.edit-btn").each(function() {
+    const p = k()(this), f = p.text().trim().replace(/^\S+\s+/, "");
     p.text(f);
-  }), o("#compare-modal").data({ apiInfo: e, leftPreset: t, rightPreset: n, commonEntries: r }), If(), Pf(e, t, n, r);
+  }), o("#compare-modal").data({ apiInfo: e, leftPreset: t, rightPreset: n, commonEntries: r }), If(), Af(e, t, n, r);
 }
 function nl(e, t, n, r) {
   const o = ct(n), i = ct(r), s = o.content || "", a = i.content || "", l = Array.isArray(o.injection_trigger) ? o.injection_trigger : [], c = Array.isArray(i.injection_trigger) ? i.injection_trigger : [], d = JSON.stringify([...l].sort()) !== JSON.stringify([...c].sort());
@@ -4818,28 +4818,28 @@ function nl(e, t, n, r) {
         <div class="compare-details">
             <div class="detail-row">
                 <span class="label">角色:</span>
-                <span class="value ${o.role !== i.role ? "different" : ""}">${D(o.role || "system")}</span>
+                <span class="value ${o.role !== i.role ? "different" : ""}">${G(o.role || "system")}</span>
             </div>
             <div class="detail-row">
                 <span class="label">位置:</span>
-                <span class="value ${Sf(o.injection_position, i.injection_position) ? "different" : ""}">${D(o.injection_position || "relative")}</span>
+                <span class="value ${Sf(o.injection_position, i.injection_position) ? "different" : ""}">${G(o.injection_position || "relative")}</span>
             </div>
             <div class="detail-row">
                 <span class="label">深度:</span>
-                <span class="value ${o.injection_depth !== i.injection_depth ? "different" : ""}">${D(o.injection_depth ?? 4)}</span>
+                <span class="value ${o.injection_depth !== i.injection_depth ? "different" : ""}">${G(o.injection_depth ?? 4)}</span>
             </div>
             <div class="detail-row">
                 <span class="label">顺序:</span>
-                <span class="value ${o.injection_order !== i.injection_order ? "different" : ""}">${D(o.injection_order)}</span>
+                <span class="value ${o.injection_order !== i.injection_order ? "different" : ""}">${G(o.injection_order)}</span>
             </div>
             <div class="detail-row">
                 <span class="label">触发:</span>
-                <span class="value ${d ? "different" : ""}">${D(l.join(", ") || "无")}</span>
+                <span class="value ${d ? "different" : ""}">${G(l.join(", ") || "无")}</span>
             </div>
             <div class="detail-row">
                 <span class="label">内容:</span>
                 <div class="content-preview ${s !== a ? "different" : ""}">
-                    ${s !== a ? du(a, s) : D(s)}
+                    ${s !== a ? du(a, s) : G(s)}
                 </div>
             </div>
         </div>
@@ -4849,7 +4849,7 @@ function Cf(e, t, n) {
   return `
     <div class="compare-entry">
         <div class="compare-entry-header">
-            <h4>${D(e.name)}</h4>
+            <h4>${G(e.name)}</h4>
             ${e.isDifferent ? `
                  <div class="compare-actions">
                     <button class="compare-action-btn" data-action="copy-right-to-left" data-entry-name="${te(e.name)}">覆盖左侧</button>
@@ -5028,8 +5028,8 @@ function If(e, t, n) {
   let l = document.getElementById("compare-modal-styles");
   l || (l = document.createElement("style"), l.id = "compare-modal-styles"), l.textContent = a, s.parentNode !== document.head && (l.parentNode === document.head ? document.head.insertBefore(s, l) : document.head.appendChild(s)), l.parentNode, document.head, document.head.appendChild(l);
 }
-function Pf(e, t, n, r) {
-  const o = S(), i = o("#compare-modal");
+function Af(e, t, n, r) {
+  const o = k(), i = o("#compare-modal");
   try {
     const s = i.find(".compare-modal-header"), a = s.children().first(), l = a.find(".close-compare-btn").first(), c = a.find("span").first(), d = a.find("h2").first(), u = s.find(".compare-info").first();
   } catch {
@@ -5037,7 +5037,7 @@ function Pf(e, t, n, r) {
   if (o("#close-compare-header").on("click", () => i.remove()), o(".compare-action-btn").on("click", function() {
     const s = o(this).data("action"), a = o(this).data("entry-name"), l = r.find((p) => p.name === a);
     if (!l) return;
-    const c = D(t), d = D(n), u = D(a);
+    const c = G(t), d = G(n), u = G(a);
     switch (s) {
       case "copy-left-to-right":
         tl(
@@ -5066,19 +5066,19 @@ function Pf(e, t, n, r) {
   }
   i.css("display", "flex");
 }
-function Af() {
-  const e = S(), t = e("#left-preset").val(), n = e("#right-preset").val(), r = e("#compare-entries");
+function Pf() {
+  const e = k(), t = e("#left-preset").val(), n = e("#right-preset").val(), r = e("#compare-entries");
   r.length && (t && n && t !== n ? r.prop("disabled", !1).removeClass("disabled") : r.prop("disabled", !0).addClass("disabled"));
 }
 const bc = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
   __proto__: null,
   applyCompareModalStyles: If,
-  bindCompareModalEvents: Pf,
+  bindCompareModalEvents: Af,
   createCompareDetailHtml: nl,
   createCompareEntryHtml: Cf,
   createCompareModal: hc,
   showCompareModal: mc,
-  updateCompareButton: Af
+  updateCompareButton: Pf
 }, Symbol.toStringTag, { value: "Module" }));
 function jd() {
   return `
@@ -5097,7 +5097,7 @@ function Ld() {
     </svg>
   `;
 }
-function Aw() {
+function Tw() {
   return `
     <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="pt-icon pt-icon-create-new">
       <line x1="12" y1="5" x2="12" y2="19"></line>
@@ -5120,7 +5120,7 @@ function Ef() {
     </svg>
   `;
 }
-function Ew() {
+function Mw() {
   return `
     <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="pt-icon pt-icon-regex-group">
       <path d="M4 8v8"></path>
@@ -5132,7 +5132,7 @@ function Ew() {
     </svg>
   `;
 }
-function Tw(e = 18) {
+function Bw(e = 18) {
   return `
     <svg xmlns="http://www.w3.org/2000/svg" width="${e}" height="${e}" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false" class="pt-icon pt-icon-more-horizontal">
       <circle cx="5" cy="12" r="2"></circle>
@@ -5141,7 +5141,7 @@ function Tw(e = 18) {
     </svg>
   `;
 }
-function Mw(e = 18) {
+function zw(e = 18) {
   return `
     <svg xmlns="http://www.w3.org/2000/svg" width="${e}" height="${e}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="pt-icon pt-icon-close">
       <line x1="18" y1="6" x2="6" y2="18"></line>
@@ -5151,7 +5151,7 @@ function Mw(e = 18) {
 }
 const Dr = "presetTransfer", Tf = "worldbookCommonFavorites", Mf = "worldbookCommonAutoGlobalBooks", Gd = /* @__PURE__ */ new Map(), ti = /* @__PURE__ */ new Map();
 let Fi = !1, Br = !1;
-function Bw(e) {
+function Ow(e) {
   try {
     ((q == null ? void 0 : q()) ?? window).dispatchEvent(
       new CustomEvent("pt:worldbook-common-favorites-changed", {
@@ -5167,7 +5167,7 @@ function $o(e) {
 function ni(e) {
   return !!e && typeof e == "object" && !Array.isArray(e);
 }
-function zw(e) {
+function Nw(e) {
   return ni(e) ? (ni(e.extensions) || (e.extensions = {}), ni(e.extensions[Dr]) || (e.extensions[Dr] = {}), e.extensions[Dr]) : null;
 }
 function xs(e) {
@@ -5175,8 +5175,8 @@ function xs(e) {
   const t = (r = (n = e == null ? void 0 : e.extensions) == null ? void 0 : n[Dr]) == null ? void 0 : r[Tf];
   return $o(t).map((o) => String(o ?? "").trim()).filter(Boolean);
 }
-function Ow(e, t) {
-  const n = zw(e);
+function jw(e, t) {
+  const n = Nw(e);
   return n ? (n[Tf] = Array.isArray(t) ? t : [], !0) : !1;
 }
 function Bf() {
@@ -5210,7 +5210,7 @@ async function Of(e, t) {
     throw new Error("World Info module missing saveWorldInfo");
   await n.saveWorldInfo(e, t, !0);
 }
-function Nw(e, t) {
+function Lw(e, t) {
   const n = Number((e == null ? void 0 : e.order) ?? 0), r = Number((t == null ? void 0 : t.order) ?? 0);
   if (n !== r) return r - n;
   const o = Number((e == null ? void 0 : e.uid) ?? 0), i = Number((t == null ? void 0 : t.uid) ?? 0);
@@ -5219,9 +5219,9 @@ function Nw(e, t) {
 function yc(e) {
   return e != null && e.entries && typeof e.entries == "object" ? e.entries : {};
 }
-function jw(e) {
+function Gw(e) {
   const t = yc(e), n = Object.values(t).filter(Boolean);
-  return n.sort(Nw), n.map((r) => (r == null ? void 0 : r.uid) != null ? String(r.uid).trim() : "").filter(Boolean);
+  return n.sort(Lw), n.map((r) => (r == null ? void 0 : r.uid) != null ? String(r.uid).trim() : "").filter(Boolean);
 }
 function wc(e) {
   const t = /* @__PURE__ */ new Map();
@@ -5235,24 +5235,24 @@ function wc(e) {
 function $s(e) {
   return !(e != null && e.disable);
 }
-function Lw(e, t) {
+function Rw(e, t) {
   !e || typeof e != "object" || (e.disable = !t);
 }
 function vc() {
   return getJQuery()("#world_info");
 }
-async function Gw() {
+async function Dw() {
   const e = await Ne();
   return typeof e.updateWorldInfoList == "function" && await e.updateWorldInfoList(), Array.isArray(e.world_names) ? e.world_names.slice() : [];
 }
-async function Rw(e) {
+async function Ww(e) {
   const t = await Ne();
   return (Array.isArray(t.selected_world_info) ? t.selected_world_info : []).includes(e);
 }
 async function fa(e, t, { trackAuto: n = !1 } = {}) {
   const r = String(e ?? "").trim();
   if (!r) return !1;
-  const i = (await Gw()).indexOf(r);
+  const i = (await Dw()).indexOf(r);
   if (i < 0) return !1;
   const s = vc();
   if (!(s != null && s.length)) return !1;
@@ -5268,7 +5268,7 @@ async function fa(e, t, { trackAuto: n = !1 } = {}) {
   const p = c.filter((f) => f !== a);
   return n && u.has(r) && (u.delete(r), rl(u)), Br = !0, s.val(p).trigger("change"), Br = !1, !0;
 }
-function Dw() {
+function Fw() {
   if (Fi) return;
   const e = vc();
   e != null && e.length && (e.off("change.pt-wb-common"), e.on("change.pt-wb-common", async () => {
@@ -5283,7 +5283,7 @@ function Dw() {
       }
   }), Fi = !0);
 }
-function Ww() {
+function Uw() {
   if (Fi) {
     try {
       const e = vc();
@@ -5294,10 +5294,10 @@ function Ww() {
   }
 }
 function Nf() {
-  Dw();
+  Fw();
 }
 function jf() {
-  Ww();
+  Uw();
 }
 async function Qt(e, { forceRefresh: t = !1 } = {}) {
   const n = String(e ?? "").trim();
@@ -5317,21 +5317,21 @@ async function Ss(e, t, n) {
     const i = await yr(r), s = xs(i), a = new Set(s);
     n ? a.add(o) : a.delete(o);
     const l = Array.from(a);
-    return Ow(i, l), await Of(r, i), ti.set(r, new Set(l)), Bw(r), !0;
+    return jw(i, l), await Of(r, i), ti.set(r, new Set(l)), Ow(r), !0;
   });
 }
 async function Lf(e, t) {
   const n = await Qt(e), r = String(t ?? "").trim();
   return await Ss(e, r, !n.has(r));
 }
-function Fw(e) {
+function Hw(e) {
   var t, n;
   return (n = (t = e == null ? void 0 : e.extensions) == null ? void 0 : t[Dr]) == null ? void 0 : n.worldbookEntryGrouping;
 }
 function Rd(e) {
   return (e == null ? void 0 : e.name) || (e == null ? void 0 : e.groupName) || "分组";
 }
-function Uw(e, t) {
+function Vw(e, t) {
   if (!ni(e)) return null;
   if (typeof (e == null ? void 0 : e.startUid) == "string" || typeof (e == null ? void 0 : e.endUid) == "string" || typeof (e == null ? void 0 : e.startUid) == "number" || typeof (e == null ? void 0 : e.endUid) == "number") {
     const r = e.startUid != null ? String(e.startUid).trim() : "", o = e.endUid != null ? String(e.endUid).trim() : "";
@@ -5359,11 +5359,11 @@ function Uw(e, t) {
   }
   return null;
 }
-function Hw(e, t) {
-  const n = Fw(e);
-  return $o(n).map((r) => Uw(r, t)).filter(Boolean);
+function Kw(e, t) {
+  const n = Hw(e);
+  return $o(n).map((r) => Vw(r, t)).filter(Boolean);
 }
-function Vw({ orderedUids: e, groupings: t }) {
+function Yw({ orderedUids: e, groupings: t }) {
   const n = /* @__PURE__ */ new Map(), r = [], o = new Map(e.map((i, s) => [i, s]));
   for (const i of t) {
     const s = o.get(i.startUid), a = o.get(i.endUid);
@@ -5385,7 +5385,7 @@ async function Gf() {
     try {
       const r = await yr(n), o = xs(r);
       if (!o.length) continue;
-      const i = jw(r), s = Hw(r, i), { uidToGroup: a } = Vw({ orderedUids: i, groupings: s }), l = wc(r);
+      const i = Gw(r), s = Kw(r, i), { uidToGroup: a } = Yw({ orderedUids: i, groupings: s }), l = wc(r);
       for (const c of o) {
         const d = l.get(c), u = a.get(c) ?? null;
         t.push({
@@ -5404,19 +5404,19 @@ async function Gf() {
     }
   return t;
 }
-async function Kw(e, t, n) {
+async function qw(e, t, n) {
   const r = String(e ?? "").trim(), o = $o(t).map((i) => String(i ?? "").trim()).filter(Boolean);
   return !r || !o.length ? !1 : await zf(r, async () => {
     const i = await yr(r), s = yc(i);
     let a = !1;
     for (const l of o) {
       const c = s == null ? void 0 : s[l];
-      !c || $s(c) === !!n || (Lw(c, !!n), a = !0);
+      !c || $s(c) === !!n || (Rw(c, !!n), a = !0);
     }
     return a && await Of(r, i), !0;
   });
 }
-async function Yw(e, t) {
+async function Xw(e, t) {
   if (t) {
     await fa(e, !0, { trackAuto: !0 });
     return;
@@ -5437,9 +5437,9 @@ async function Yw(e, t) {
 }
 async function Ui(e, t, n) {
   const r = String(e ?? "").trim();
-  return r ? (await Kw(r, t, n), await Yw(r, !!n), !0) : !1;
+  return r ? (await qw(r, t, n), await Xw(r, !!n), !0) : !1;
 }
-async function qw(e) {
+async function Jw(e) {
   const t = String(e ?? "").trim();
   if (!t) return null;
   const n = await Qt(t), r = await yr(t), o = wc(r);
@@ -5452,13 +5452,13 @@ async function qw(e) {
     worldbookName: t,
     favoritesCount: n.size,
     enabledCount: i,
-    globalSelected: await Rw(t)
+    globalSelected: await Ww(t)
   };
 }
 const Rf = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
   __proto__: null,
   destroyWorldbookCommonGlobalMountTracking: jf,
-  getWorldbookCommonStateSummary: qw,
+  getWorldbookCommonStateSummary: Jw,
   getWorldbookFavoritesSet: Qt,
   initWorldbookCommonGlobalMountTracking: Nf,
   listWorldbookCommonItems: Gf,
@@ -5469,7 +5469,7 @@ const Rf = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
 function Me(e) {
   return String(e ?? "").trim();
 }
-function Xw(e) {
+function Qw(e) {
   return Array.isArray(e) ? e.map(Me).filter(Boolean) : [];
 }
 function Wf(e) {
@@ -5480,7 +5480,7 @@ function Ff() {
   const e = pe();
   return Wf(e == null ? void 0 : e[Df]);
 }
-function Jw(e) {
+function Zw(e) {
   const t = pe();
   t[Df] = Wf(e), ze(t);
 }
@@ -5505,15 +5505,15 @@ function xc(e) {
   const t = Me(e);
   if (!t) return [];
   const n = Ff();
-  return Xw((r = n.preset) == null ? void 0 : r[t]);
+  return Qw((r = n.preset) == null ? void 0 : r[t]);
 }
-function Qw(e, t, n) {
+function ev(e, t, n) {
   const r = Me(e), o = Me(t);
   if (!r || !o) return !1;
   const i = Ff(), s = new Set(xc(r));
-  return n ? s.add(o) : s.delete(o), i.preset[r] = Array.from(s), Jw(i), Uf("preset", r), !0;
+  return n ? s.add(o) : s.delete(o), i.preset[r] = Array.from(s), Zw(i), Uf("preset", r), !0;
 }
-async function Zw(e, t) {
+async function tv(e, t) {
   const n = Me(e), r = Me(t);
   if (!n || !r) return [];
   if (n === "worldbook") {
@@ -5522,30 +5522,30 @@ async function Zw(e, t) {
   }
   return xc(r);
 }
-function ev(e, t) {
+function nv(e, t) {
   return Me(e) !== "preset" ? null : new Set(xc(t));
 }
 async function ks(e, t) {
-  const n = await Zw(e, t);
+  const n = await tv(e, t);
   return new Set(n);
 }
-async function tv(e, t, n, r) {
+async function rv(e, t, n, r) {
   const o = Me(e), i = Me(t), s = Me(n);
   if (!o || !i || !s) return !1;
   if (o === "worldbook") {
     const a = await Ss(i, s, !!r);
     return Uf(o, i), a;
   }
-  return Qw(i, s, !!r);
+  return ev(i, s, !!r);
 }
-async function nv(e, t, n) {
+async function ov(e, t, n) {
   const r = Me(e), o = Me(t), i = Me(n);
   if (!r || !o || !i) return !1;
   const a = !(await ks(r, o)).has(i);
-  return await tv(r, o, i, a), a;
+  return await rv(r, o, i, a), a;
 }
 async function $c(e) {
-  const t = S(), n = re();
+  const t = k(), n = re();
   if ((n == null ? void 0 : n.id) !== "worldbook") return;
   const r = window.ptWorldbookPickTarget;
   if (!r || !r.apiInfo || !r.sourceContainer || !Array.isArray(r.entries) || r.entries.length === 0)
@@ -5574,11 +5574,11 @@ async function $c(e) {
 function Dd(e, t = {}) {
   const n = String((t == null ? void 0 : t.containerName) ?? "").trim();
   if (n) return n;
-  const r = S();
+  const r = k();
   return e === "left" ? String(r("#left-preset").val() ?? "").trim() : e === "right" ? String(r("#right-preset").val() ?? "").trim() : e === "single" ? String(window.singlePresetName ?? "").trim() : e === "favorites" ? String(window.ptFavoriteContainerName ?? "").trim() : "";
 }
 async function ve(e, t = "both") {
-  const n = S(), r = n("#left-preset").val(), o = n("#right-preset").val();
+  const n = k(), r = n("#left-preset").val(), o = n("#right-preset").val();
   if (!r && !o) {
     E.warning("请至少选择一个预设");
     return;
@@ -5586,7 +5586,7 @@ async function ve(e, t = "both") {
   r && !o || !r && o ? await Vf(e, r || o) : await Kf(e, r, o, t);
 }
 async function Vf(e, t) {
-  const n = S(), r = n("#single-display-mode").val();
+  const n = k(), r = n("#single-display-mode").val();
   try {
     const o = re(), i = await ut().getEntries(e, t, r);
     window.singleEntries = i, window.singlePresetData = null, window.singlePresetName = t, zt(i, "single"), n("#single-preset-title").text(`预设管理: ${t}`), n("#dual-container").hide(), n("#single-container").show(), n("#entries-container").show(), n("#single-preset-title").text(`${o.ui.containerLabel}管理: ${t}`), n(".search-section").show(), n(".left-search-section").hide(), n(".left-search-container").hide(), n(".right-search-container").hide(), Jt(), window.transferMode = null, window.newEntryMode = null;
@@ -5595,7 +5595,7 @@ async function Vf(e, t) {
   }
 }
 async function Kf(e, t, n, r = "both") {
-  const o = S(), i = o("#left-display-mode").val(), s = o("#right-display-mode").val();
+  const o = k(), i = o("#left-display-mode").val(), s = o("#right-display-mode").val();
   try {
     const a = re(), l = ut(), c = r === "both" || r === "left", d = r === "both" || r === "right";
     if (c)
@@ -5610,129 +5610,129 @@ async function Kf(e, t, n, r = "both") {
         window.rightEntries = u, window.rightPresetData = null, zt(u, "right"), o("#right-preset-title").text(`右侧预设: ${n}`);
       } else
         window.rightEntries = [], window.rightPresetData = null, zt([], "right"), o("#right-preset-title").text("右侧预设: 未选择");
-    o("#single-container").hide(), o("#dual-container").show(), o("#entries-container").show(), t ? o("#left-preset-title").text(`左侧${a.ui.containerLabel}: ${t}`) : o("#left-preset-title").text(`左侧${a.ui.containerLabel}: 未选择`), n ? o("#right-preset-title").text(`右侧${a.ui.containerLabel}: ${n}`) : o("#right-preset-title").text(`右侧${a.ui.containerLabel}: 未选择`), o(".search-section").hide(), o(".left-search-section").hide(), o(".left-search-container").show(), o(".right-search-container").show(), Jt(), a.capabilities.supportsCompare && Af(), window.transferMode = null, window.newEntryMode = null;
+    o("#single-container").hide(), o("#dual-container").show(), o("#entries-container").show(), t ? o("#left-preset-title").text(`左侧${a.ui.containerLabel}: ${t}`) : o("#left-preset-title").text(`左侧${a.ui.containerLabel}: 未选择`), n ? o("#right-preset-title").text(`右侧${a.ui.containerLabel}: ${n}`) : o("#right-preset-title").text(`右侧${a.ui.containerLabel}: 未选择`), o(".search-section").hide(), o(".left-search-section").hide(), o(".left-search-container").show(), o(".right-search-container").show(), Jt(), a.capabilities.supportsCompare && Pf(), window.transferMode = null, window.newEntryMode = null;
   } catch (a) {
     console.error("加载条目失败:", a), E.error("加载条目失败: " + a.message);
   }
 }
 function zt(e, t, n = {}) {
-  const r = S(), o = n.listSelector || `#${t}-entries-list`, i = r(o);
+  const r = k(), o = n.listSelector || `#${t}-entries-list`, i = r(o);
   if (!i.length) {
     console.error(`条目列表容器 "${o}" 未找到`);
     return;
   }
-  const s = Y.getVars(), { isMobile: a, isSmallScreen: l } = s, c = re(), d = n.showPositions !== !1, u = n.showCreateButtons !== !1, p = n.showEmptyMessage !== !1, f = Dd(t, n), g = Hf(c == null ? void 0 : c.id), h = g && f ? ev(c.id, f) : null, m = t === "favorites", w = n.favoriteIdsByContainer instanceof Map ? n.favoriteIdsByContainer : null, v = !!f && (c == null ? void 0 : c.id) === "preset" && !m;
-  v && qy(i, t, f);
-  const _ = (B) => m ? String((B == null ? void 0 : B.ptFavoriteContainer) ?? "").trim() : f, A = (B) => {
-    if (m) {
-      const T = String((B == null ? void 0 : B.ptFavoriteKey) ?? "").trim();
-      if (T) return T;
-      const N = _(B), L = String((B == null ? void 0 : B.identifier) ?? "").trim();
-      return N && L ? `${N}::${L}` : L;
+  const s = Y.getVars(), { isMobile: a, isSmallScreen: l } = s, c = re(), d = n.showPositions !== !1, u = n.showCreateButtons !== !1, p = n.showEmptyMessage !== !1, f = Dd(t, n), g = Hf(c == null ? void 0 : c.id), m = g && f ? nv(c.id, f) : null, b = t === "favorites", y = n.favoriteIdsByContainer instanceof Map ? n.favoriteIdsByContainer : null, v = !!f && (c == null ? void 0 : c.id) === "preset" && !b;
+  v && Jy(i, t, f);
+  const _ = (z) => b ? String((z == null ? void 0 : z.ptFavoriteContainer) ?? "").trim() : f, P = (z) => {
+    if (b) {
+      const M = String((z == null ? void 0 : z.ptFavoriteKey) ?? "").trim();
+      if (M) return M;
+      const N = _(z), R = String((z == null ? void 0 : z.identifier) ?? "").trim();
+      return N && R ? `${N}::${R}` : R;
     }
-    return String((B == null ? void 0 : B.identifier) ?? "").trim();
-  }, P = (B) => {
-    const T = D(String((B == null ? void 0 : B.name) ?? ""));
-    if (m) {
-      const N = _(B);
-      if (N) return `[${D(N)}] ${T}`;
+    return String((z == null ? void 0 : z.identifier) ?? "").trim();
+  }, A = (z) => {
+    const M = G(String((z == null ? void 0 : z.name) ?? ""));
+    if (b) {
+      const N = _(z);
+      if (N) return `[${G(N)}] ${M}`;
     }
-    return T;
-  }, C = (B) => {
+    return M;
+  }, S = (z) => {
     if (!g) return null;
-    if (m && w) {
-      const T = _(B);
-      return T && w.get(T) || null;
+    if (b && y) {
+      const M = _(z);
+      return M && y.get(M) || null;
     }
-    return h;
-  }, b = (B) => {
+    return m;
+  }, h = (z) => {
     if ((c == null ? void 0 : c.id) !== "worldbook") return "";
-    const T = (B == null ? void 0 : B.raw) ?? {}, N = !!T.constant, L = Array.isArray(T.key) && T.key.some((R) => String(R ?? "").trim());
-    return N ? '<span class="pt-wb-trigger-dot is-constant" title="常驻"></span>' : L ? '<span class="pt-wb-trigger-dot is-keyword" title="关键词"></span>' : "";
-  }, x = (B, T) => {
-    B != null && B.length && (B.toggleClass("is-favorite", !!T), B.attr("aria-pressed", T ? "true" : "false"), B.attr("title", T ? "取消收藏" : "收藏"));
-  }, y = (B, T) => {
+    const M = (z == null ? void 0 : z.raw) ?? {}, N = !!M.constant, R = Array.isArray(M.key) && M.key.some((D) => String(D ?? "").trim());
+    return N ? '<span class="pt-wb-trigger-dot is-constant" title="常驻"></span>' : R ? '<span class="pt-wb-trigger-dot is-keyword" title="关键词"></span>' : "";
+  }, w = (z, M) => {
+    z != null && z.length && (z.toggleClass("is-favorite", !!M), z.attr("aria-pressed", M ? "true" : "false"), z.attr("title", M ? "取消收藏" : "收藏"));
+  }, x = (z, M) => {
     if (!g) return "";
-    const N = String((B == null ? void 0 : B.identifier) ?? "").trim();
+    const N = String((z == null ? void 0 : z.identifier) ?? "").trim();
     if (!N) return "";
-    const L = _(B), R = C(B), j = R ? R.has(N) : !1, U = j ? " is-favorite" : "", H = j ? "取消收藏" : "收藏", F = j ? "true" : "false", X = m && L ? ` data-entry-container="${te(L)}"` : "";
+    const R = _(z), D = S(z), j = D ? D.has(N) : !1, U = j ? " is-favorite" : "", H = j ? "取消收藏" : "收藏", F = j ? "true" : "false", X = b && R ? ` data-entry-container="${te(R)}"` : "";
     return `
-             <button class="pt-favorite-toggle${U}" data-entry-index="${T}" data-entry-side="${t}" data-entry-identifier="${te(N)}"${X} aria-pressed="${F}" title="${H}">
+             <button class="pt-favorite-toggle${U}" data-entry-index="${M}" data-entry-side="${t}" data-entry-identifier="${te(N)}"${X} aria-pressed="${F}" title="${H}">
                  ${Ef()}
              </button>
          `;
-  }, k = (B) => {
-    if (!B || !(i != null && i.length)) return;
-    const T = B instanceof Map;
+  }, C = (z) => {
+    if (!z || !(i != null && i.length)) return;
+    const M = z instanceof Map;
     i.find(".pt-favorite-toggle").each(function() {
-      const N = r(this), L = String(N.attr("data-entry-identifier") ?? "").trim();
-      if (L) {
-        if (T) {
-          const R = String(N.data("entry-container") ?? "").trim(), j = R ? B.get(R) : null;
-          x(N, j ? j.has(L) : !1);
+      const N = r(this), R = String(N.attr("data-entry-identifier") ?? "").trim();
+      if (R) {
+        if (M) {
+          const D = String(N.data("entry-container") ?? "").trim(), j = D ? z.get(D) : null;
+          w(N, j ? j.has(R) : !1);
           return;
         }
-        x(N, B.has(L));
+        w(N, z.has(R));
       }
     });
-  }, I = (B, T) => `
-   <div class="entry-item position-item" data-position="${B}" data-side="${t}" style="border-color: ${s.borderColor}; background: ${s.sectionBg}; transition: all 0.3s ease; cursor: pointer; position: relative; display: flex; align-items: center; padding: ${l ? "12px 10px" : a ? "14px 12px" : "12px 14px"}; margin-bottom: ${a ? "8px" : "6px"}; border: 2px dashed ${s.borderColor}; border-radius: 8px; min-height: ${a ? "50px" : "40px"};">
+  }, I = (z, M) => `
+   <div class="entry-item position-item" data-position="${z}" data-side="${t}" style="border-color: ${s.borderColor}; background: ${s.sectionBg}; transition: all 0.3s ease; cursor: pointer; position: relative; display: flex; align-items: center; padding: ${l ? "12px 10px" : a ? "14px 12px" : "12px 14px"}; margin-bottom: ${a ? "8px" : "6px"}; border: 2px dashed ${s.borderColor}; border-radius: 8px; min-height: ${a ? "50px" : "40px"};">
        <div style="flex: 1; text-align: center;">
-           <div class="entry-name" style="font-weight: 600; color: ${s.textColor}; font-size: ${l ? "calc(var(--pt-font-size) * 0.8125)" : a ? "calc(var(--pt-font-size) * 0.875)" : "calc(var(--pt-font-size) * 0.8125)"}; line-height: 1.3;">${T}</div>
+           <div class="entry-name" style="font-weight: 600; color: ${s.textColor}; font-size: ${l ? "calc(var(--pt-font-size) * 0.8125)" : a ? "calc(var(--pt-font-size) * 0.875)" : "calc(var(--pt-font-size) * 0.8125)"}; line-height: 1.3;">${M}</div>
        </div>
-   </div>`, M = (B, T) => `
-       <div class="entry-item" data-index="${T}" data-side="${t}" data-identifier="${te(A(B))}" style="border-color: ${s.inputBorder}; background: ${s.inputBg}; transition: all 0.3s ease; cursor: pointer; position: relative; display: flex; align-items: center; padding: ${l ? "8px 6px" : a ? "8px 8px" : "12px 14px"}; margin-bottom: 6px; border: 1px solid ${s.inputBorder}; border-radius: 8px; min-height: ${a ? "32px" : "40px"};">
+   </div>`, T = (z, M) => `
+       <div class="entry-item" data-index="${M}" data-side="${t}" data-identifier="${te(P(z))}" style="border-color: ${s.inputBorder}; background: ${s.inputBg}; transition: all 0.3s ease; cursor: pointer; position: relative; display: flex; align-items: center; padding: ${l ? "8px 6px" : a ? "8px 8px" : "12px 14px"}; margin-bottom: 6px; border: 1px solid ${s.inputBorder}; border-radius: 8px; min-height: ${a ? "32px" : "40px"};">
            <input type="checkbox" class="entry-checkbox" style="margin-right: ${a ? "8px" : "10px"}; width: 14px; height: 14px; accent-color: ${s.accentColor}; cursor: pointer; position: relative; z-index: 10;">
             <div style="flex: 1; ${a ? "min-width: 0;" : ""}">
-                <div class="entry-name" style="font-weight: 600; color: ${s.textColor}; font-size: ${l ? "calc(var(--pt-font-size) * 0.6875)" : a ? "calc(var(--pt-font-size) * 0.75)" : "calc(var(--pt-font-size) * 0.8125)"}; word-break: break-word; line-height: 1.2;">${b(B)}${P(B)}${B.isUninserted ? ' <span style="color: ' + s.accentColor + '; font-size: calc(var(--pt-font-size) * 0.625);">🔸未插入</span>' : ""}</div>
-                ${a ? "" : `<div class="entry-details" style="font-size: calc(var(--pt-font-size) * 0.75); color: ${s.tipColor}; line-height: 1.4; margin-top: 2px;">${D(Sc(B))}</div>`}
+                <div class="entry-name" style="font-weight: 600; color: ${s.textColor}; font-size: ${l ? "calc(var(--pt-font-size) * 0.6875)" : a ? "calc(var(--pt-font-size) * 0.75)" : "calc(var(--pt-font-size) * 0.8125)"}; word-break: break-word; line-height: 1.2;">${h(z)}${A(z)}${z.isUninserted ? ' <span style="color: ' + s.accentColor + '; font-size: calc(var(--pt-font-size) * 0.625);">🔸未插入</span>' : ""}</div>
+                ${a ? "" : `<div class="entry-details" style="font-size: calc(var(--pt-font-size) * 0.75); color: ${s.tipColor}; line-height: 1.4; margin-top: 2px;">${G(Sc(z))}</div>`}
            </div>
-           ${y(B, T)}
-           ${u ? `<button class="create-here-btn" data-entry-index="${T}" data-entry-side="${t}" title="在此处新建">
-               ${Aw()}
+           ${x(z, M)}
+           ${u ? `<button class="create-here-btn" data-entry-index="${M}" data-entry-side="${t}" title="在此处新建">
+               ${Tw()}
            </button>` : ""}
-       </div>`, z = [];
-  d && z.push(I("top", "📍 插入到顶部")), e.length === 0 ? p && z.push(
+       </div>`, B = [];
+  d && B.push(I("top", "📍 插入到顶部")), e.length === 0 ? p && B.push(
     `<div style="color: ${s.tipColor}; text-align: center; padding: ${a ? "30px 15px" : "40px 20px"}; font-size: ${a ? "calc(var(--pt-font-size) * 0.875)" : "calc(var(--pt-font-size) * 0.8125)"}; font-weight: 500;"><div style="font-size: calc(var(--pt-font-size) * 3); margin-bottom: 15px; opacity: 0.3;">📭</div><div>没有条目</div></div>`
-  ) : v ? z.push(nw(e, t, f, M)) : e.forEach((B, T) => {
-    z.push(M(B, T));
-  }), d && z.push(I("bottom", "📍 插入到底部"));
-  const O = z.join("");
+  ) : v ? B.push(ow(e, t, f, T)) : e.forEach((z, M) => {
+    B.push(T(z, M));
+  }), d && B.push(I("bottom", "📍 插入到底部"));
+  const O = B.join("");
   i.html(O);
   function W() {
-    const B = q().$, T = B(o);
-    T.off("change", ".entry-checkbox").on("change", ".entry-checkbox", () => {
+    const z = q().$, M = z(o);
+    M.off("change", ".entry-checkbox").on("change", ".entry-checkbox", () => {
       Jt();
-    }), T.off("click", ".pt-favorite-toggle").on("click", ".pt-favorite-toggle", async function(N) {
+    }), M.off("click", ".pt-favorite-toggle").on("click", ".pt-favorite-toggle", async function(N) {
       N.preventDefault(), N.stopPropagation();
-      const L = B(this), R = String(L.data("entry-side") ?? "").trim(), j = String(L.attr("data-entry-identifier") ?? "").trim(), U = re();
-      let H = Dd(R);
-      if (R === "favorites") {
-        const F = String(L.data("entry-container") ?? "").trim();
+      const R = z(this), D = String(R.data("entry-side") ?? "").trim(), j = String(R.attr("data-entry-identifier") ?? "").trim(), U = re();
+      let H = Dd(D);
+      if (D === "favorites") {
+        const F = String(R.data("entry-container") ?? "").trim();
         F && (H = F);
       }
       if (!(!(U != null && U.id) || !H || !j))
         try {
-          const F = await nv(U.id, H, j);
-          x(L, F);
+          const F = await ov(U.id, H, j);
+          w(R, F);
         } catch (F) {
           console.error("收藏切换失败:", F), E.error("收藏切换失败: " + ((F == null ? void 0 : F.message) ?? F));
         }
-    }), T.off("click", ".entry-item").on("click", ".entry-item", async function(N) {
-      if (!B(N.target).closest(".entry-checkbox, .create-here-btn, .pt-favorite-toggle").length) {
+    }), M.off("click", ".entry-item").on("click", ".entry-item", async function(N) {
+      if (!z(N.target).closest(".entry-checkbox, .create-here-btn, .pt-favorite-toggle").length) {
         N.preventDefault();
-        const R = B(this), j = R.data("side"), U = re();
+        const D = z(this), j = D.data("side"), U = re();
         if (window.ptWorldbookPickTarget && (U == null ? void 0 : U.id) === "worldbook") {
           N.stopPropagation(), await $c(j);
           return;
         }
-        if (R.hasClass("position-item")) {
-          const F = R.data("position");
+        if (D.hasClass("position-item")) {
+          const F = D.data("position");
           window.transferMode && (!window.transferMode.toSide || window.transferMode.toSide === j || window.transferMode.toSide === "any") ? Wi(window.transferMode.apiInfo, window.transferMode.fromSide, j, F) : window.newEntryMode && window.newEntryMode.side === j ? Qa(window.newEntryMode.apiInfo, j, F) : window.moveMode && window.moveMode.side === j && qa(window.moveMode.apiInfo, j, null, F);
           return;
         }
         if (window.transferMode && (!window.transferMode.toSide || window.transferMode.toSide === j || window.transferMode.toSide === "any")) {
-          const F = parseInt(R.data("index")), X = R.attr("data-identifier"), ce = re(), be = String(R.closest(".pt-transfer-group-container").attr("data-group-id") ?? "").trim();
+          const F = parseInt(D.data("index")), X = D.attr("data-identifier"), ce = re(), be = String(D.closest(".pt-transfer-group-container").attr("data-group-id") ?? "").trim();
           let ue = F;
           if ((ce == null ? void 0 : ce.id) !== "worldbook") {
             const qe = j === "single" ? window.singlePresetName : r(`#${j}-preset`).val();
@@ -5747,23 +5747,23 @@ function zt(e, t, n = {}) {
           return;
         }
         if (window.newEntryMode && window.newEntryMode.side === j) {
-          const F = parseInt(R.data("index")), X = R.attr("data-identifier"), ce = String(R.closest(".pt-transfer-group-container").attr("data-group-id") ?? "").trim(), be = j === "single" ? window.singlePresetName : r(`#${j}-preset`).val(), qe = Wr(be, "include_disabled").findIndex((mt) => mt.identifier === X);
+          const F = parseInt(D.data("index")), X = D.attr("data-identifier"), ce = String(D.closest(".pt-transfer-group-container").attr("data-group-id") ?? "").trim(), be = j === "single" ? window.singlePresetName : r(`#${j}-preset`).val(), qe = Wr(be, "include_disabled").findIndex((mt) => mt.identifier === X);
           window.newEntryMode.targetGroupId = ce, window.newEntryMode.targetIdentifier = String(X ?? "").trim(), Qa(window.newEntryMode.apiInfo, j, qe >= 0 ? qe : F);
           return;
         }
         if (window.moveMode && window.moveMode.side === j) {
-          const F = parseInt(R.data("index")), X = R.attr("data-identifier"), ce = String(R.closest(".pt-transfer-group-container").attr("data-group-id") ?? "").trim();
+          const F = parseInt(D.data("index")), X = D.attr("data-identifier"), ce = String(D.closest(".pt-transfer-group-container").attr("data-group-id") ?? "").trim();
           qa(window.moveMode.apiInfo, j, X, F, { targetGroupId: ce });
           return;
         }
-        const H = R.find(".entry-checkbox");
+        const H = D.find(".entry-checkbox");
         H.prop("checked", !H.prop("checked")).trigger("change");
       }
-    }), T.off("click", ".create-here-btn").on("click", ".create-here-btn", function(N) {
+    }), M.off("click", ".create-here-btn").on("click", ".create-here-btn", function(N) {
       N.preventDefault(), N.stopPropagation();
-      const L = B(this), R = parseInt(L.data("entry-index")), j = L.data("entry-side");
+      const R = z(this), D = parseInt(R.data("entry-index")), j = R.data("entry-side");
       let U;
-      if (j === "left" ? U = B("#left-preset").val() : j === "right" ? U = B("#right-preset").val() : j === "single" && (U = window.singlePresetName), !U) {
+      if (j === "left" ? U = z("#left-preset").val() : j === "right" ? U = z("#right-preset").val() : j === "single" && (U = window.singlePresetName), !U) {
         E.warning("请先选择目标预设");
         return;
       }
@@ -5772,7 +5772,7 @@ function zt(e, t, n = {}) {
         E.error("无法获取API信息");
         return;
       }
-      const F = L.closest(".entry-item"), X = F.attr("data-identifier"), ce = String(F.closest(".pt-transfer-group-container").attr("data-group-id") ?? "").trim(), be = Wr(U, "include_disabled"), ue = X ? be.findIndex((De) => De.identifier === X) : R, qe = {
+      const F = R.closest(".entry-item"), X = F.attr("data-identifier"), ce = String(F.closest(".pt-transfer-group-container").attr("data-group-id") ?? "").trim(), be = Wr(U, "include_disabled"), ue = X ? be.findIndex((De) => De.identifier === X) : D, qe = {
         name: "新提示词",
         content: "",
         role: "system",
@@ -5784,12 +5784,12 @@ function zt(e, t, n = {}) {
         injection_order: $e.injection_order,
         injection_trigger: [...$e.injection_trigger],
         isNewEntry: !0
-      }, mt = B("#auto-enable-entry").prop("checked");
+      }, mt = z("#auto-enable-entry").prop("checked");
       pc(
         H,
         U,
         qe,
-        `after-${ue >= 0 ? ue : R}`,
+        `after-${ue >= 0 ? ue : D}`,
         mt,
         "default",
         {
@@ -5803,10 +5803,10 @@ function zt(e, t, n = {}) {
       });
     });
   }
-  W(), v && (ew(i), Xy(i, t, f)), g && (c == null ? void 0 : c.id) === "worldbook" && f ? ks(c.id, f).then((B) => k(B)).catch(() => null) : h ? k(h) : w && k(w);
+  W(), v && (nw(i), Qy(i, t, f)), g && (c == null ? void 0 : c.id) === "worldbook" && f ? ks(c.id, f).then((z) => C(z)).catch(() => null) : m ? C(m) : y && C(y);
 }
-function At(e, t = {}) {
-  const n = S(), r = [];
+function Pt(e, t = {}) {
+  const n = k(), r = [];
   let o, i;
   e === "favorites" ? (o = Array.isArray(t.entries) ? t.entries : Array.isArray(window.ptFavoriteEntries) ? window.ptFavoriteEntries : [], i = t.listSelector || window.ptFavoriteListSelector || "#pt-favorites-entries-main") : e === "single" ? (o = window.singleEntries, i = "#single-entries-list") : (o = e === "left" ? window.leftEntries : window.rightEntries, i = `#${e}-entries-list`);
   const s = [];
@@ -5842,7 +5842,7 @@ function Sc(e) {
   return t + " | " + n + " | " + r + " | " + o + " | " + i;
 }
 function Yf(e, t, n) {
-  const r = S(), o = e === "single" ? "#single-entries-list" : `#${e}-entries-list`, i = r(o);
+  const r = k(), o = e === "single" ? "#single-entries-list" : `#${e}-entries-list`, i = r(o);
   if (!i.length) return !1;
   const s = e === "single" ? "singleEntries" : `${e}Entries`, a = window[s];
   let l = -1;
@@ -5858,13 +5858,13 @@ function Yf(e, t, n) {
   const p = d.find(".entry-name");
   if (p.length) {
     const g = n.isUninserted ? ' <span style="color: var(--pt-accent); font-size: calc(var(--pt-font-size) * 0.625);">🔸未插入</span>' : "";
-    p.html(`${D(String(n.name ?? ""))}${g}`);
+    p.html(`${G(String(n.name ?? ""))}${g}`);
   }
   const f = d.find(".entry-details");
   return f.length && f.text(Sc(n)), !0;
 }
 function qf(e, t) {
-  const n = S(), r = e === "single" ? "#single-entries-list" : `#${e}-entries-list`, o = n(r);
+  const n = k(), r = e === "single" ? "#single-entries-list" : `#${e}-entries-list`, o = n(r);
   if (!o.length) return !1;
   const i = Array.isArray(t) ? t : [t];
   if (i.length === 0) return !0;
@@ -5885,7 +5885,7 @@ const kc = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
   buildDetailsText: Sc,
   commitWorldbookPickTarget: $c,
   displayEntries: zt,
-  getSelectedEntries: At,
+  getSelectedEntries: Pt,
   loadAndDisplayEntries: ve,
   loadDualPresetMode: Kf,
   loadSinglePresetMode: Vf,
@@ -5917,7 +5917,7 @@ async function Xf(e, t, n, r) {
       forbid_overrides: a.forbid_overrides || !1,
       system_prompt: a.system_prompt || !1,
       marker: a.marker || !1
-    }, await e.presetManager.savePreset(t, o, { skipUpdate: !0 }), await Pt(e, t, o), console.log(`条目 "${n.name}" 已更新为 "${r.name}"`);
+    }, await e.presetManager.savePreset(t, o, { skipUpdate: !0 }), await At(e, t, o), console.log(`条目 "${n.name}" 已更新为 "${r.name}"`);
   } catch (o) {
     throw console.error("保存条目更改失败:", o), o;
   }
@@ -5927,7 +5927,7 @@ const Jf = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
   saveEntryChanges: Xf
 }, Symbol.toStringTag, { value: "Module" }));
 function Qf() {
-  const e = S();
+  const e = k();
   xe();
   const t = Y.getVars();
   e("#find-replace-modal").remove();
@@ -5979,7 +5979,7 @@ function Qf() {
   }, 100);
 }
 function Zf(e, t, n) {
-  const o = S()("#edit-entry-content");
+  const o = k()("#edit-entry-content");
   if (!o.length) {
     E.warning("未找到内容编辑区域");
     return;
@@ -6005,7 +6005,7 @@ const eg = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
 }, Symbol.toStringTag, { value: "Module" }));
 async function ri(e, t) {
   var a;
-  const n = S(), r = re(), o = ((a = r == null ? void 0 : r.ui) == null ? void 0 : a.containerLabel) ?? "预设", i = At(t);
+  const n = k(), r = re(), o = ((a = r == null ? void 0 : r.ui) == null ? void 0 : a.containerLabel) ?? "预设", i = Pt(t);
   let s;
   if (t === "single" ? s = window.singlePresetName : s = n(`#${t}-preset`).val(), i.length === 0) {
     E.warning("请至少选择一个条目进行删除");
@@ -6016,7 +6016,7 @@ async function ri(e, t) {
     return;
   }
   showConfirmDialog(
-    `确定要从${D(o)} "${D(s)}" 中删除 ${i.length} 个条目吗？此操作不可撤销。`,
+    `确定要从${G(o)} "${G(s)}" 中删除 ${i.length} 个条目吗？此操作不可撤销。`,
     async () => {
       try {
         const l = t === "single" ? "#single-delete" : `#${t}-delete`;
@@ -6062,7 +6062,7 @@ function Wr(e, t = "default") {
     return console.error("获取目标提示词列表失败:", r), [];
   }
 }
-function rv(e) {
+function iv(e) {
   e.prompt_order || (e.prompt_order = []);
   const t = 100001;
   let n = e.prompt_order.find((r) => r.character_id === t);
@@ -6085,20 +6085,20 @@ function rv(e) {
   }, e.prompt_order.push(n)), n;
 }
 function tg(e, t, n, r = null, o = !1, i = null, s = null, a = "default", l = !1, c = null) {
-  const d = S(), { isMobile: u, isSmallScreen: p, isPortrait: f } = Le();
+  const d = k(), { isMobile: u, isSmallScreen: p, isPortrait: f } = Le();
   xe(), d("#edit-entry-modal").remove();
-  const g = n.isNewEntry || !1, h = g ? "新建条目" : "编辑条目", m = Y.getVars(), w = g ? Su({ name: "新提示词" }) : ct(n), v = w.injection_position, _ = v == "relative" || v == null || v === "", A = v == "1" || v == "absolute", P = [
+  const g = n.isNewEntry || !1, m = g ? "新建条目" : "编辑条目", b = Y.getVars(), y = g ? Su({ name: "新提示词" }) : ct(n), v = y.injection_position, _ = v == "relative" || v == null || v === "", P = v == "1" || v == "absolute", A = [
     { value: "relative", label: "相对", selected: _ },
-    { value: "1", label: "聊天中", selected: A }
-  ], C = `
+    { value: "1", label: "聊天中", selected: P }
+  ], S = `
         <div id="edit-entry-modal">
             <div class="edit-modal-content">
                 <div class="edit-modal-header">
                     <div>
-                        <h2>${h}</h2>
+                        <h2>${m}</h2>
                     </div>
                     <div class="preset-info">预设: ${t}</div>
-                    <div class="edit-tip" style="margin-top: 8px; font-size: ${u ? "calc(var(--pt-font-size) * 0.75)" : "calc(var(--pt-font-size) * 0.6875)"}; color: ${m.tipColor}; text-align: center; opacity: 0.8;">
+                    <div class="edit-tip" style="margin-top: 8px; font-size: ${u ? "calc(var(--pt-font-size) * 0.75)" : "calc(var(--pt-font-size) * 0.6875)"}; color: ${b.tipColor}; text-align: center; opacity: 0.8;">
                         提示：只能通过点击"取消"按钮关闭此界面，避免误触
                     </div>
                 </div>
@@ -6107,16 +6107,16 @@ function tg(e, t, n, r = null, o = !1, i = null, s = null, a = "default", l = !1
                         <label for="edit-entry-name">
                             <span>条目名称</span>
                         </label>
-                        <input type="text" id="edit-entry-name" value="${w.name}" placeholder="输入条目名称...">
+                        <input type="text" id="edit-entry-name" value="${y.name}" placeholder="输入条目名称...">
                     </div>
                     <div class="form-field">
                         <label for="edit-entry-role">
                             <span>角色</span>
                         </label>
                         <select id="edit-entry-role">
-                            <option value="system" ${w.role === "system" ? "selected" : ""}>系统</option>
-                            <option value="user" ${w.role === "user" ? "selected" : ""}>用户</option>
-                            <option value="assistant" ${w.role === "assistant" ? "selected" : ""}>AI助手</option>
+                            <option value="system" ${y.role === "system" ? "selected" : ""}>系统</option>
+                            <option value="user" ${y.role === "user" ? "selected" : ""}>用户</option>
+                            <option value="assistant" ${y.role === "assistant" ? "selected" : ""}>AI助手</option>
                         </select>
                     </div>
                     <div class="form-field">
@@ -6124,22 +6124,22 @@ function tg(e, t, n, r = null, o = !1, i = null, s = null, a = "default", l = !1
                             <span>注入位置</span>
                         </label>
                         <select id="edit-entry-position">
-                            ${P.map(
-    (y) => `<option value="${y.value}" ${y.selected ? "selected" : ""}>${y.label}</option>`
+                            ${A.map(
+    (x) => `<option value="${x.value}" ${x.selected ? "selected" : ""}>${x.label}</option>`
   ).join("")}
                         </select>
                     </div>
-                    <div class="form-field" id="depth-field" style="display: ${A ? "block" : "none"};">
+                    <div class="form-field" id="depth-field" style="display: ${P ? "block" : "none"};">
                         <label for="edit-entry-depth">
                             <span>注入深度</span>
                         </label>
-                        <input type="number" id="edit-entry-depth" value="${w.injection_depth}" min="0" max="100">
+                        <input type="number" id="edit-entry-depth" value="${y.injection_depth}" min="0" max="100">
                     </div>
                     <div class="form-field">
                         <label for="edit-entry-content">
                             <span>内容</span>
                         </label>
-                        <textarea id="edit-entry-content" rows="8" placeholder="输入条目内容...">${w.content}</textarea>
+                        <textarea id="edit-entry-content" rows="8" placeholder="输入条目内容...">${y.content}</textarea>
                     </div>
                      <div class="form-field ai-assistant-section">
                         <label>
@@ -6160,7 +6160,7 @@ function tg(e, t, n, r = null, o = !1, i = null, s = null, a = "default", l = !1
                         <label for="edit-entry-order">
                             <span>注入顺序</span>
                         </label>
-                        <input type="number" id="edit-entry-order" value="${w.injection_order}">
+                        <input type="number" id="edit-entry-order" value="${y.injection_order}">
                     </div>
                     <div class="form-field">
                         <label>
@@ -6168,10 +6168,10 @@ function tg(e, t, n, r = null, o = !1, i = null, s = null, a = "default", l = !1
                         </label>
                         <div id="edit-entry-triggers" class="trigger-container">
                             ${mu.map(
-    (y) => `
+    (x) => `
                                 <label class="trigger-label">
-                                    <input type="checkbox" class="trigger-checkbox" value="${y}" ${w.injection_trigger.includes(y) ? "checked" : ""}>
-                                    <span>${hu[y] || y}</span>
+                                    <input type="checkbox" class="trigger-checkbox" value="${x}" ${y.injection_trigger.includes(x) ? "checked" : ""}>
+                                    <span>${hu[x] || x}</span>
                                 </label>
                             `
   ).join("")}
@@ -6186,9 +6186,9 @@ function tg(e, t, n, r = null, o = !1, i = null, s = null, a = "default", l = !1
             </div>
         </div>
     `;
-  d("body").append(C);
-  const b = d("#edit-entry-modal")[0];
-  b && (b.style.setProperty("--pt-font-size", m.fontSize), b.style.setProperty("--pt-accent-color", m.accentColor), b.style.setProperty("--pt-accent-color-muted", m.accentMutedColor || m.accentColor), b.style.setProperty("--pt-body-color", m.textColor), b.style.setProperty("--pt-border-color", m.borderColor)), d("#edit-entry-modal .edit-modal-header > div").first().find("span").first().remove(), d("#cancel-edit").text("取消"), d("#edit-entry-modal").data({
+  d("body").append(S);
+  const h = d("#edit-entry-modal")[0];
+  h && (h.style.setProperty("--pt-font-size", b.fontSize), h.style.setProperty("--pt-accent-color", b.accentColor), h.style.setProperty("--pt-accent-color-muted", b.accentMutedColor || b.accentColor), h.style.setProperty("--pt-body-color", b.textColor), h.style.setProperty("--pt-border-color", b.borderColor)), d("#edit-entry-modal .edit-modal-header > div").first().find("span").first().remove(), d("#cancel-edit").text("取消"), d("#edit-entry-modal").data({
     apiInfo: e,
     presetName: t,
     entry: n,
@@ -6201,7 +6201,7 @@ function tg(e, t, n, r = null, o = !1, i = null, s = null, a = "default", l = !1
   }), ng(u), rg(e, t, n, r, o, i, a, l, c);
 }
 function ng(e, t, n) {
-  const r = S(), o = Y.getVars(), i = `
+  const r = k(), o = Y.getVars(), i = `
         #edit-entry-modal {
             --pt-font-size: ${o.fontSize};
             --pt-accent-color: ${o.accentColor};
@@ -6339,14 +6339,14 @@ function ng(e, t, n) {
   s.rel = "stylesheet", s.href = "./scripts/extensions/third-party/preset-transfer/src/styles/edit-modal.css", document.querySelector(`link[href="${s.href}"]`) || document.head.appendChild(s);
 }
 function rg(e, t, n, r = null, o = !1, i = null, s = "default", a = !1, l = null) {
-  const c = S(), d = c("#edit-entry-modal"), u = n.isNewEntry || !1;
+  const c = k(), d = c("#edit-entry-modal"), u = n.isNewEntry || !1;
   try {
-    const f = ee(e, t), g = rr(f, "include_disabled"), h = c("#ai-style-entry-selector");
-    g.length > 0 && g.forEach((m) => {
-      h.append(
+    const f = ee(e, t), g = rr(f, "include_disabled"), m = c("#ai-style-entry-selector");
+    g.length > 0 && g.forEach((b) => {
+      m.append(
         c("<option>", {
-          value: m.identifier,
-          text: m.name
+          value: b.identifier,
+          text: b.name
         })
       );
     });
@@ -6356,26 +6356,26 @@ function rg(e, t, n, r = null, o = !1, i = null, s = "default", a = !1, l = null
   c("#ai-convert-btn, #ai-create-btn").prop("disabled", !1);
   const p = async (f) => {
     const g = c("#ai-style-entry-selector").val();
-    let h;
+    let m;
     if (g) {
-      if (h = ee(e, t).prompts.find((_) => _.identifier === g), !h) {
+      if (m = ee(e, t).prompts.find((_) => _.identifier === g), !m) {
         alert("找不到指定的参考条目。");
         return;
       }
-    } else if (h = {
+    } else if (m = {
       name: c("#edit-entry-name").val() || "当前条目",
       content: c("#edit-entry-content").val() || "",
       role: c("#edit-entry-role").val() || "system"
-    }, !h.content.trim()) {
+    }, !m.content.trim()) {
       alert("当前条目内容为空，请输入内容或选择参考条目。");
       return;
     }
-    const m = {
+    const b = {
       name: c("#edit-entry-name").val(),
       content: c("#edit-entry-content").val()
-    }, w = c("#ai-additional-prompt").val();
+    }, y = c("#ai-additional-prompt").val();
     try {
-      const v = await callAIAssistant(e, f, m, h, w);
+      const v = await callAIAssistant(e, f, b, m, y);
       c("#edit-entry-name").val(v.name), c("#edit-entry-content").val(v.content), console.log(`AI ${f === "convert" ? "格式转换" : "辅助创作"}完成`);
     } catch {
     }
@@ -6399,15 +6399,15 @@ function rg(e, t, n, r = null, o = !1, i = null, s = "default", a = !1, l = null
         g.injection_position = null, g.injection_depth = 4;
       else {
         g.injection_position = 1;
-        const m = parseInt(c("#edit-entry-depth").val(), 10);
-        g.injection_depth = isNaN(m) ? 4 : m;
+        const b = parseInt(c("#edit-entry-depth").val(), 10);
+        g.injection_depth = isNaN(b) ? 4 : b;
       }
       if (!g.name) {
         alert("请输入条目名称");
         return;
       }
-      const h = u ? "创建中..." : "保存中...";
-      if (c("#save-entry-changes").prop("disabled", !0).text(h), u ? (await pc(
+      const m = u ? "创建中..." : "保存中...";
+      if (c("#save-entry-changes").prop("disabled", !0).text(m), u ? (await pc(
         e,
         t,
         g,
@@ -6416,8 +6416,8 @@ function rg(e, t, n, r = null, o = !1, i = null, s = "default", a = !1, l = null
         s,
         l || {}
       ), c("#auto-close-modal").prop("checked") && c("#preset-transfer-modal").remove()) : (await Xf(e, t, n, g), console.log("条目已成功更新")), d.remove(), a) {
-        const m = c("#compare-modal");
-        m.length && (m.show(), setTimeout(() => {
+        const b = c("#compare-modal");
+        b.length && (b.show(), setTimeout(() => {
           mc(e);
         }, 100));
       }
@@ -6446,12 +6446,12 @@ const og = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
   bindEditModalEvents: rg,
   createEditEntryModal: tg,
   deleteSelectedEntries: ri,
-  getOrCreateDummyCharacterPromptOrder: rv,
+  getOrCreateDummyCharacterPromptOrder: iv,
   getTargetPromptsList: Wr
 }, Symbol.toStringTag, { value: "Module" }));
-function ov() {
+function sv() {
   try {
-    const e = S(), t = e("body").css("background-color") || e(":root").css("background-color") || e("html").css("background-color");
+    const e = k(), t = e("body").css("background-color") || e(":root").css("background-color") || e("html").css("background-color");
     if (t && t !== "rgba(0, 0, 0, 0)") {
       const n = t.match(/\d+/g);
       if (n && n.length >= 3)
@@ -6461,13 +6461,13 @@ function ov() {
   }
   return !1;
 }
-function iv() {
+function av() {
   console.log("PresetTransfer: theme toggle is deprecated and now a no-op.");
 }
-function sv() {
+function lv() {
 }
-function av() {
-  const e = S();
+function cv() {
+  const e = k();
   if (!e("#preset-transfer-modal").length) return;
   const { isMobile: n, isSmallScreen: r, isPortrait: o } = Le(), i = e("#compare-modal");
   let s = null;
@@ -6511,17 +6511,17 @@ function av() {
     p && ve(p);
   }
 }
-function lv() {
+function dv() {
 }
 const _c = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
   __proto__: null,
-  initializeThemeSettings: lv,
-  isDarkTheme: ov,
-  toggleTransferToolTheme: iv,
-  updateModalTheme: av,
-  updateThemeButton: sv
-}, Symbol.toStringTag, { value: "Module" })), Wd = 4, cv = 500, ga = "pt-dragging", dv = "g:", pv = "w:";
-function uv(e) {
+  initializeThemeSettings: dv,
+  isDarkTheme: sv,
+  toggleTransferToolTheme: av,
+  updateModalTheme: cv,
+  updateThemeButton: lv
+}, Symbol.toStringTag, { value: "Module" })), Wd = 4, pv = 500, ga = "pt-dragging", uv = "g:", fv = "w:";
+function gv(e) {
   return !(!e || e.isPrimary === !1 || e.pointerType !== "touch" && e.pointerType !== "pen" && e.button != null && e.button !== 0);
 }
 function ig(e) {
@@ -6546,14 +6546,14 @@ function Et(e, t, n) {
 function sg(e, t) {
   return !!Et(e, ".pt-wb-drag-handle", t);
 }
-function fv(e) {
+function mv(e) {
   return (e == null ? void 0 : e.pointerType) === "touch" || (e == null ? void 0 : e.pointerType) === "pen";
 }
-function gv(e, t) {
+function hv(e, t) {
   const n = e.createElement("div");
   return n.className = "pt-wb-drag-placeholder", n.style.height = `${Math.max(8, t.height)}px`, n.style.width = `${Math.max(40, t.width)}px`, n;
 }
-function mv(e, t, n, r) {
+function bv(e, t, n, r) {
   return e.classList.add("pt-wb-drag-ghost"), e.style.position = "fixed", e.style.boxSizing = "border-box", e.style.width = `${t.width}px`, e.style.left = `${t.left}px`, e.style.top = `${t.top}px`, e.style.zIndex = "2147483647", e.style.pointerEvents = "none", (o, i) => {
     e.style.left = `${o - n}px`, e.style.top = `${i - r}px`;
   };
@@ -6569,28 +6569,28 @@ function il(e, t, n) {
     !c || c === n || String(((o = c.getAttribute) == null ? void 0 : o.call(c, "data-pt-bucket")) ?? "").trim() === t && ((s = (i = c.classList) == null ? void 0 : i.contains) != null && s.call(i, "pt-wb-subgroup") || (l = (a = c.classList) == null ? void 0 : a.contains) != null && l.call(a, "pt-wb-item")) && r.push(c);
   return r;
 }
-function hv(e, t) {
+function yv(e, t) {
   var s, a, l, c;
   const n = ag(e), r = il(n, t, null), o = [], i = /* @__PURE__ */ new Set();
   for (const d of r) {
     if ((a = (s = d.classList) == null ? void 0 : s.contains) != null && a.call(s, "pt-wb-subgroup")) {
-      const u = ig(d.getAttribute("data-pt-sub")), p = u ? `${dv}${u}` : "";
+      const u = ig(d.getAttribute("data-pt-sub")), p = u ? `${uv}${u}` : "";
       if (!p || i.has(p)) continue;
       i.add(p), o.push(p);
       continue;
     }
     if ((c = (l = d.classList) == null ? void 0 : l.contains) != null && c.call(l, "pt-wb-item")) {
-      const u = String(d.getAttribute("data-pt-name") ?? "").trim(), p = u ? `${pv}${u}` : "";
+      const u = String(d.getAttribute("data-pt-name") ?? "").trim(), p = u ? `${fv}${u}` : "";
       if (!p || i.has(p)) continue;
       i.add(p), o.push(p);
     }
   }
   return o;
 }
-function bv(e) {
+function wv(e) {
   return e ? Array.from(e.querySelectorAll(".pt-wb-item")).map((t) => String(t.getAttribute("data-pt-name") ?? "").trim()).filter(Boolean) : [];
 }
-function yv({ rootEl: e, targetEl: t }) {
+function vv({ rootEl: e, targetEl: t }) {
   var i;
   if (Et(t, "button", e)) return null;
   if (sg(t, e)) {
@@ -6607,11 +6607,11 @@ function yv({ rootEl: e, targetEl: t }) {
   const o = Et(r, ".pt-wb-subgroup", e);
   return o ? { type: "group", sourceEl: o } : null;
 }
-function wv(e) {
+function xv(e) {
   var t, n, r, o;
   return e ? String(((t = e.getAttribute) == null ? void 0 : t.call(e, "data-pt-bucket")) ?? "").trim() || String(((o = (r = (n = e.closest) == null ? void 0 : n.call(e, "[data-pt-bucket]")) == null ? void 0 : r.getAttribute) == null ? void 0 : o.call(r, "data-pt-bucket")) ?? "").trim() : "";
 }
-function vv(e) {
+function $v(e) {
   var r, o;
   const t = (r = e == null ? void 0 : e.closest) == null ? void 0 : r.call(e, ".pt-wb-subgroup");
   if (!t) return "";
@@ -6630,50 +6630,50 @@ function lg({
   let c = null, d = null, u = null, p = null, f = null;
   const g = () => {
     d && (clearTimeout(d), d = null);
-  }, h = () => {
-    u && (clearTimeout(u), u = null);
   }, m = () => {
+    u && (clearTimeout(u), u = null);
+  }, b = () => {
     p && p(), p = null, f && (clearTimeout(f), f = null);
-  }, w = () => {
+  }, y = () => {
     if (p) return;
-    const T = (N) => {
-      N.preventDefault(), N.stopImmediatePropagation(), m();
+    const M = (N) => {
+      N.preventDefault(), N.stopImmediatePropagation(), b();
     };
-    i.addEventListener("click", T, !0), p = () => i.removeEventListener("click", T, !0), f = setTimeout(() => {
-      m();
+    i.addEventListener("click", M, !0), p = () => i.removeEventListener("click", M, !0), f = setTimeout(() => {
+      b();
     }, 1200);
   }, v = () => {
-    i.removeEventListener("pointermove", M, !0), i.removeEventListener("pointerup", z, !0), i.removeEventListener("pointercancel", O, !0), s.removeEventListener("blur", k, !0), i.removeEventListener("visibilitychange", I, !0), g(), h();
+    i.removeEventListener("pointermove", T, !0), i.removeEventListener("pointerup", B, !0), i.removeEventListener("pointercancel", O, !0), s.removeEventListener("blur", C, !0), i.removeEventListener("visibilitychange", I, !0), g(), m();
   }, _ = () => {
-    i.addEventListener("pointermove", M, { capture: !0, passive: !1 }), i.addEventListener("pointerup", z, { capture: !0, passive: !1 }), i.addEventListener("pointercancel", O, { capture: !0, passive: !1 }), s.addEventListener("blur", k, { capture: !0, passive: !0 }), i.addEventListener("visibilitychange", I, { capture: !0, passive: !0 });
-  }, A = ({ ctx: T, commit: N }) => {
-    var L, R, j, U, H, F, X;
-    if (T) {
+    i.addEventListener("pointermove", T, { capture: !0, passive: !1 }), i.addEventListener("pointerup", B, { capture: !0, passive: !1 }), i.addEventListener("pointercancel", O, { capture: !0, passive: !1 }), s.addEventListener("blur", C, { capture: !0, passive: !0 }), i.addEventListener("visibilitychange", I, { capture: !0, passive: !0 });
+  }, P = ({ ctx: M, commit: N }) => {
+    var R, D, j, U, H, F, X;
+    if (M) {
       try {
-        (j = (R = (L = T.sourceEl) == null ? void 0 : L.classList) == null ? void 0 : R.remove) == null || j.call(R, "pt-wb-drag-source-hidden");
+        (j = (D = (R = M.sourceEl) == null ? void 0 : R.classList) == null ? void 0 : D.remove) == null || j.call(D, "pt-wb-drag-source-hidden");
       } catch {
       }
       try {
-        (H = (U = T.ghostEl) == null ? void 0 : U.remove) == null || H.call(U);
+        (H = (U = M.ghostEl) == null ? void 0 : U.remove) == null || H.call(U);
       } catch {
       }
       try {
-        N && T.placeholderEl && T.sourceEl ? T.placeholderEl.replaceWith(T.sourceEl) : (X = (F = T.placeholderEl) == null ? void 0 : F.remove) == null || X.call(F);
+        N && M.placeholderEl && M.sourceEl ? M.placeholderEl.replaceWith(M.sourceEl) : (X = (F = M.placeholderEl) == null ? void 0 : F.remove) == null || X.call(F);
       } catch {
       }
     }
-  }, P = (T) => {
+  }, A = (M) => {
     var F, X;
     const N = c;
     if (!N || N.started) return;
-    const { sourceEl: L } = N;
-    if (!(L != null && L.isConnected)) {
-      y({ commit: !1 });
+    const { sourceEl: R } = N;
+    if (!(R != null && R.isConnected)) {
+      x({ commit: !1 });
       return;
     }
-    N.started = !0, g(), h(), w();
+    N.started = !0, g(), m(), y();
     try {
-      (F = L == null ? void 0 : L.setPointerCapture) == null || F.call(L, T.pointerId);
+      (F = R == null ? void 0 : R.setPointerCapture) == null || F.call(R, M.pointerId);
     } catch {
     }
     try {
@@ -6681,135 +6681,135 @@ function lg({
     } catch {
     }
     u = setTimeout(() => {
-      !c || !c.started || y({ commit: !1 });
+      !c || !c.started || x({ commit: !1 });
     }, 12e3);
-    const R = L.getBoundingClientRect(), j = T.clientX - R.left, U = T.clientY - R.top;
-    N.placeholderEl = gv(i, R);
+    const D = R.getBoundingClientRect(), j = M.clientX - D.left, U = M.clientY - D.top;
+    N.placeholderEl = hv(i, D);
     try {
-      (X = L.parentNode) == null || X.insertBefore(N.placeholderEl, L.nextSibling);
+      (X = R.parentNode) == null || X.insertBefore(N.placeholderEl, R.nextSibling);
     } catch {
     }
-    const H = L.cloneNode(!0);
-    i.body.appendChild(H), N.ghostEl = H, N.moveGhost = mv(H, R, j, U), L.classList.add("pt-wb-drag-source-hidden"), N.moveGhost(T.clientX, T.clientY);
-  }, C = (T) => {
+    const H = R.cloneNode(!0);
+    i.body.appendChild(H), N.ghostEl = H, N.moveGhost = bv(H, D, j, U), R.classList.add("pt-wb-drag-source-hidden"), N.moveGhost(M.clientX, M.clientY);
+  }, S = (M) => {
     const N = c;
     if (!(N != null && N.placeholderEl)) return;
-    const L = N.bucketId;
-    if (!L) return;
+    const R = N.bucketId;
+    if (!R) return;
+    const D = N.containerEl;
+    if (!D) return;
+    const j = D.getBoundingClientRect();
+    if (!(M.clientX >= j.left && M.clientX <= j.right && M.clientY >= j.top && M.clientY <= j.bottom)) return;
+    const F = il(D, R, N.sourceEl).find((X) => M.clientY < Fd(X)) || null;
+    if (F) {
+      D.insertBefore(N.placeholderEl, F);
+      return;
+    }
+    D.appendChild(N.placeholderEl);
+  }, h = (M) => {
+    const N = c;
+    if (!(N != null && N.placeholderEl)) return;
     const R = N.containerEl;
     if (!R) return;
-    const j = R.getBoundingClientRect();
-    if (!(T.clientX >= j.left && T.clientX <= j.right && T.clientY >= j.top && T.clientY <= j.bottom)) return;
-    const F = il(R, L, N.sourceEl).find((X) => T.clientY < Fd(X)) || null;
-    if (F) {
-      R.insertBefore(N.placeholderEl, F);
+    const D = R.getBoundingClientRect();
+    if (!(M.clientX >= D.left && M.clientX <= D.right && M.clientY >= D.top && M.clientY <= D.bottom)) return;
+    const H = (N.isBucketRootContainer ? il(R, N.bucketId, N.sourceEl) : Array.from(R.querySelectorAll(".pt-wb-item")).filter((F) => F && F !== N.sourceEl)).find((F) => M.clientY < Fd(F)) || null;
+    if (H) {
+      R.insertBefore(N.placeholderEl, H);
       return;
     }
     R.appendChild(N.placeholderEl);
-  }, b = (T) => {
-    const N = c;
-    if (!(N != null && N.placeholderEl)) return;
-    const L = N.containerEl;
-    if (!L) return;
-    const R = L.getBoundingClientRect();
-    if (!(T.clientX >= R.left && T.clientX <= R.right && T.clientY >= R.top && T.clientY <= R.bottom)) return;
-    const H = (N.isBucketRootContainer ? il(L, N.bucketId, N.sourceEl) : Array.from(L.querySelectorAll(".pt-wb-item")).filter((F) => F && F !== N.sourceEl)).find((F) => T.clientY < Fd(F)) || null;
-    if (H) {
-      L.insertBefore(N.placeholderEl, H);
+  }, w = (M) => {
+    if (!(M != null && M.started)) return;
+    if (M.type === "group" || M.type === "item" && M.isBucketRootContainer) {
+      const R = yv(e, M.bucketId);
+      a == null || a({ bucketId: M.bucketId, order: R });
       return;
     }
-    L.appendChild(N.placeholderEl);
-  }, x = (T) => {
-    if (!(T != null && T.started)) return;
-    if (T.type === "group" || T.type === "item" && T.isBucketRootContainer) {
-      const L = hv(e, T.bucketId);
-      a == null || a({ bucketId: T.bucketId, order: L });
-      return;
-    }
-    const N = bv(T.containerEl);
-    T.groupName && (l == null || l({ bucketId: T.bucketId, groupName: T.groupName, itemOrder: N }));
-  }, y = ({ commit: T }) => {
+    const N = wv(M.containerEl);
+    M.groupName && (l == null || l({ bucketId: M.bucketId, groupName: M.groupName, itemOrder: N }));
+  }, x = ({ commit: M }) => {
     const N = c;
     if (c = null, v(), !!N) {
-      A({ ctx: N, commit: T });
+      P({ ctx: N, commit: M });
       try {
         e.classList.remove(ga);
       } catch {
       }
-      N.started && T && x(N);
+      N.started && M && w(N);
     }
   };
-  function k() {
-    y({ commit: !1 });
+  function C() {
+    x({ commit: !1 });
   }
   function I() {
-    i.hidden && y({ commit: !1 });
+    i.hidden && x({ commit: !1 });
   }
-  const M = (T) => {
+  const T = (M) => {
     var j;
-    if (!c || T.pointerId != null && T.pointerId !== c.pointerId) return;
+    if (!c || M.pointerId != null && M.pointerId !== c.pointerId) return;
     if (!e.isConnected) {
-      y({ commit: !1 });
+      x({ commit: !1 });
       return;
     }
-    const N = T.clientX - c.startX, L = T.clientY - c.startY, R = N * N + L * L > Wd * Wd;
+    const N = M.clientX - c.startX, R = M.clientY - c.startY, D = N * N + R * R > Wd * Wd;
     if (!c.started) {
-      if (!R) return;
+      if (!D) return;
       if (c.isTouch && !c.fromHandle) {
-        y({ commit: !1 });
+        x({ commit: !1 });
         return;
       }
-      if (P(T), !(c != null && c.started)) return;
+      if (A(M), !(c != null && c.started)) return;
     }
-    T.cancelable && T.preventDefault(), (j = c.moveGhost) == null || j.call(c, T.clientX, T.clientY), c.type === "group" ? C(T) : b(T);
+    M.cancelable && M.preventDefault(), (j = c.moveGhost) == null || j.call(c, M.clientX, M.clientY), c.type === "group" ? S(M) : h(M);
   };
-  function z(T) {
-    c && (T.pointerId != null && T.pointerId !== c.pointerId || (c.started && T.cancelable && T.preventDefault(), y({ commit: !!c.started })));
+  function B(M) {
+    c && (M.pointerId != null && M.pointerId !== c.pointerId || (c.started && M.cancelable && M.preventDefault(), x({ commit: !!c.started })));
   }
-  function O(T) {
-    c && (T.pointerId != null && T.pointerId !== c.pointerId || y({ commit: !1 }));
+  function O(M) {
+    c && (M.pointerId != null && M.pointerId !== c.pointerId || x({ commit: !1 }));
   }
-  const W = (T) => {
-    if (c || !uv(T) || typeof t == "function" && t()) return;
-    const N = yv({ rootEl: e, targetEl: T.target });
+  const W = (M) => {
+    if (c || !gv(M) || typeof t == "function" && t()) return;
+    const N = vv({ rootEl: e, targetEl: M.target });
     if (!N) return;
-    const { type: L, sourceEl: R } = N, j = wv(R);
+    const { type: R, sourceEl: D } = N, j = xv(D);
     if (!j) return;
-    const U = sg(T.target, e), H = fv(T), F = ag(e), X = L === "group" ? F : R.closest(".pt-wb-subgroup-body") || R.parentElement || F;
+    const U = sg(M.target, e), H = mv(M), F = ag(e), X = R === "group" ? F : D.closest(".pt-wb-subgroup-body") || D.parentElement || F;
     c = {
-      pointerId: T.pointerId,
-      pointerType: T.pointerType,
+      pointerId: M.pointerId,
+      pointerType: M.pointerType,
       isTouch: H,
       fromHandle: U,
-      startX: T.clientX,
-      startY: T.clientY,
+      startX: M.clientX,
+      startY: M.clientY,
       started: !1,
-      type: L,
+      type: R,
       bucketId: j,
-      groupName: L === "item" ? vv(R) : "",
+      groupName: R === "item" ? $v(D) : "",
       bucketRootEl: F,
       containerEl: X,
       isBucketRootContainer: X === F,
-      sourceEl: R,
+      sourceEl: D,
       placeholderEl: null,
       ghostEl: null,
       moveGhost: null
-    }, _(), U && T.cancelable && T.preventDefault(), c.isTouch && (U || (d = setTimeout(() => {
-      !c || c.started || P(T);
-    }, cv)));
-  }, B = () => {
-    y({ commit: !1 }), m(), e.removeEventListener("pointerdown", W, !0);
+    }, _(), U && M.cancelable && M.preventDefault(), c.isTouch && (U || (d = setTimeout(() => {
+      !c || c.started || A(M);
+    }, pv)));
+  }, z = () => {
+    x({ commit: !1 }), b(), e.removeEventListener("pointerdown", W, !0);
     try {
       e.classList.remove(ga);
     } catch {
     }
     try {
-      i.querySelectorAll(".pt-wb-drag-ghost, .pt-wb-drag-placeholder").forEach((T) => T.remove());
+      i.querySelectorAll(".pt-wb-drag-ghost, .pt-wb-drag-placeholder").forEach((M) => M.remove());
     } catch {
     }
     delete e.__ptWorldbookOrderDndCleanup;
   };
-  e.__ptWorldbookOrderDndCleanup = B, e.addEventListener("pointerdown", W, !0);
+  e.__ptWorldbookOrderDndCleanup = z, e.addEventListener("pointerdown", W, !0);
 }
 function cg(e) {
   var t;
@@ -7151,8 +7151,8 @@ function pg(e) {
   `;
 }
 const ug = "pt-preset-list-grouping-state", fg = "presetListGroupingState", sl = "g:", al = "p:", Ud = /* @__PURE__ */ new Set();
-function xv(e) {
-  const t = S();
+function Sv(e) {
+  const t = k();
   if (!t || !e) return;
   t(e).find("select.select2-hidden-accessible").filter((o, i) => {
     const s = t(i).data("select2");
@@ -7168,7 +7168,7 @@ function oo(e, t = {}) {
     const i = document.getElementById(e);
     if (!i || n && !i.classList.contains(n)) return;
     const s = o == null ? void 0 : o.target, a = s instanceof Element && i.contains(s), l = s instanceof Element && s.closest(".select2-container, .select2-dropdown");
-    a && (l || xv(i));
+    a && (l || Sv(i));
   };
   document.addEventListener("wheel", r, { capture: !0, passive: !0 }), document.addEventListener("touchmove", r, { capture: !0, passive: !0 }), document.addEventListener("scroll", r, { capture: !0, passive: !0 });
 }
@@ -7242,7 +7242,7 @@ function ir(e) {
   }
   return t;
 }
-function $v(e, t) {
+function kv(e, t) {
   const n = Se(e), r = Array.isArray(t) ? t : [], o = [], i = /* @__PURE__ */ new Set(), s = n.groups || {}, a = /* @__PURE__ */ new Set();
   for (const l of Object.values(s))
     for (const c of Array.isArray(l) ? l : []) {
@@ -7320,7 +7320,7 @@ function mg(e, t) {
   }
   return n.order = i, Se(n);
 }
-function Sv(e, { presetNames: t, groupName: n }) {
+function _v(e, { presetNames: t, groupName: n }) {
   const r = String(n ?? "").trim();
   if (!r) return Se(e);
   let o = Se(e);
@@ -7337,7 +7337,7 @@ function Sv(e, { presetNames: t, groupName: n }) {
     return d.type !== "item" ? !0 : !i.includes(String(d.value ?? "").trim());
   }), Se(o);
 }
-function kv(e, t, n) {
+function Cv(e, t, n) {
   const r = Se(e), o = String(t ?? "").trim(), i = String(n ?? "").trim();
   if (!o || !i || o === i || !r.groups[o] || r.groups[i]) return r;
   const s = r.groups[o];
@@ -7348,7 +7348,7 @@ function kv(e, t, n) {
     return d.type === "group" && String(d.value ?? "").trim() === o ? l : c;
   }), l && !r.order.includes(l) && r.order.push(l), a && (r.order = r.order.filter((c) => c !== a)), Se(r);
 }
-function _v(e, t) {
+function Iv(e, t) {
   const n = Se(e), r = String(t ?? "").trim();
   if (!r || !n.groups[r]) return n;
   const o = Array.isArray(n.groups[r]) ? n.groups[r] : [];
@@ -7363,7 +7363,7 @@ function _v(e, t) {
 }
 function cl(e) {
   var i;
-  const t = S();
+  const t = k();
   if (!((i = t == null ? void 0 : t.fn) != null && i.select2))
     return console.warn("[PresetListGrouping] Select2 not available"), !1;
   const n = t(e);
@@ -7392,13 +7392,13 @@ function cl(e) {
       break;
     }
   const o = Y.getVars();
-  return n[0] && (n[0].style.setProperty("--pt-section-bg", o.sectionBg), n[0].style.setProperty("--pt-border", o.borderColor), n[0].style.setProperty("--pt-text", o.textColor), n[0].style.setProperty("--pt-tip", o.tipColor)), Cv(n[0]), console.log("[PresetListGrouping] Initialized successfully"), !0;
+  return n[0] && (n[0].style.setProperty("--pt-section-bg", o.sectionBg), n[0].style.setProperty("--pt-border", o.borderColor), n[0].style.setProperty("--pt-text", o.textColor), n[0].style.setProperty("--pt-tip", o.tipColor)), Av(n[0]), console.log("[PresetListGrouping] Initialized successfully"), !0;
 }
-function Cv(e) {
-  const t = S(), n = t(e);
+function Av(e) {
+  const t = k(), n = t(e);
   n.data("ptPresetListGroupingBound") || (n.data("ptPresetListGroupingBound", !0), n.off("select2:open.pt-preset-list-grouping").on("select2:open.pt-preset-list-grouping", () => {
     setTimeout(() => {
-      if (Iv(e), n.closest(".drawer-content").length) {
+      if (Pv(e), n.closest(".drawer-content").length) {
         const o = t(".select2-dropdown");
         if (o.length) {
           let i = null;
@@ -7415,13 +7415,13 @@ function Cv(e) {
               const p = l[0].scrollHeight > l[0].clientHeight && l[0].scrollTop < l[0].scrollHeight - l[0].clientHeight, f = l[0].scrollTop > 0;
               let g = 0;
               if (s.type === "touchmove") {
-                const h = (d = (c = s.originalEvent) == null ? void 0 : c.touches) == null ? void 0 : d[0];
-                if (!h) return;
+                const m = (d = (c = s.originalEvent) == null ? void 0 : c.touches) == null ? void 0 : d[0];
+                if (!m) return;
                 if (i === null) {
-                  i = h.clientY;
+                  i = m.clientY;
                   return;
                 }
-                g = i - h.clientY, i = h.clientY;
+                g = i - m.clientY, i = m.clientY;
               } else
                 g = typeof ((u = s.originalEvent) == null ? void 0 : u.deltaY) == "number" ? s.originalEvent.deltaY : 0;
               if (g === 0) return;
@@ -7437,71 +7437,71 @@ function Cv(e) {
     t(".select2-dropdown").off(".pt-scroll");
   }));
 }
-function Iv(e) {
-  const t = S(), r = t(e).data("select2"), o = r != null && r.$dropdown ? t(r.$dropdown) : t(".select2-container--open .select2-dropdown").first();
+function Pv(e) {
+  const t = k(), r = t(e).data("select2"), o = r != null && r.$dropdown ? t(r.$dropdown) : t(".select2-container--open .select2-dropdown").first();
   if (!(o != null && o.length)) return;
   const i = o.find(".select2-results__options").first();
   if (!(i != null && i.length)) return;
   const s = Hi(ll()), a = i.find("li.select2-results__option").detach().toArray();
   if (!a.length) return;
   const l = /* @__PURE__ */ new Map();
-  for (const w of a) {
-    const v = t(w), _ = String(v.text() ?? "").trim();
-    _ && l.set(_, w);
+  for (const y of a) {
+    const v = t(y), _ = String(v.text() ?? "").trim();
+    _ && l.set(_, y);
   }
   const c = /* @__PURE__ */ new Set(), d = /* @__PURE__ */ new Map();
-  for (const [w, v] of Object.entries(s.groups || {})) {
-    const _ = ir(v).filter((A) => l.has(A));
-    d.set(w, _);
-    for (const A of _) c.add(A);
+  for (const [y, v] of Object.entries(s.groups || {})) {
+    const _ = ir(v).filter((P) => l.has(P));
+    d.set(y, _);
+    for (const P of _) c.add(P);
   }
-  const u = [], p = /* @__PURE__ */ new Set(), f = /* @__PURE__ */ new Set(), g = (w) => {
-    var y;
-    const v = String(w ?? "").trim();
+  const u = [], p = /* @__PURE__ */ new Set(), f = /* @__PURE__ */ new Set(), g = (y) => {
+    var x;
+    const v = String(y ?? "").trim();
     if (!v || p.has(v)) return;
     p.add(v);
     const _ = d.get(v) || [];
     if (!_.length) return;
-    const P = !(((y = s.collapsed) == null ? void 0 : y[v]) || !1), C = document.createElement("li");
-    C.className = "select2-results__option select2-results__option--group pt-preset-list-group", C.setAttribute("role", "group"), C.setAttribute("data-pt-group", v);
-    const b = document.createElement("strong");
-    b.className = "select2-results__group", b.textContent = `${v} (${_.length})`, b.style.cursor = "pointer";
-    const x = document.createElement("ul");
-    x.className = "select2-results__options select2-results__options--nested", x.setAttribute("role", "none"), x.style.display = P ? "" : "none";
-    for (const k of _) {
-      const I = l.get(k);
-      I && x.appendChild(I);
+    const A = !(((x = s.collapsed) == null ? void 0 : x[v]) || !1), S = document.createElement("li");
+    S.className = "select2-results__option select2-results__option--group pt-preset-list-group", S.setAttribute("role", "group"), S.setAttribute("data-pt-group", v);
+    const h = document.createElement("strong");
+    h.className = "select2-results__group", h.textContent = `${v} (${_.length})`, h.style.cursor = "pointer";
+    const w = document.createElement("ul");
+    w.className = "select2-results__options select2-results__options--nested", w.setAttribute("role", "none"), w.style.display = A ? "" : "none";
+    for (const C of _) {
+      const I = l.get(C);
+      I && w.appendChild(I);
     }
-    C.appendChild(b), C.appendChild(x), u.push(C), t(b).on("click", function(k) {
-      k.preventDefault(), k.stopPropagation();
-      const I = x.style.display === "none";
-      x.style.display = I ? "" : "none";
-      const M = gg(ll(), v, !I);
-      tt(M);
+    S.appendChild(h), S.appendChild(w), u.push(S), t(h).on("click", function(C) {
+      C.preventDefault(), C.stopPropagation();
+      const I = w.style.display === "none";
+      w.style.display = I ? "" : "none";
+      const T = gg(ll(), v, !I);
+      tt(T);
     });
-  }, h = (w) => {
-    const v = String(w ?? "").trim();
+  }, m = (y) => {
+    const v = String(y ?? "").trim();
     if (!v || f.has(v)) return;
     const _ = l.get(v);
     _ && (f.add(v), u.push(_));
-  }, m = Array.isArray(s.order) ? s.order : [];
-  for (const w of m) {
-    const v = So(w);
+  }, b = Array.isArray(s.order) ? s.order : [];
+  for (const y of b) {
+    const v = So(y);
     if (v.type === "group") {
       g(v.value);
       continue;
     }
     if (v.type === "item") {
       if (c.has(v.value)) continue;
-      h(v.value);
+      m(v.value);
     }
   }
-  for (const w of d.keys())
-    g(w);
-  for (const [w] of l)
-    c.has(w) || h(w);
+  for (const y of d.keys())
+    g(y);
+  for (const [y] of l)
+    c.has(y) || m(y);
   i.empty();
-  for (const w of u) i.append(w);
+  for (const y of u) i.append(y);
 }
 let On = null, bt = null, ma = 0;
 function ha({
@@ -7511,7 +7511,7 @@ function ha({
 } = {}) {
   const r = () => {
     var a;
-    const o = S();
+    const o = k();
     if (!((a = o == null ? void 0 : o.fn) != null && a.select2) || !o(e).length) return !1;
     const s = cl(e);
     return s && (On && (On.disconnect(), On = null), bt && (clearTimeout(bt), bt = null), ma = 0), s;
@@ -7535,19 +7535,19 @@ function ha({
   }, n)), !1;
 }
 function ba(e) {
-  const n = S()(e);
+  const n = k()(e);
   n.length && (n.removeData("ptPresetListGroupingBound"), n.off(".pt-preset-list-grouping"), console.log("[PresetListGrouping] Destroyed"));
 }
 const Vd = "g:", Kd = "p:";
 function dl(e) {
   return String(e ?? "").replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 }
-function Pv(e) {
+function Ev(e) {
   const t = String(e ?? "").trim();
   return t ? t.startsWith(Vd) ? { type: "group", value: t.slice(Vd.length).trim() } : t.startsWith(Kd) ? { type: "item", value: t.slice(Kd.length).trim() } : { type: "unknown", value: t } : { type: "empty", value: "" };
 }
 function pl(e, t, { disabled: n = !1, badgeText: r = "" } = {}) {
-  const o = D(String(e ?? "")), i = dl(e), s = dl(t), a = n ? "disabled" : "", l = r ? `<span class="current-badge">${D(r)}</span>` : "";
+  const o = G(String(e ?? "")), i = dl(e), s = dl(t), a = n ? "disabled" : "", l = r ? `<span class="current-badge">${G(r)}</span>` : "";
   return `
     <label class="preset-item pt-wb-item" data-pt-bucket="${s}" data-pt-name="${i}">
       <span class="pt-wb-drag-handle" aria-hidden="true">&#8942;&#8942;</span>
@@ -7565,7 +7565,7 @@ function Yd({ bucketId: e, groupName: t, members: n, disabledPresets: r }) {
         <span class="pt-wb-header-left">
           <span class="pt-wb-drag-handle" aria-hidden="true">&#8942;&#8942;</span>
           <span class="pt-wb-caret" aria-hidden="true"></span>
-          <span class="pt-wb-subgroup-title">${D(t)}</span>
+          <span class="pt-wb-subgroup-title">${G(t)}</span>
         </span>
         <span class="pt-wb-header-right">
           <span class="pt-wb-count">(${n.length})</span>
@@ -7583,34 +7583,34 @@ function Yd({ bucketId: e, groupName: t, members: n, disabledPresets: r }) {
     </div>
   `;
 }
-function Av({ presetNames: e, groupState: t, disabledPresets: n } = {}) {
+function Tv({ presetNames: e, groupState: t, disabledPresets: n } = {}) {
   const r = Hi(t), o = "flat", i = Array.isArray(e) ? e : [], s = [], a = /* @__PURE__ */ new Set();
-  for (const w of i) {
-    const v = String(w ?? "").trim();
+  for (const y of i) {
+    const v = String(y ?? "").trim();
     !v || a.has(v) || (a.add(v), s.push(v));
   }
   const l = new Set(s), c = r.groups && typeof r.groups == "object" ? r.groups : {}, d = {}, u = /* @__PURE__ */ new Set();
-  for (const [w, v] of Object.entries(c)) {
-    const _ = String(w ?? "").trim();
+  for (const [y, v] of Object.entries(c)) {
+    const _ = String(y ?? "").trim();
     if (!_) continue;
-    const A = (Array.isArray(v) ? v : []).map((P) => String(P ?? "").trim()).filter((P) => l.has(P));
-    d[_] = A;
-    for (const P of A) u.add(P);
+    const P = (Array.isArray(v) ? v : []).map((A) => String(A ?? "").trim()).filter((A) => l.has(A));
+    d[_] = P;
+    for (const A of P) u.add(A);
   }
-  const p = s.filter((w) => !u.has(w)), f = /* @__PURE__ */ new Set(), g = /* @__PURE__ */ new Set(), h = [], m = Array.isArray(r.order) ? r.order : [];
-  for (const w of m) {
-    const v = Pv(w);
+  const p = s.filter((y) => !u.has(y)), f = /* @__PURE__ */ new Set(), g = /* @__PURE__ */ new Set(), m = [], b = Array.isArray(r.order) ? r.order : [];
+  for (const y of b) {
+    const v = Ev(y);
     if (v.type === "group") {
       const _ = String(v.value ?? "").trim();
       if (!_ || f.has(_)) continue;
-      const A = d[_] ?? [];
-      f.add(_), h.push(Yd({ bucketId: o, groupName: _, members: A, disabledPresets: n }));
+      const P = d[_] ?? [];
+      f.add(_), m.push(Yd({ bucketId: o, groupName: _, members: P, disabledPresets: n }));
       continue;
     }
     if (v.type === "item") {
       const _ = String(v.value ?? "").trim();
       if (!_ || g.has(_) || !l.has(_) || u.has(_)) continue;
-      g.add(_), h.push(
+      g.add(_), m.push(
         pl(_, o, {
           disabled: n instanceof Set ? n.has(_) : !1,
           badgeText: _ === "in_use" ? "当前使用" : ""
@@ -7618,19 +7618,19 @@ function Av({ presetNames: e, groupState: t, disabledPresets: n } = {}) {
       );
     }
   }
-  for (const w of Object.keys(d))
-    f.has(w) || (f.add(w), h.push(Yd({ bucketId: o, groupName: w, members: d[w], disabledPresets: n })));
-  for (const w of p)
-    g.has(w) || (g.add(w), h.push(
-      pl(w, o, {
-        disabled: n instanceof Set ? n.has(w) : !1,
-        badgeText: w === "in_use" ? "当前使用" : ""
+  for (const y of Object.keys(d))
+    f.has(y) || (f.add(y), m.push(Yd({ bucketId: o, groupName: y, members: d[y], disabledPresets: n })));
+  for (const y of p)
+    g.has(y) || (g.add(y), m.push(
+      pl(y, o, {
+        disabled: n instanceof Set ? n.has(y) : !1,
+        badgeText: y === "in_use" ? "当前使用" : ""
       })
     ));
-  return h;
+  return m;
 }
 function Cc(e, t) {
-  const n = S();
+  const n = k();
   e && n(`#${e}`).remove(), t && n(`#${t}`).remove();
 }
 function mn({
@@ -7645,7 +7645,7 @@ function mn({
   onCancel: l,
   onUngroup: c
 } = {}) {
-  const d = S(), u = Y.getVars();
+  const d = k(), u = Y.getVars();
   xe(), Cc(e, t);
   const p = d(`
     <div id="${e}" style="
@@ -7659,8 +7659,8 @@ function mn({
       <div style="
         background: ${u.bgColor}; padding: 20px; border-radius: 12px;
         width: min(520px, 92vw); box-shadow: 0 4px 20px rgba(0,0,0,0.3);">
-        <div style="font-weight: 600; margin-bottom: 12px; white-space: nowrap;">${D(String(n ?? ""))}</div>
-        <input type="text" class="pt-dialog-input" value="${D(String(o ?? ""))}" placeholder="${D(
+        <div style="font-weight: 600; margin-bottom: 12px; white-space: nowrap;">${G(String(n ?? ""))}</div>
+        <input type="text" class="pt-dialog-input" value="${G(String(o ?? ""))}" placeholder="${G(
     String(r ?? "")
   )}" style="
           width: 100%; padding: 8px; border: 1px solid ${u.borderColor};
@@ -7669,7 +7669,7 @@ function mn({
         <div style="display: flex; flex-direction: row; gap: 8px; justify-content: flex-end; flex-wrap: wrap;">
           <button type="button" class="pt-dialog-cancel menu_button" style="padding: 6px 16px; white-space: nowrap;">取消</button>
           ${c ? '<button type="button" class="pt-dialog-ungroup menu_button" style="padding: 6px 16px; white-space: nowrap;">取消分组</button>' : ""}
-          <button type="button" class="pt-dialog-confirm menu_button" style="padding: 6px 16px; white-space: nowrap;">${D(
+          <button type="button" class="pt-dialog-confirm menu_button" style="padding: 6px 16px; white-space: nowrap;">${G(
     String(i)
   )}</button>
         </div>
@@ -7679,18 +7679,18 @@ function mn({
   (s != null && s.length ? s : d("body")).append(p), p.on("touchstart touchend pointerdown mousedown", (v) => v.stopPropagation()), p.children().first().on("touchstart touchend pointerdown mousedown click", (v) => v.stopPropagation());
   const f = p.find(".pt-dialog-input");
   f.focus().select();
-  const g = () => p.remove(), h = () => {
+  const g = () => p.remove(), m = () => {
     g(), l == null || l();
-  }, m = () => {
+  }, b = () => {
     const v = String(f.val() ?? "").trim();
     v && (g(), a == null || a(v));
-  }, w = () => {
+  }, y = () => {
     g(), c == null || c();
   };
   p.on("click", function(v) {
-    v.stopPropagation(), v.target === this && h();
-  }), p.find(".pt-dialog-cancel").on("click", h), p.find(".pt-dialog-confirm").on("click", m), p.find(".pt-dialog-ungroup").on("click", w), f.on("keydown", (v) => {
-    v.key === "Enter" ? (v.preventDefault(), m()) : v.key === "Escape" && (v.preventDefault(), v.stopPropagation(), h());
+    v.stopPropagation(), v.target === this && m();
+  }), p.find(".pt-dialog-cancel").on("click", m), p.find(".pt-dialog-confirm").on("click", b), p.find(".pt-dialog-ungroup").on("click", y), f.on("keydown", (v) => {
+    v.key === "Enter" ? (v.preventDefault(), b()) : v.key === "Escape" && (v.preventDefault(), v.stopPropagation(), m());
   });
 }
 function hg({
@@ -7700,7 +7700,7 @@ function hg({
   onRename: r,
   onDissolve: o
 } = {}) {
-  const i = S(), s = Y.getVars();
+  const i = k(), s = Y.getVars();
   xe(), Cc(e, t);
   const a = i(`
     <div id="${t}" style="
@@ -7714,7 +7714,7 @@ function hg({
       <div style="
         background: ${s.bgColor}; padding: 20px; border-radius: 12px;
         width: min(520px, 92vw); box-shadow: 0 4px 20px rgba(0,0,0,0.3);">
-        <div style="font-weight: 600; margin-bottom: 12px;">${D(String(n ?? ""))}</div>
+        <div style="font-weight: 600; margin-bottom: 12px;">${G(String(n ?? ""))}</div>
         <div style="display: flex; flex-direction: row; gap: 8px; justify-content: flex-end; flex-wrap: wrap;">
           <button class="pt-actions-cancel menu_button" style="padding: 6px 16px; white-space: nowrap;">取消</button>
           <button class="pt-actions-dissolve menu_button" style="padding: 6px 16px; white-space: nowrap;">取消分组</button>
@@ -7733,7 +7733,7 @@ function hg({
     l(), o == null || o();
   });
 }
-function Ev({
+function Mv({
   dialogId: e = "pt-batch-group-dialog",
   actionsDialogId: t = "pt-batch-group-actions-dialog",
   title: n,
@@ -7741,7 +7741,7 @@ function Ev({
   onRename: o,
   onToggleGrouping: i
 } = {}) {
-  const s = S(), a = Y.getVars();
+  const s = k(), a = Y.getVars();
   xe(), Cc(e, t);
   const l = r ? "取消分组" : "显示分组", c = s(`
     <div id="${t}" style="
@@ -7755,7 +7755,7 @@ function Ev({
       <div style="
         background: ${a.bgColor}; padding: 20px; border-radius: 12px;
         width: min(520px, 92vw); box-shadow: 0 4px 20px rgba(0,0,0,0.3);">
-        <div style="font-weight: 600; margin-bottom: 12px;">${D(String(n ?? ""))}</div>
+        <div style="font-weight: 600; margin-bottom: 12px;">${G(String(n ?? ""))}</div>
         <div style="display: flex; flex-direction: row; gap: 8px; justify-content: flex-end; flex-wrap: wrap;">
           <button class="pt-actions-cancel menu_button" style="padding: 6px 16px; white-space: nowrap;">取消</button>
           <button class="pt-actions-toggle menu_button" style="padding: 6px 16px; white-space: nowrap;">${l}</button>
@@ -7787,7 +7787,7 @@ async function bg(e) {
   return { results: t, errors: n };
 }
 async function ul(e) {
-  const t = S(), r = K() || e;
+  const t = k(), r = K() || e;
   if (!r) {
     E.error("无法获取当前API信息，请确保 SillyTavern 已正确加载");
     return;
@@ -7815,109 +7815,109 @@ async function ul(e) {
   t("head").append(`<style id="batch-delete-modal-styles">${a}</style>`);
   const l = /* @__PURE__ */ new Set(["in_use"]);
   let c = [], d = Hi(ll());
-  const u = (b) => {
-    const x = [], y = /* @__PURE__ */ new Set();
-    for (const k of Array.isArray(b) ? b : []) {
-      const I = String(k ?? "").trim();
-      !I || y.has(I) || (y.add(I), x.push(I));
+  const u = (h) => {
+    const w = [], x = /* @__PURE__ */ new Set();
+    for (const C of Array.isArray(h) ? h : []) {
+      const I = String(C ?? "").trim();
+      !I || x.has(I) || (x.add(I), w.push(I));
     }
-    return x;
+    return w;
   }, p = () => !!String(t("#preset-search").val() ?? "").trim(), f = () => {
     t("#preset-list .pt-wb-subgroup").each(function() {
-      var k;
-      const b = String(t(this).attr("data-pt-sub") ?? "");
-      if (!b) return;
-      let x = "";
+      var C;
+      const h = String(t(this).attr("data-pt-sub") ?? "");
+      if (!h) return;
+      let w = "";
       try {
-        x = decodeURIComponent(b);
+        w = decodeURIComponent(h);
       } catch {
-        x = b;
+        w = h;
       }
-      if (!x) return;
-      const y = !!((k = d.collapsed) != null && k[x]);
-      t(this).toggleClass("is-collapsed", y);
+      if (!w) return;
+      const x = !!((C = d.collapsed) != null && C[w]);
+      t(this).toggleClass("is-collapsed", x);
     });
   }, g = () => {
-    const b = String(t("#preset-search").val() ?? "").toLowerCase().trim(), x = !!b;
-    x ? t("#preset-list .pt-wb-subgroup").removeClass("is-collapsed") : (f(), t("#preset-list .pt-wb-subgroup").show()), t("#preset-list .pt-wb-item").each(function() {
-      const y = t(this).find(".preset-name").text().toLowerCase();
-      t(this).toggle(!x || y.includes(b));
-    }), x && t("#preset-list .pt-wb-subgroup").each(function() {
-      const y = t(this).find(".pt-wb-item:visible").length > 0;
-      t(this).toggle(y);
+    const h = String(t("#preset-search").val() ?? "").toLowerCase().trim(), w = !!h;
+    w ? t("#preset-list .pt-wb-subgroup").removeClass("is-collapsed") : (f(), t("#preset-list .pt-wb-subgroup").show()), t("#preset-list .pt-wb-item").each(function() {
+      const x = t(this).find(".preset-name").text().toLowerCase();
+      t(this).toggle(!w || x.includes(h));
+    }), w && t("#preset-list .pt-wb-subgroup").each(function() {
+      const x = t(this).find(".pt-wb-item:visible").length > 0;
+      t(this).toggle(x);
     });
-  }, h = () => {
-    const b = t('#preset-list input[type="checkbox"]:checked:not(:disabled)').length;
-    t("#selected-count").text(`已选择: ${b}`), t("#execute-batch-group").prop("disabled", b === 0), t("#execute-batch-delete").prop("disabled", b === 0);
+  }, m = () => {
+    const h = t('#preset-list input[type="checkbox"]:checked:not(:disabled)').length;
+    t("#selected-count").text(`已选择: ${h}`), t("#execute-batch-group").prop("disabled", h === 0), t("#execute-batch-delete").prop("disabled", h === 0);
   };
-  let m = 0;
-  const w = ({ preserveChecked: b = !0 } = {}) => {
-    const x = /* @__PURE__ */ new Set();
-    b && t('#preset-list input[type="checkbox"]:checked').each(function() {
-      x.add(String(t(this).val() ?? ""));
+  let b = 0;
+  const y = ({ preserveChecked: h = !0 } = {}) => {
+    const w = /* @__PURE__ */ new Set();
+    h && t('#preset-list input[type="checkbox"]:checked').each(function() {
+      w.add(String(t(this).val() ?? ""));
     });
-    const y = t("#preset-list")[0];
-    if (!y) return;
-    m += 1;
-    const k = String(m);
-    y.dataset.ptPresetListRenderToken = k, y.innerHTML = "";
-    const I = Av({ presetNames: c, groupState: d, disabledPresets: l });
+    const x = t("#preset-list")[0];
+    if (!x) return;
+    b += 1;
+    const C = String(b);
+    x.dataset.ptPresetListRenderToken = C, x.innerHTML = "";
+    const I = Tv({ presetNames: c, groupState: d, disabledPresets: l });
     if (!I.length) {
-      y.innerHTML = '<div class="pt-wb-batch-empty">暂无预设</div>', f(), g(), h();
+      x.innerHTML = '<div class="pt-wb-batch-empty">暂无预设</div>', f(), g(), m();
       return;
     }
-    const M = 12;
-    let z = 0;
+    const T = 12;
+    let B = 0;
     const O = () => {
-      if (o || y.dataset.ptPresetListRenderToken !== k) return;
-      const W = Math.min(I.length, z + M), B = I.slice(z, W).join("");
-      if (z = W, B && y.insertAdjacentHTML("beforeend", B), z < I.length) {
+      if (o || x.dataset.ptPresetListRenderToken !== C) return;
+      const W = Math.min(I.length, B + T), z = I.slice(B, W).join("");
+      if (B = W, z && x.insertAdjacentHTML("beforeend", z), B < I.length) {
         requestAnimationFrame(O);
         return;
       }
-      b && x.size && t('#preset-list input[type="checkbox"]').each(function() {
-        x.has(String(t(this).val() ?? "")) && t(this).prop("checked", !0);
-      }), f(), g(), h();
+      h && w.size && t('#preset-list input[type="checkbox"]').each(function() {
+        w.has(String(t(this).val() ?? "")) && t(this).prop("checked", !0);
+      }), f(), g(), m();
     };
     requestAnimationFrame(O);
   };
   let v = 0;
-  const _ = async (b, x, { placeholder: y, selectedValue: k } = {}) => {
-    const I = b == null ? void 0 : b[0];
+  const _ = async (h, w, { placeholder: x, selectedValue: C } = {}) => {
+    const I = h == null ? void 0 : h[0];
     if (!I) return;
-    const M = I.ownerDocument || document, z = u(x);
+    const T = I.ownerDocument || document, B = u(w);
     I.innerHTML = "";
-    const O = M.createElement("option");
-    if (O.value = "", O.textContent = String(y ?? "请选择预设"), I.appendChild(O), !z.length) {
+    const O = T.createElement("option");
+    if (O.value = "", O.textContent = String(x ?? "请选择预设"), I.appendChild(O), !B.length) {
       I.value = "";
       return;
     }
-    const W = 900, B = 300, T = (j, U) => {
-      const H = M.createElement("option");
+    const W = 900, z = 300, M = (j, U) => {
+      const H = T.createElement("option");
       return H.value = j, H.textContent = U, H;
     }, N = () => {
-      const j = String(k ?? "").trim();
-      j && z.includes(j) ? I.value = j : I.value = "";
+      const j = String(C ?? "").trim();
+      j && B.includes(j) ? I.value = j : I.value = "";
     };
-    if (z.length <= W) {
-      const j = M.createDocumentFragment();
-      for (const U of z) j.appendChild(T(U, U));
+    if (B.length <= W) {
+      const j = T.createDocumentFragment();
+      for (const U of B) j.appendChild(M(U, U));
       I.appendChild(j), N();
       return;
     }
     v += 1;
-    const L = String(v);
-    I.dataset.ptPresetSelectRenderToken = L;
-    let R = 0;
+    const R = String(v);
+    I.dataset.ptPresetSelectRenderToken = R;
+    let D = 0;
     await new Promise((j) => {
       const U = () => {
-        if (I.dataset.ptPresetSelectRenderToken !== L) return j();
-        const H = M.createDocumentFragment(), F = Math.min(z.length, R + B);
-        for (; R < F; R += 1) {
-          const X = z[R];
-          H.appendChild(T(X, X));
+        if (I.dataset.ptPresetSelectRenderToken !== R) return j();
+        const H = T.createDocumentFragment(), F = Math.min(B.length, D + z);
+        for (; D < F; D += 1) {
+          const X = B[D];
+          H.appendChild(M(X, X));
         }
-        if (I.appendChild(H), R < z.length) {
+        if (I.appendChild(H), D < B.length) {
           requestAnimationFrame(U);
           return;
         }
@@ -7925,151 +7925,151 @@ async function ul(e) {
       };
       requestAnimationFrame(U);
     });
-  }, A = () => {
-    const b = [];
+  }, P = () => {
+    const h = [];
     return t('#preset-list input[type="checkbox"]:checked:not(:disabled)').each(function() {
-      b.push(String(t(this).val() ?? ""));
-    }), b;
-  }, P = Ve(g, 300);
-  t("#preset-search").on("input", P), t("#select-all-presets").on("click", function() {
-    t('#preset-list input[type="checkbox"]:not(:disabled):visible').prop("checked", !0), h();
+      h.push(String(t(this).val() ?? ""));
+    }), h;
+  }, A = Ve(g, 300);
+  t("#preset-search").on("input", A), t("#select-all-presets").on("click", function() {
+    t('#preset-list input[type="checkbox"]:not(:disabled):visible').prop("checked", !0), m();
   }), t("#select-none-presets").on("click", function() {
-    t('#preset-list input[type="checkbox"]:visible').prop("checked", !1), h();
-  }), t("#preset-list").on("change", 'input[type="checkbox"]', h), t("#preset-list").on("click", ".pt-wb-drag-handle", function(b) {
-    b.preventDefault(), b.stopPropagation();
+    t('#preset-list input[type="checkbox"]:visible').prop("checked", !1), m();
+  }), t("#preset-list").on("change", 'input[type="checkbox"]', m), t("#preset-list").on("click", ".pt-wb-drag-handle", function(h) {
+    h.preventDefault(), h.stopPropagation();
   });
-  const C = (b) => {
-    const x = t(b);
-    if (x.children(".pt-wb-subgroup-header").length === 0) return;
-    const y = String(x.attr("data-pt-sub") ?? "");
-    if (!y) return;
-    let k = "";
+  const S = (h) => {
+    const w = t(h);
+    if (w.children(".pt-wb-subgroup-header").length === 0) return;
+    const x = String(w.attr("data-pt-sub") ?? "");
+    if (!x) return;
+    let C = "";
     try {
-      k = decodeURIComponent(y);
+      C = decodeURIComponent(x);
     } catch {
-      k = String(x.find(".pt-wb-subgroup-title").first().text() ?? "").trim();
+      C = String(w.find(".pt-wb-subgroup-title").first().text() ?? "").trim();
     }
-    if (!k) return;
-    const I = !x.hasClass("is-collapsed");
-    x.toggleClass("is-collapsed", I), d = gg(d, k, I), tt(d);
+    if (!C) return;
+    const I = !w.hasClass("is-collapsed");
+    w.toggleClass("is-collapsed", I), d = gg(d, C, I), tt(d);
   };
-  t("#preset-list").on("click", ".pt-wb-subgroup-menu", function(b) {
-    b.preventDefault(), b.stopPropagation();
-    const x = t(this).closest(".pt-wb-subgroup"), y = String(x.attr("data-pt-sub") ?? "");
-    if (!y) return;
-    let k = "";
+  t("#preset-list").on("click", ".pt-wb-subgroup-menu", function(h) {
+    h.preventDefault(), h.stopPropagation();
+    const w = t(this).closest(".pt-wb-subgroup"), x = String(w.attr("data-pt-sub") ?? "");
+    if (!x) return;
+    let C = "";
     try {
-      k = decodeURIComponent(y);
+      C = decodeURIComponent(x);
     } catch {
-      k = String(x.find(".pt-wb-subgroup-title").first().text() ?? "").trim();
+      C = String(w.find(".pt-wb-subgroup-title").first().text() ?? "").trim();
     }
-    k && hg({
+    C && hg({
       dialogId: Lo,
       actionsDialogId: Go,
-      title: `分组：${k}`,
+      title: `分组：${C}`,
       onRename: () => {
         mn({
           dialogId: Lo,
           actionsDialogId: Go,
           title: "重命名分组",
           placeholder: "输入新的分组名",
-          defaultValue: k,
+          defaultValue: C,
           confirmLabel: "重命名",
           onConfirm: (I) => {
-            const M = String(I ?? "").trim();
-            M && (d = kv(d, k, M), tt(d), w({ preserveChecked: !0 }));
+            const T = String(I ?? "").trim();
+            T && (d = Cv(d, C, T), tt(d), y({ preserveChecked: !0 }));
           }
         });
       },
       onDissolve: () => {
-        d = _v(d, k), tt(d), w({ preserveChecked: !0 });
+        d = Iv(d, C), tt(d), y({ preserveChecked: !0 });
       }
     });
-  }).on("click", ".pt-wb-subgroup-header", function(b) {
-    b.preventDefault(), b.stopPropagation(), !p() && C(t(this).closest(".pt-wb-subgroup")[0]);
-  }).on("keydown", ".pt-wb-subgroup-header", function(b) {
-    b.key !== "Enter" && b.key !== " " || (b.preventDefault(), b.stopPropagation(), !p() && C(t(this).closest(".pt-wb-subgroup")[0]));
+  }).on("click", ".pt-wb-subgroup-header", function(h) {
+    h.preventDefault(), h.stopPropagation(), !p() && S(t(this).closest(".pt-wb-subgroup")[0]);
+  }).on("keydown", ".pt-wb-subgroup-header", function(h) {
+    h.key !== "Enter" && h.key !== " " || (h.preventDefault(), h.stopPropagation(), !p() && S(t(this).closest(".pt-wb-subgroup")[0]));
   }), t("#execute-batch-group").on("click", function() {
-    const b = A();
-    b.length && mn({
+    const h = P();
+    h.length && mn({
       dialogId: Lo,
       actionsDialogId: Go,
-      title: `设置分组（${b.length}）`,
+      title: `设置分组（${h.length}）`,
       placeholder: "输入分组名称（新建或追加到已有）",
       defaultValue: "",
       confirmLabel: "分组",
-      onConfirm: (x) => {
-        d = Sv(d, { presetNames: b, groupName: x }), tt(d), w({ preserveChecked: !1 });
+      onConfirm: (w) => {
+        d = _v(d, { presetNames: h, groupName: w }), tt(d), y({ preserveChecked: !1 });
       },
       onUngroup: () => {
-        d = mg(d, b), tt(d), w({ preserveChecked: !1 });
+        d = mg(d, h), tt(d), y({ preserveChecked: !1 });
       }
     });
   }), t("#execute-batch-delete").on("click", async function() {
-    const b = A();
-    if (!b.length) {
+    const h = P();
+    if (!h.length) {
       E.warning("请选择要删除的预设");
       return;
     }
-    const x = `确定要删除以下 ${b.length} 个预设吗？此操作不可撤销！
+    const w = `确定要删除以下 ${h.length} 个预设吗？此操作不可撤销！
 
-${b.join(`
+${h.join(`
 `)}`;
-    if (!confirm(x)) return;
-    const y = t(this), k = y.text();
-    y.prop("disabled", !0).text("删除中...");
+    if (!confirm(w)) return;
+    const x = t(this), C = x.text();
+    x.prop("disabled", !0).text("删除中...");
     try {
-      const { results: I, errors: M } = await bg(b);
-      if (M.length > 0) {
+      const { results: I, errors: T } = await bg(h);
+      if (T.length > 0) {
         const O = I.filter((W) => !W.success).length;
         E.error(`删除完成，但有 ${O} 个失败:
-${M.join(`
+${T.join(`
 `)}`);
       }
-      const z = K();
-      if (z) {
-        c = u(z.presetNames), d = Hd(d, new Set(c)), tt(d), w({ preserveChecked: !1 });
-        const O = t("#left-preset"), W = t("#right-preset"), B = O.val(), T = W.val();
+      const B = K();
+      if (B) {
+        c = u(B.presetNames), d = Hd(d, new Set(c)), tt(d), y({ preserveChecked: !1 });
+        const O = t("#left-preset"), W = t("#right-preset"), z = O.val(), M = W.val();
         await Promise.all([
-          _(O, c, { placeholder: "请选择预设", selectedValue: B }),
-          _(W, c, { placeholder: "请选择预设", selectedValue: T })
+          _(O, c, { placeholder: "请选择预设", selectedValue: z }),
+          _(W, c, { placeholder: "请选择预设", selectedValue: M })
         ]), O.trigger("change"), W.trigger("change");
       }
     } catch (I) {
       console.error("批量删除失败:", I), E.error("批量删除失败: " + ((I == null ? void 0 : I.message) ?? I));
     } finally {
-      y.prop("disabled", !1).text(k);
+      x.prop("disabled", !1).text(C);
     }
-  }), t("#cancel-batch-delete").on("click", i), t("#batch-delete-modal").on("click", function(b) {
-    b.target === this && i();
-  }), t(document).on("keydown.batch-delete", function(b) {
-    b.key === "Escape" && i();
+  }), t("#cancel-batch-delete").on("click", i), t("#batch-delete-modal").on("click", function(h) {
+    h.target === this && i();
+  }), t(document).on("keydown.batch-delete", function(h) {
+    h.key === "Escape" && i();
   }), lg({
     rootEl: t("#batch-delete-modal")[0],
     isSearchActive: p,
-    onBucketOrderChange: ({ order: b }) => {
-      if (!Array.isArray(b)) return;
-      const x = b.map((y) => y.startsWith("w:") ? `p:${y.slice(2)}` : y);
-      d = $v(d, x), tt(d);
+    onBucketOrderChange: ({ order: h }) => {
+      if (!Array.isArray(h)) return;
+      const w = h.map((x) => x.startsWith("w:") ? `p:${x.slice(2)}` : x);
+      d = kv(d, w), tt(d);
     },
-    onGroupItemOrderChange: ({ groupName: b, itemOrder: x }) => {
-      !b || !Array.isArray(x) || (d = Hi(d), (!d.groups || typeof d.groups != "object") && (d.groups = {}), d.groups[b] = x.slice(), tt(d));
+    onGroupItemOrderChange: ({ groupName: h, itemOrder: w }) => {
+      !h || !Array.isArray(w) || (d = Hi(d), (!d.groups || typeof d.groups != "object") && (d.groups = {}), d.groups[h] = w.slice(), tt(d));
     }
   });
   try {
-    if (await new Promise((b) => requestAnimationFrame(b)), o) return;
-    c = u(r.presetNames), d = Hd(d, new Set(c)), tt(d), w({ preserveChecked: !1 });
-  } catch (b) {
-    throw console.error("批量管理预设加载失败:", b), i(), b;
+    if (await new Promise((h) => requestAnimationFrame(h)), o) return;
+    c = u(r.presetNames), d = Hd(d, new Set(c)), tt(d), y({ preserveChecked: !1 });
+  } catch (h) {
+    throw console.error("批量管理预设加载失败:", h), i(), h;
   }
 }
-function Tv() {
+function Bv() {
   console.warn("PresetTransfer: bindBatchDeleteEvents 已废弃，请使用 createPresetBatchManageModal。");
 }
 const yg = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
   __proto__: null,
   batchDeletePresets: bg,
-  bindBatchDeleteEvents: Tv,
+  bindBatchDeleteEvents: Bv,
   createBatchDeleteModal: ul,
   createPresetBatchManageModal: ul
 }, Symbol.toStringTag, { value: "Module" })), Ct = {
@@ -8086,10 +8086,10 @@ function wg(e) {
   const t = String(e ?? "").trim(), n = t.match(/^```[a-zA-Z0-9_-]*\s*([\s\S]*?)\s*```$/);
   return ((r = n == null ? void 0 : n[1]) == null ? void 0 : r.trim()) ?? t;
 }
-function Mv(e) {
+function zv(e) {
   return String(e ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
 }
-function Bv(e) {
+function Ov(e) {
   const t = wg(e), n = /<body(?:\s[^>]*)?>/i.test(t), r = /<\/body>/i.test(t);
   return n && r ? t : `<body>
 ${t.trim()}
@@ -8097,7 +8097,7 @@ ${t.trim()}
 }
 function ko(e) {
   return `\`\`\`html
-${Bv(e)}
+${Ov(e)}
 \`\`\``;
 }
 function qd(e) {
@@ -8111,10 +8111,10 @@ function qd(e) {
     promptOnly: !!(e.promptOnly ?? !1)
   };
 }
-function zv({ generationMode: e, hasExistingScript: t, hasRevisionPrompt: n }) {
+function Nv({ generationMode: e, hasExistingScript: t, hasRevisionPrompt: n }) {
   return e === "variant" ? "你需要在满足同一条目需求的前提下，生成一版与当前脚本在视觉结构、布局风格、或匹配策略上明显不同的新方案。" : t || n ? "你需要基于提供的当前脚本和修改意见，输出一份完整的改进版脚本。不要只返回差异，也不要省略未修改字段。" : "你需要根据提供的预设条目内容，生成一个全新的美化正则脚本。";
 }
-function Ov(e) {
+function jv(e) {
   const t = [], n = e.match(/```(?:json)?\s*([\s\S]*?)\s*```/i);
   n != null && n[1] && t.push(n[1]), t.push(e);
   for (const r of t) {
@@ -8144,7 +8144,7 @@ async function vg() {
   }
   return e;
 }
-async function Nv() {
+async function Lv() {
   var e, t, n;
   try {
     const { eventSource: r, event_types: o } = await import("../../../../script.js"), i = ie(), s = (i == null ? void 0 : i.mainApi) === "koboldhorde" ? "kobold" : (i == null ? void 0 : i.mainApi) ?? "", a = ((n = (t = (e = i == null ? void 0 : i.getPresetManager) == null ? void 0 : e.call(i, s)) == null ? void 0 : t.getSelectedPresetName) == null ? void 0 : n.call(t)) ?? "";
@@ -8158,7 +8158,7 @@ async function Nv() {
 }
 async function xg(e, t) {
   const { saveScriptsByType: n } = await import("../../../regex/engine.js"), o = [...await Ic(t), e];
-  await n(o, t), await Nv();
+  await n(o, t), await Lv();
 }
 async function $g({
   entryName: e,
@@ -8169,7 +8169,7 @@ async function $g({
   revisionPrompt: i = "",
   generationMode: s = "create"
 }) {
-  var x;
+  var w;
   const a = ie();
   if (typeof (a == null ? void 0 : a.generateRaw) != "function")
     throw new Error("无法访问 SillyTavern 的 generateRaw API");
@@ -8186,7 +8186,7 @@ ${JSON.stringify(
 \`\`\`` : "", g = p ? `
 
 【用户需求】
-${p}` : "", h = d ? `
+${p}` : "", m = d ? `
 
 【当前脚本】
 以下是当前正在编辑的版本。若是“继续修改”，请基于它输出完整新版本；若是“重新生成一版”，可参考但不要只做微调。
@@ -8196,11 +8196,11 @@ ${JSON.stringify(
     null,
     2
   )}
-\`\`\`` : "", m = u ? `
+\`\`\`` : "", b = u ? `
 
 【修改意见】
 ${u}` : "", v = `你是一个 SillyTavern 正则脚本专家，专门负责生成用于美化 AI 输出的正则替换脚本。
-${zv({
+${Nv({
     generationMode: s,
     hasExistingScript: !!d,
     hasRevisionPrompt: !!u
@@ -8226,25 +8226,25 @@ replaceString 必须满足以下要求：
 ${e}
 
 【预设条目内容】
-${t}${f}${g}${h}${m}`, A = await a.generateRaw({
+${t}${f}${g}${m}${b}`, P = await a.generateRaw({
     prompt: [
       { role: "system", content: v },
       { role: "user", content: _ }
     ],
     quietToLoud: !0
-  }), P = (x = a.parseReasoningFromString) == null ? void 0 : x.call(a, A, { strict: !1 }), C = (P == null ? void 0 : P.content) ?? A, b = Ov(C);
-  if (!b)
-    throw new Error(`AI 返回的不是有效 JSON。原始返回：${C}`);
+  }), A = (w = a.parseReasoningFromString) == null ? void 0 : w.call(a, P, { strict: !1 }), S = (A == null ? void 0 : A.content) ?? P, h = jv(S);
+  if (!h)
+    throw new Error(`AI 返回的不是有效 JSON。原始返回：${S}`);
   return {
     id: Te(),
-    scriptName: String(b.scriptName ?? `美化-${e}`),
-    findRegex: String(b.findRegex ?? ""),
-    replaceString: ko(b.replaceString ?? ""),
+    scriptName: String(h.scriptName ?? `美化-${e}`),
+    findRegex: String(h.findRegex ?? ""),
+    replaceString: ko(h.replaceString ?? ""),
     trimStrings: [],
-    placement: Array.isArray(b.placement) ? b.placement : [2],
-    disabled: !!(b.disabled ?? !1),
-    markdownOnly: !!(b.markdownOnly ?? !0),
-    promptOnly: !!(b.promptOnly ?? !1),
+    placement: Array.isArray(h.placement) ? h.placement : [2],
+    disabled: !!(h.disabled ?? !1),
+    markdownOnly: !!(h.markdownOnly ?? !0),
+    promptOnly: !!(h.promptOnly ?? !1),
     runOnEdit: !1,
     substituteRegex: 0,
     minDepth: null,
@@ -8298,7 +8298,7 @@ function kg(e) {
       }
     </style>
   </head>
-  <body><pre>${Mv(t)}</pre></body>
+  <body><pre>${zv(t)}</pre></body>
 </html>` : `<!doctype html>
 <html>
   <head>
@@ -8317,7 +8317,7 @@ function kg(e) {
   <body>暂无可渲染内容。</body>
 </html>`;
 }
-const jv = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
+const Gv = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
   __proto__: null,
   BEAUTIFY_SCRIPT_TYPES: Ct,
   BEAUTIFY_SCRIPT_TYPE_LABELS: Vi,
@@ -8337,7 +8337,7 @@ function io(e) {
   return _g.get(e) || null;
 }
 function Ig(e, t) {
-  const n = S(), r = io(e);
+  const n = k(), r = io(e);
   if (!n || !r) return;
   const o = n(r);
   if (o.find(".entry-item").removeClass("pt-drag-source"), !Array.isArray(t) || t.length === 0) return;
@@ -8348,20 +8348,20 @@ function Ig(e, t) {
   });
 }
 function Ki() {
-  const e = S();
+  const e = k();
   e && e(".entry-item.pt-drag-source").removeClass("pt-drag-source");
 }
-function Pg(e, t, n, r) {
+function Ag(e, t, n, r) {
   Yi();
   const o = q(), i = o.document, s = Le().isMobile, a = i.createElement("div");
   a.id = "pt-drag-preview", a.style.position = "fixed", a.style.zIndex = "99999", a.style.pointerEvents = "none", a.style.transform = "translate(-50%, -50%)", a.style.minWidth = s ? "120px" : "160px", a.style.maxWidth = s ? "200px" : "240px", a.style.padding = s ? "6px 8px" : "8px 10px", a.style.borderRadius = "10px", a.style.boxShadow = "0 12px 30px rgba(0, 0, 0, 0.4)", a.style.fontSize = s ? "11px" : "12px", a.style.lineHeight = "1.3", a.style.opacity = "0.96", a.style.display = "flex", a.style.alignItems = "center", a.style.gap = "6px", a.style.backdropFilter = "blur(10px)", a.style.WebkitBackdropFilter = "blur(10px)";
   let l = "rgba(17, 24, 39, 0.92)", c = "#f9fafb", d = "#6366f1";
   try {
-    const h = o.getComputedStyle(e);
-    h && h.backgroundColor && (l = h.backgroundColor), h && h.color && (c = h.color);
-    const m = i.getElementById("preset-transfer-modal");
-    if (m) {
-      const w = o.getComputedStyle(m), v = w.getPropertyValue("--pt-accent-color"), _ = w.getPropertyValue("--pt-body-color");
+    const m = o.getComputedStyle(e);
+    m && m.backgroundColor && (l = m.backgroundColor), m && m.color && (c = m.color);
+    const b = i.getElementById("preset-transfer-modal");
+    if (b) {
+      const y = o.getComputedStyle(b), v = y.getPropertyValue("--pt-accent-color"), _ = y.getPropertyValue("--pt-body-color");
       v && v.trim() && (d = v.trim()), _ && _.trim() && (c = _.trim());
     }
   } catch {
@@ -8371,19 +8371,19 @@ function Pg(e, t, n, r) {
   f.style.display = "inline-block", f.style.width = "8px", f.style.height = "8px", f.style.borderRadius = "999px", f.style.background = d;
   const g = i.createElement("span");
   if (g.style.flex = "1", g.style.whiteSpace = "nowrap", g.style.overflow = "hidden", g.style.textOverflow = "ellipsis", g.textContent = p, a.appendChild(f), a.appendChild(g), t > 1) {
-    const h = i.createElement("span");
-    h.style.fontSize = s ? "10px" : "11px", h.style.opacity = "0.85", h.textContent = `+${t - 1}`, a.appendChild(h);
+    const m = i.createElement("span");
+    m.style.fontSize = s ? "10px" : "11px", m.style.opacity = "0.85", m.textContent = `+${t - 1}`, a.appendChild(m);
   }
-  i.body.appendChild(a), xt = a, Pc(n, r);
+  i.body.appendChild(a), xt = a, Ac(n, r);
 }
-function Pc(e, t) {
+function Ac(e, t) {
   xt && (xt.style.left = `${e}px`, xt.style.top = `${t}px`);
 }
 function Yi() {
   xt && xt.parentNode && xt.parentNode.removeChild(xt), xt = null;
 }
-function Ac(e, t) {
-  const n = S();
+function Pc(e, t) {
+  const n = k();
   if (!n) return null;
   const r = ["left", "right", "single"];
   for (const o of r) {
@@ -8399,10 +8399,10 @@ function Ac(e, t) {
         referenceElement: null
       };
     for (let f = 0; f < l.length; f++) {
-      const g = l[f], h = g.getBoundingClientRect();
-      if (t >= h.top && t <= h.bottom) {
-        const m = t - h.top, w = h.height / 2;
-        if (m < w) {
+      const g = l[f], m = g.getBoundingClientRect();
+      if (t >= m.top && t <= m.bottom) {
+        const b = t - m.top, y = m.height / 2;
+        if (b < y) {
           if (f === 0)
             return {
               side: o,
@@ -8440,7 +8440,7 @@ function Ac(e, t) {
   return null;
 }
 function Cs(e) {
-  const t = S();
+  const t = k();
   if (!t || (Ir && Ir.referenceElement && t(Ir.referenceElement).removeClass(
     "pt-drop-target pt-drop-target-top pt-drop-target-after pt-drop-target-bottom"
   ), Ir = null, !e || !e.side))
@@ -8455,25 +8455,25 @@ function Cs(e) {
 function qi() {
   Cs(null);
 }
-const Ag = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
+const Pg = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
   __proto__: null,
   clearDragPreview: Yi,
   clearDragSources: Ki,
   clearDropIndicator: qi,
-  createDragPreview: Pg,
+  createDragPreview: Ag,
   getListContainer: io,
-  hitTestDropTarget: Ac,
+  hitTestDropTarget: Pc,
   markDragSources: Ig,
-  moveDragPreview: Pc,
+  moveDragPreview: Ac,
   registerListContainer: Cg,
   updateDropIndicator: Cs
 }, Symbol.toStringTag, { value: "Module" }));
 let _n = null;
-function Lv(e) {
+function Rv(e) {
   return e === "left" ? window.leftEntries || [] : e === "right" ? window.rightEntries || [] : e === "single" ? window.singleEntries || [] : [];
 }
-function Gv(e, t) {
-  const n = Lv(e);
+function Dv(e, t) {
+  const n = Rv(e);
   if (!Array.isArray(n) || !n.length) return null;
   const r = t.attr("data-identifier"), o = parseInt(t.data("index"), 10);
   if (r) {
@@ -8483,14 +8483,14 @@ function Gv(e, t) {
   return !Number.isNaN(o) && o >= 0 && o < n.length ? n[o] : null;
 }
 function Eg({ apiInfo: e, side: t, itemElement: n }) {
-  const r = S();
+  const r = k();
   if (!r || !n) return null;
-  const o = r(n), s = o.find(".entry-checkbox").prop("checked"), a = At(t);
+  const o = r(n), s = o.find(".entry-checkbox").prop("checked"), a = Pt(t);
   let l = [];
   if (a.length > 0 && s)
     l = a.slice();
   else {
-    const d = Gv(t, o);
+    const d = Dv(t, o);
     if (!d) return null;
     l = [d];
   }
@@ -8513,11 +8513,11 @@ function Ec(e) {
 function Tc() {
   _n = null;
 }
-function Rv() {
+function Wv() {
   return _n;
 }
-function Dv(e, t) {
-  const n = S();
+function Fv(e, t) {
+  const n = k();
   if (!n || !t || !t.position) return null;
   if (t.position === "top") return "top";
   if (t.position === "bottom") return "bottom";
@@ -8538,8 +8538,8 @@ async function Tg() {
     const u = En(n);
     if (!u) return !1;
     let p = null, f = null;
-    o.position === "top" ? f = "top" : o.position === "bottom" ? f = "bottom" : (p = S()(o.referenceElement).attr("data-identifier") || null, f = null);
-    const g = String(S()(o.referenceElement).closest(".pt-transfer-group-container").attr("data-group-id") ?? "").trim();
+    o.position === "top" ? f = "top" : o.position === "bottom" ? f = "bottom" : (p = k()(o.referenceElement).attr("data-identifier") || null, f = null);
+    const g = String(k()(o.referenceElement).closest(".pt-transfer-group-container").attr("data-group-id") ?? "").trim();
     return await tf(
       t,
       n,
@@ -8552,10 +8552,10 @@ async function Tg() {
   }
   if (!(n === "left" && i === "right" || n === "right" && i === "left"))
     return !1;
-  const a = S(), l = n === "left" ? a("#left-preset").val() : a("#right-preset").val(), c = i === "left" ? a("#left-preset").val() : a("#right-preset").val();
+  const a = k(), l = n === "left" ? a("#left-preset").val() : a("#right-preset").val(), c = i === "left" ? a("#left-preset").val() : a("#right-preset").val();
   if (!l || !c)
     return !1;
-  const d = Dv(i, o);
+  const d = Fv(i, o);
   return d === null ? !1 : (window.transferMode = {
     apiInfo: t,
     fromSide: n,
@@ -8570,7 +8570,7 @@ const Mg = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
   beginDragFromItem: Eg,
   cancelDrag: Tc,
   commitDrag: Tg,
-  getCurrentState: Rv,
+  getCurrentState: Wv,
   updateDropTarget: Ec
 }, Symbol.toStringTag, { value: "Module" }));
 function fl(e) {
@@ -8601,7 +8601,7 @@ function Xd(e) {
     n.push(t.slice(r, r + 2));
   return n;
 }
-function Wv(e, t) {
+function Uv(e, t) {
   const n = String(e ?? ""), r = String(t ?? "");
   if (!n && !r) return 1;
   if (!n || !r) return 0;
@@ -8627,17 +8627,17 @@ function Mc(e, t, n = {}) {
   if (!o.version || !i.version) return { match: !1, similarity: 0, left: o, right: i };
   if (o.version === i.version) return { match: !1, similarity: 0, left: o, right: i };
   if (!o.normalizedBase || !i.normalizedBase) return { match: !1, similarity: 0, left: o, right: i };
-  const s = o.normalizedBase === i.normalizedBase ? 1 : Wv(o.normalizedBase, i.normalizedBase), a = Jd(o.base), l = Jd(i.base), c = new Set(l);
-  if (!(a.find((w) => w.length >= 3 && c.has(w)) || null))
+  const s = o.normalizedBase === i.normalizedBase ? 1 : Uv(o.normalizedBase, i.normalizedBase), a = Jd(o.base), l = Jd(i.base), c = new Set(l);
+  if (!(a.find((y) => y.length >= 3 && c.has(y)) || null))
     return { match: !1, similarity: s, left: o, right: i };
-  const u = new Set(a), p = a.length > 0 && a.every((w) => c.has(w)), f = l.length > 0 && l.every((w) => u.has(w));
+  const u = new Set(a), p = a.length > 0 && a.every((y) => c.has(y)), f = l.length > 0 && l.every((y) => u.has(y));
   return { match: o.normalizedBase.includes(i.normalizedBase) || i.normalizedBase.includes(o.normalizedBase) || p || f || s >= r, similarity: s, left: o, right: i };
 }
-function Fv(e) {
+function Hv(e) {
   return typeof e != "string" ? "" : e.trim().replace(/^[vV]/, "").trim();
 }
 function Qd(e) {
-  const n = Fv(e).match(/^(\d+)(?:\.(\d+))?(?:\.(\d+))?(?:\.(\d+))?/);
+  const n = Hv(e).match(/^(\d+)(?:\.(\d+))?(?:\.(\d+))?(?:\.(\d+))?/);
   return n ? [
     parseInt(n[1] ?? "0", 10),
     parseInt(n[2] ?? "0", 10),
@@ -8654,21 +8654,21 @@ function Bg(e, t) {
   }
   return 0;
 }
-function Uv(e) {
+function Vv(e) {
   if (typeof e != "string") return "";
   let t = e.trim().replace(/\s+/g, " ");
   return t = t.replace(/^[（(]\s*选\s*[一二三四五六七八九十0-9]+\s*[）)]\s*/u, ""), t = t.replace(/^选\s*[一二三四五六七八九十0-9]+\s*[:：\-–—]\s*/u, ""), t.trim();
 }
 function so(e) {
-  return Uv(e).toLowerCase().replace(
+  return Vv(e).toLowerCase().replace(
     /[\s\-_–—:：()（）【】[\]{}<>《》"'`~!@#$%^&*+=|\\;,.?，。！？、·]/g,
     ""
   );
 }
-function Hv(e) {
+function Kv(e) {
   return e || "relative";
 }
-function Vv(e) {
+function Yv(e) {
   return Array.isArray(e) ? [...e].filter(Boolean).sort() : [];
 }
 function zg(e) {
@@ -8677,10 +8677,10 @@ function zg(e) {
   return JSON.stringify({
     content: n,
     role: (t == null ? void 0 : t.role) ?? "system",
-    injection_position: Hv(t == null ? void 0 : t.injection_position),
+    injection_position: Kv(t == null ? void 0 : t.injection_position),
     injection_depth: (t == null ? void 0 : t.injection_depth) ?? 4,
     injection_order: (t == null ? void 0 : t.injection_order) ?? "",
-    injection_trigger: Vv(t == null ? void 0 : t.injection_trigger),
+    injection_trigger: Yv(t == null ? void 0 : t.injection_trigger),
     system_prompt: !!(t != null && t.system_prompt),
     marker: !!(t != null && t.marker),
     forbid_overrides: !!(t != null && t.forbid_overrides)
@@ -8695,7 +8695,7 @@ function ao(e) {
 function Ng(e, t) {
   return !e || !e.prefix || !e.suffix || !t || ao(t) ? !1 : ((!t.extensions || typeof t.extensions != "object") && (t.extensions = {}), t.extensions[Og] = { ...e }, !0);
 }
-const Kv = 100001, jg = 1;
+const qv = 100001, jg = 1;
 function Zd(e) {
   const n = { ...ct(e) };
   return Array.isArray(n.injection_trigger) && (n.injection_trigger = [...n.injection_trigger]), n.injection_depth ?? (n.injection_depth = 4), n.system_prompt = !!n.system_prompt, n.marker = !!n.marker, n.forbid_overrides = !!n.forbid_overrides, delete n.enabled, delete n.orderIndex, delete n.isNewEntry, delete n.isUninserted, delete n.hiddenInDefaultMode, delete n.ptKey, n;
@@ -8715,7 +8715,7 @@ function ep(e) {
   return Array.isArray(e.injection_trigger) && e.injection_trigger.length > 0 && (t.injection_trigger = e.injection_trigger), e.pt_meta && (t.pt_meta = e.pt_meta), t;
 }
 function Lg(e) {
-  return !e || !Array.isArray(e.prompt_order) ? null : e.prompt_order.find((t) => t && t.character_id === Kv) ?? null;
+  return !e || !Array.isArray(e.prompt_order) ? null : e.prompt_order.find((t) => t && t.character_id === qv) ?? null;
 }
 function Bc(e) {
   const t = /* @__PURE__ */ new Map(), n = Array.isArray(e == null ? void 0 : e.prompts) ? e.prompts : [];
@@ -8732,7 +8732,7 @@ function ya(e) {
     name: typeof e.name == "string" ? e.name : ""
   };
 }
-function Yv(e) {
+function Xv(e) {
   const t = Bc(e), n = vs(e), r = new Set(((n == null ? void 0 : n.order) ?? []).map((a) => a && a.identifier).filter(Boolean)), o = /* @__PURE__ */ new Map(), i = /* @__PURE__ */ new Map();
   for (const a of r) {
     const l = t.get(a);
@@ -8757,8 +8757,8 @@ function Yv(e) {
         const p = a == null ? void 0 : a.role;
         if (p) {
           const f = u.find((g) => {
-            var h;
-            return ((h = t.get(g)) == null ? void 0 : h.role) === p;
+            var m;
+            return ((m = t.get(g)) == null ? void 0 : m.role) === p;
           });
           if (f) return f;
         }
@@ -8774,12 +8774,41 @@ function Yv(e) {
   }
   return { resolve: s };
 }
-function qv(e) {
+function Gg(e) {
   var n, r;
   const t = (r = (n = e == null ? void 0 : e.extensions) == null ? void 0 : n.baibaiToolkit) == null ? void 0 : r.presetPromptGroups;
   return !t || !Array.isArray(t.groups) ? null : ((!t.prompts || typeof t.prompts != "object") && (t.prompts = {}), t);
 }
-function Xv(e, t) {
+function Rg(e) {
+  var o;
+  const t = (o = e == null ? void 0 : e.extensions) == null ? void 0 : o.entryGrouping;
+  if (!Array.isArray(t)) return null;
+  const n = [], r = {};
+  for (const i of t) {
+    if (!Array.isArray(i == null ? void 0 : i.memberIdentifiers) || i.id == null) continue;
+    const s = String(i.id);
+    n.push({ id: s, name: String(i.name ?? "").trim() });
+    for (const a of i.memberIdentifiers) r[a] ?? (r[a] = { groupId: s });
+  }
+  return n.length ? { groups: n, prompts: r } : null;
+}
+function Jv(e) {
+  const t = Gg(e);
+  return t != null && t.groups.length ? t : Rg(e);
+}
+function Qv(e, t, n) {
+  var o;
+  const r = e.extensions.entryGrouping;
+  for (const i of t.groups)
+    r.some((s) => String((s == null ? void 0 : s.id) ?? "") === i.id) || r.push({ id: i.id, name: i.name, memberIdentifiers: [], mode: "inclusive" });
+  for (const i of n) {
+    const s = (o = t.prompts[i]) == null ? void 0 : o.groupId;
+    if (s)
+      for (const a of r)
+        Array.isArray(a == null ? void 0 : a.memberIdentifiers) && (a.memberIdentifiers = a.memberIdentifiers.filter((l) => l !== i), String(a.id) === s && a.memberIdentifiers.push(i));
+  }
+}
+function Zv(e, t) {
   var o, i;
   if (!e) return "";
   const n = String(((i = (o = e.prompts) == null ? void 0 : o[t]) == null ? void 0 : i.groupId) ?? "");
@@ -8787,34 +8816,35 @@ function Xv(e, t) {
   const r = e.groups.find((s) => String((s == null ? void 0 : s.id) ?? "") === n);
   return r ? String(r.name ?? "").trim() : "";
 }
-function Jv(e, t) {
-  var l;
-  const n = qv(e);
-  if (!n || t.size === 0) return 0;
-  const r = (c) => {
-    var d;
-    return String(((d = n.groups.find((u) => String((u == null ? void 0 : u.name) ?? "").trim() === c)) == null ? void 0 : d.id) ?? "");
-  }, o = (c) => {
-    var u;
-    const d = String(((u = n.prompts[c]) == null ? void 0 : u.groupId) ?? "");
-    return d && n.groups.some((p) => String((p == null ? void 0 : p.id) ?? "") === d) ? d : "";
-  }, i = (c) => {
-    const d = n.groups.reduce((p, f) => Math.max(p, Number(f == null ? void 0 : f.order) || 0), -1), u = `pt_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 10)}`;
-    return n.groups.push({ id: u, name: c, order: d + 1, collapsed: !1, enabled: !0 }), u;
-  }, s = (((l = Lg(e)) == null ? void 0 : l.order) ?? []).map((c) => c == null ? void 0 : c.identifier).filter(Boolean);
-  let a = 0;
-  return s.forEach((c, d) => {
-    if (!t.has(c)) return;
-    const { name: u, ownGroup: p } = t.get(c);
-    let f = u ? r(u) : "";
-    if (!f && u && p && (f = i(u)), !f && d > 0 && (f = o(s[d - 1])), !f && d === 0) {
-      const g = s.find((h) => !t.has(h));
-      g && (f = o(g));
+function ex(e, t) {
+  var d;
+  if (t.size === 0) return 0;
+  const n = Gg(e), r = n != null && n.groups.length ? n : null, o = r ?? Rg(e);
+  if (!o) return 0;
+  const i = (u) => {
+    var p;
+    return String(((p = o.groups.find((f) => String((f == null ? void 0 : f.name) ?? "").trim() === u)) == null ? void 0 : p.id) ?? "");
+  }, s = (u) => {
+    var f;
+    const p = String(((f = o.prompts[u]) == null ? void 0 : f.groupId) ?? "");
+    return p && o.groups.some((g) => String((g == null ? void 0 : g.id) ?? "") === p) ? p : "";
+  }, a = (u) => {
+    const p = o.groups.reduce((g, m) => Math.max(g, Number(m == null ? void 0 : m.order) || 0), -1), f = `pt_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 10)}`;
+    return o.groups.push({ id: f, name: u, order: p + 1, collapsed: !1, enabled: !0 }), f;
+  }, l = (((d = Lg(e)) == null ? void 0 : d.order) ?? []).map((u) => u == null ? void 0 : u.identifier).filter(Boolean);
+  let c = 0;
+  return l.forEach((u, p) => {
+    if (!t.has(u)) return;
+    const { name: f, ownGroup: g } = t.get(u);
+    let m = f ? i(f) : "";
+    if (!m && f && g && (m = a(f)), !m && p > 0 && (m = s(l[p - 1])), !m && p === 0) {
+      const b = l.find((y) => !t.has(y));
+      b && (m = s(b));
     }
-    f && (n.prompts[c] = { ...n.prompts[c] || {}, groupId: f }, a += 1);
-  }), a;
+    m && (o.prompts[u] = { ...o.prompts[u] || {}, groupId: m }, c += 1);
+  }), r || Qv(e, o, t.keys()), c;
 }
-function Qv(e, t) {
+function tx(e, t) {
   const n = t.prevAnchor ? e.findIndex((o) => o && o.identifier === t.prevAnchor) : -1, r = t.nextAnchor ? e.findIndex((o) => o && o.identifier === t.nextAnchor) : -1;
   if (n !== -1 && r !== -1) {
     if (n < r)
@@ -8825,89 +8855,89 @@ function Qv(e, t) {
   return n !== -1 ? n + 1 : r !== -1 ? r : e.length;
 }
 function wr(e, t = {}) {
-  var _, A, P, C, b, x;
-  const { includeUninserted: n = !0, anchorWindowSize: r = 5, compressForSnapshot: o = !1 } = t, i = Bc(e), s = (A = (_ = e == null ? void 0 : e.extensions) == null ? void 0 : _.baibaiToolkit) == null ? void 0 : A.presetPromptGroups, a = s && Array.isArray(s.groups) ? s : null, l = /* @__PURE__ */ new Set();
-  if (a)
-    for (const [y, k] of Object.entries(a.prompts ?? {})) {
-      const I = i.get(y);
-      k != null && k.groupId && I && !Je(I) && l.add(String(k.groupId));
+  var v, _, P, A;
+  const { includeUninserted: n = !0, anchorWindowSize: r = 5, compressForSnapshot: o = !1 } = t, i = Bc(e), s = Jv(e), a = /* @__PURE__ */ new Set();
+  if (s)
+    for (const [S, h] of Object.entries(s.prompts ?? {})) {
+      const w = i.get(S);
+      h != null && h.groupId && w && !Je(w) && a.add(String(h.groupId));
     }
-  const c = Lg(e), d = Array.isArray(c == null ? void 0 : c.order) ? c.order : [], u = new Set(d.map((y) => y && y.identifier).filter(Boolean)), p = /* @__PURE__ */ new Set();
-  for (const y of u) {
-    const k = i.get(y);
-    if (!k || !Je(k)) continue;
-    const I = Lt(k);
-    I && p.add(I);
+  const l = Lg(e), c = Array.isArray(l == null ? void 0 : l.order) ? l.order : [], d = new Set(c.map((S) => S && S.identifier).filter(Boolean)), u = /* @__PURE__ */ new Set();
+  for (const S of d) {
+    const h = i.get(S);
+    if (!h || !Je(h)) continue;
+    const w = Lt(h);
+    w && u.add(w);
   }
-  const f = [];
-  let g = null, h = -1, m = null;
-  const w = [];
-  for (let y = 0; y < d.length; y++) {
-    const k = d[y], I = k == null ? void 0 : k.identifier;
-    if (!I) continue;
-    const M = i.get(I);
-    if (!M) continue;
-    if (Je(M)) {
-      const W = Lt(M);
-      if (!W) continue;
+  const p = [];
+  let f = null, g = -1, m = null;
+  const b = [];
+  for (let S = 0; S < c.length; S++) {
+    const h = c[S], w = h == null ? void 0 : h.identifier;
+    if (!w) continue;
+    const x = i.get(w);
+    if (!x) continue;
+    if (Je(x)) {
+      const T = Lt(x);
+      if (!T) continue;
       m || (m = {
         stitches: [],
-        prevAnchor: g,
+        prevAnchor: f,
         nextAnchor: null,
-        prevAnchors: w.slice().reverse(),
+        prevAnchors: b.slice().reverse(),
         nextAnchors: [],
-        prevAnchorSourceIndex: h,
+        prevAnchorSourceIndex: g,
         nextAnchorSourceIndex: -1,
-        startSourceIndex: y,
-        endSourceIndex: y
+        startSourceIndex: S,
+        endSourceIndex: S
       }), m.stitches.push({
-        stitchId: W,
-        prompt: o ? ep(M) : me(M),
-        enabled: !!(k != null && k.enabled),
-        groupName: Xv(a, I),
-        groupOnlyStitches: !l.has(String(((C = (P = a == null ? void 0 : a.prompts) == null ? void 0 : P[I]) == null ? void 0 : C.groupId) ?? ""))
-      }), m.endSourceIndex = y;
+        stitchId: T,
+        prompt: o ? ep(x) : me(x),
+        enabled: !!(h != null && h.enabled),
+        groupName: Zv(s, w),
+        groupOnlyStitches: !a.has(String(((_ = (v = s == null ? void 0 : s.prompts) == null ? void 0 : v[w]) == null ? void 0 : _.groupId) ?? ""))
+      }), m.endSourceIndex = S;
       continue;
     }
     if (m) {
-      const W = [];
-      for (let B = y; B < d.length && W.length < r; B++) {
-        const T = d[B], N = T == null ? void 0 : T.identifier;
-        if (!N) continue;
-        const L = i.get(N);
-        if (!L || Je(L)) continue;
-        const R = ya(L);
-        R && W.push({ anchor: R, sourceIndex: B });
+      const T = [];
+      for (let B = S; B < c.length && T.length < r; B++) {
+        const O = c[B], W = O == null ? void 0 : O.identifier;
+        if (!W) continue;
+        const z = i.get(W);
+        if (!z || Je(z)) continue;
+        const M = ya(z);
+        M && T.push({ anchor: M, sourceIndex: B });
       }
-      m.nextAnchors = W, m.nextAnchor = ((b = W[0]) == null ? void 0 : b.anchor) ?? ya(M), m.nextAnchorSourceIndex = Number.isFinite((x = W[0]) == null ? void 0 : x.sourceIndex) ? W[0].sourceIndex : y, f.push(m), m = null;
+      m.nextAnchors = T, m.nextAnchor = ((P = T[0]) == null ? void 0 : P.anchor) ?? ya(x), m.nextAnchorSourceIndex = Number.isFinite((A = T[0]) == null ? void 0 : A.sourceIndex) ? T[0].sourceIndex : S, p.push(m), m = null;
     }
-    const O = ya(M);
-    if (g = O, h = y, O)
-      for (w.push({ anchor: O, sourceIndex: y }); w.length > r; )
-        w.shift();
+    const I = ya(x);
+    if (f = I, g = S, I)
+      for (b.push({ anchor: I, sourceIndex: S }); b.length > r; )
+        b.shift();
   }
-  m && f.push(m);
-  const v = [];
+  m && p.push(m);
+  const y = [];
   if (n) {
-    const y = Array.isArray(e == null ? void 0 : e.prompts) ? e.prompts : [];
-    for (const k of y) {
-      if (!k || !k.identifier || !Je(k) || u.has(k.identifier)) continue;
-      const I = Lt(k);
-      I && (p.has(I) || v.push({
-        stitchId: I,
-        prompt: o ? ep(k) : me(k)
+    const S = Array.isArray(e == null ? void 0 : e.prompts) ? e.prompts : [];
+    for (const h of S) {
+      if (!h || !h.identifier || !Je(h) || d.has(h.identifier)) continue;
+      const w = Lt(h);
+      w && (u.has(w) || y.push({
+        stitchId: w,
+        prompt: o ? ep(h) : me(h)
       }));
     }
   }
   return {
     schema: jg,
     createdAt: (/* @__PURE__ */ new Date()).toISOString(),
-    runs: f,
-    uninserted: v,
+    runs: p,
+    uninserted: y,
     reasoningBinding: ao(e)
   };
 }
-const Zv = /* @__PURE__ */ new Set([
+const nx = /* @__PURE__ */ new Set([
   "main",
   "nsfw",
   "dialogueExamples",
@@ -8921,8 +8951,8 @@ const Zv = /* @__PURE__ */ new Set([
   "scenario",
   "personaDescription"
 ]);
-function ex(e) {
-  if (e.prompts.filter((n) => (n == null ? void 0 : n.identifier) && !Zv.has(n.identifier) && !Je(n)).length === 0)
+function rx(e) {
+  if (e.prompts.filter((n) => (n == null ? void 0 : n.identifier) && !nx.has(n.identifier) && !Je(n)).length === 0)
     throw new Error("目标预设里没读到原有条目（只有酒馆自带的基础条目），已停止缝合，没有改动任何内容");
 }
 function Is(e, t, n = {}) {
@@ -8931,125 +8961,125 @@ function Is(e, t, n = {}) {
     throw new Error("Invalid target preset data.");
   if (!t || typeof t != "object" || t.schema !== jg)
     throw new Error("Invalid stitch patch.");
-  Array.isArray(e.prompts) || (e.prompts = []), ex(e);
+  Array.isArray(e.prompts) || (e.prompts = []), rx(e);
   const i = vs(e);
   Array.isArray(i.order) || (i.order = []);
   const s = Bc(e), a = /* @__PURE__ */ new Map(), l = /* @__PURE__ */ new Map();
-  e.prompts.forEach((C, b) => {
-    C != null && C.identifier && l.set(C.identifier, b);
-    const x = Lt(C);
-    x && a.set(x, C);
+  e.prompts.forEach((S, h) => {
+    S != null && S.identifier && l.set(S.identifier, h);
+    const w = Lt(S);
+    w && a.set(w, S);
   });
   const c = /* @__PURE__ */ new Set();
-  for (const C of Array.isArray(t.runs) ? t.runs : [])
-    for (const b of Array.isArray(C == null ? void 0 : C.stitches) ? C.stitches : [])
-      b != null && b.stitchId && c.add(b.stitchId);
-  for (const C of Array.isArray(t.uninserted) ? t.uninserted : [])
-    C != null && C.stitchId && c.add(C.stitchId);
+  for (const S of Array.isArray(t.runs) ? t.runs : [])
+    for (const h of Array.isArray(S == null ? void 0 : S.stitches) ? S.stitches : [])
+      h != null && h.stitchId && c.add(h.stitchId);
+  for (const S of Array.isArray(t.uninserted) ? t.uninserted : [])
+    S != null && S.stitchId && c.add(S.stitchId);
   const d = /* @__PURE__ */ new Set();
-  for (const C of c) {
-    const b = a.get(C);
-    b != null && b.identifier && d.add(b.identifier);
+  for (const S of c) {
+    const h = a.get(S);
+    h != null && h.identifier && d.add(h.identifier);
   }
-  i.order = i.order.filter((C) => !d.has(C == null ? void 0 : C.identifier));
-  const u = Yv(e), p = /* @__PURE__ */ new Map();
-  let f = 0, g = 0, h = 0, m = 0;
-  function w(C) {
-    const b = C == null ? void 0 : C.stitchId, x = C == null ? void 0 : C.prompt;
-    if (!b || !x || typeof x != "object") return null;
-    const y = a.get(b);
-    if (y != null && y.identifier) {
-      const z = y.identifier, O = l.get(z);
+  i.order = i.order.filter((S) => !d.has(S == null ? void 0 : S.identifier));
+  const u = Xv(e), p = /* @__PURE__ */ new Map();
+  let f = 0, g = 0, m = 0, b = 0;
+  function y(S) {
+    const h = S == null ? void 0 : S.stitchId, w = S == null ? void 0 : S.prompt;
+    if (!h || !w || typeof w != "object") return null;
+    const x = a.get(h);
+    if (x != null && x.identifier) {
+      const B = x.identifier, O = l.get(B);
       if (O != null) {
-        const B = Zd(x);
-        B.identifier = z;
-        const T = Oi(y);
-        !Oi(B) && T && (B.pt_meta = y.pt_meta), e.prompts[O] = {
-          ...y,
-          ...B,
-          identifier: z
+        const z = Zd(w);
+        z.identifier = B;
+        const M = Oi(x);
+        !Oi(z) && M && (z.pt_meta = x.pt_meta), e.prompts[O] = {
+          ...x,
+          ...z,
+          identifier: B
         };
       }
-      const W = e.prompts[O] ?? y;
-      return s.set(z, W), a.set(b, W), g += 1, z;
+      const W = e.prompts[O] ?? x;
+      return s.set(B, W), a.set(h, W), g += 1, B;
     }
-    const k = Zd(x), I = typeof k.identifier == "string" ? k.identifier : null, M = mo(e, I);
-    return k.identifier = M, e.prompts.push(k), l.set(M, e.prompts.length - 1), s.set(M, k), a.set(b, k), f += 1, M;
+    const C = Zd(w), I = typeof C.identifier == "string" ? C.identifier : null, T = mo(e, I);
+    return C.identifier = T, e.prompts.push(C), l.set(T, e.prompts.length - 1), s.set(T, C), a.set(h, C), f += 1, T;
   }
   const v = Array.isArray(t.runs) ? t.runs : [];
-  for (const C of v) {
-    if (!C || !Array.isArray(C.stitches) || C.stitches.length === 0) continue;
-    const b = (M, z, O) => {
-      const W = u.resolve(M);
+  for (const S of v) {
+    if (!S || !Array.isArray(S.stitches) || S.stitches.length === 0) continue;
+    const h = (T, B, O) => {
+      const W = u.resolve(T);
       if (W)
         return {
           identifier: W,
-          sourceIndex: Number.isFinite(z) ? z : -1
+          sourceIndex: Number.isFinite(B) ? B : -1
         };
-      const B = Array.isArray(O) ? O : [];
-      for (const T of B) {
-        const N = (T == null ? void 0 : T.anchor) ?? T, L = u.resolve(N);
-        if (L)
+      const z = Array.isArray(O) ? O : [];
+      for (const M of z) {
+        const N = (M == null ? void 0 : M.anchor) ?? M, R = u.resolve(N);
+        if (R)
           return {
-            identifier: L,
-            sourceIndex: Number.isFinite(T == null ? void 0 : T.sourceIndex) ? T.sourceIndex : -1
+            identifier: R,
+            sourceIndex: Number.isFinite(M == null ? void 0 : M.sourceIndex) ? M.sourceIndex : -1
           };
       }
       return { identifier: null, sourceIndex: -1 };
-    }, x = b(C.prevAnchor, C.prevAnchorSourceIndex, C.prevAnchors), y = b(C.nextAnchor, C.nextAnchorSourceIndex, C.nextAnchors), k = Qv(i.order, {
-      prevAnchor: x.identifier,
-      nextAnchor: y.identifier,
-      prevAnchorSourceIndex: x.sourceIndex,
-      nextAnchorSourceIndex: y.sourceIndex,
-      startSourceIndex: Number.isFinite(C.startSourceIndex) ? C.startSourceIndex : -1,
-      endSourceIndex: Number.isFinite(C.endSourceIndex) ? C.endSourceIndex : -1
+    }, w = h(S.prevAnchor, S.prevAnchorSourceIndex, S.prevAnchors), x = h(S.nextAnchor, S.nextAnchorSourceIndex, S.nextAnchors), C = tx(i.order, {
+      prevAnchor: w.identifier,
+      nextAnchor: x.identifier,
+      prevAnchorSourceIndex: w.sourceIndex,
+      nextAnchorSourceIndex: x.sourceIndex,
+      startSourceIndex: Number.isFinite(S.startSourceIndex) ? S.startSourceIndex : -1,
+      endSourceIndex: Number.isFinite(S.endSourceIndex) ? S.endSourceIndex : -1
     });
     let I = 0;
-    for (const M of C.stitches) {
-      const z = w(M);
-      if (!z) continue;
-      i.order.some((W) => (W == null ? void 0 : W.identifier) === z) && (i.order = i.order.filter((W) => (W == null ? void 0 : W.identifier) !== z), m += 1), i.order.splice(k + I, 0, {
-        identifier: z,
-        enabled: typeof o == "boolean" ? o : (M == null ? void 0 : M.enabled) === !0
-      }), p.set(z, {
-        name: typeof (M == null ? void 0 : M.groupName) == "string" ? M.groupName.trim() : "",
-        ownGroup: (M == null ? void 0 : M.groupOnlyStitches) === !0
-      }), I += 1, h += 1;
+    for (const T of S.stitches) {
+      const B = y(T);
+      if (!B) continue;
+      i.order.some((W) => (W == null ? void 0 : W.identifier) === B) && (i.order = i.order.filter((W) => (W == null ? void 0 : W.identifier) !== B), b += 1), i.order.splice(C + I, 0, {
+        identifier: B,
+        enabled: typeof o == "boolean" ? o : (T == null ? void 0 : T.enabled) === !0
+      }), p.set(B, {
+        name: typeof (T == null ? void 0 : T.groupName) == "string" ? T.groupName.trim() : "",
+        ownGroup: (T == null ? void 0 : T.groupOnlyStitches) === !0
+      }), I += 1, m += 1;
     }
   }
   const _ = Array.isArray(t.uninserted) ? t.uninserted : [];
-  for (const C of _) {
-    const b = w({ ...C });
-    if (!b) continue;
-    i.order.some((y) => (y == null ? void 0 : y.identifier) === b) && (i.order = i.order.filter((y) => (y == null ? void 0 : y.identifier) !== b), m += 1);
+  for (const S of _) {
+    const h = y({ ...S });
+    if (!h) continue;
+    i.order.some((x) => (x == null ? void 0 : x.identifier) === h) && (i.order = i.order.filter((x) => (x == null ? void 0 : x.identifier) !== h), b += 1);
   }
   if (!r) {
-    const C = /* @__PURE__ */ new Set();
-    for (const b of c) {
-      const x = a.get(b);
-      x != null && x.identifier && C.add(x.identifier);
+    const S = /* @__PURE__ */ new Set();
+    for (const h of c) {
+      const w = a.get(h);
+      w != null && w.identifier && S.add(w.identifier);
     }
-    i.order = i.order.filter((b) => {
-      const x = s.get(b == null ? void 0 : b.identifier);
-      return !x || !Je(x) ? !0 : C.has(x.identifier);
+    i.order = i.order.filter((h) => {
+      const w = s.get(h == null ? void 0 : h.identifier);
+      return !w || !Je(w) ? !0 : S.has(w.identifier);
     });
   }
-  const A = Jv(e, p);
+  const P = ex(e, p);
   return {
     reasoningCarried: Ng(t.reasoningBinding, e),
     addedPrompts: f,
     updatedPrompts: g,
-    insertedOrder: h,
-    movedOrder: m,
-    groupedStitches: A,
+    insertedOrder: m,
+    movedOrder: b,
+    groupedStitches: P,
     appliedStitches: c.size
   };
 }
-const tx = "PresetTransferSnapshots", nx = 1, Ke = "snapshots", Gg = "preset-transfer:snapshots-changed";
+const ox = "PresetTransferSnapshots", ix = 1, Ke = "snapshots", Dg = "preset-transfer:snapshots-changed";
 let Ro = null;
 function zc(e = {}) {
   try {
-    ((q == null ? void 0 : q()) ?? window).dispatchEvent(new CustomEvent(Gg, { detail: e }));
+    ((q == null ? void 0 : q()) ?? window).dispatchEvent(new CustomEvent(Dg, { detail: e }));
   } catch {
   }
 }
@@ -9059,7 +9089,7 @@ function _o() {
       e(Ro);
       return;
     }
-    const n = indexedDB.open(tx, nx);
+    const n = indexedDB.open(ox, ix);
     n.onerror = () => t(n.error), n.onsuccess = () => {
       Ro = n.result, e(Ro);
     }, n.onupgradeneeded = (r) => {
@@ -9082,13 +9112,13 @@ async function Fr(e) {
     return console.error("[PresetTransfer] IndexedDB save failed:", t), !1;
   }
 }
-async function rx(e, t) {
+async function sx(e, t) {
   return Fr({
     ...t && typeof t == "object" ? t : {},
     normalizedBase: String(e ?? "").trim()
   });
 }
-async function Ps(e) {
+async function As(e) {
   try {
     const t = String(e ?? "").trim();
     if (!t) return null;
@@ -9101,7 +9131,7 @@ async function Ps(e) {
     return console.error("[PresetTransfer] IndexedDB load failed:", t), null;
   }
 }
-async function As() {
+async function Ps() {
   try {
     const n = (await _o()).transaction(Ke, "readonly").objectStore(Ke);
     return await new Promise((r, o) => {
@@ -9125,7 +9155,7 @@ async function hn(e) {
     return console.error("[PresetTransfer] IndexedDB delete failed:", t), !1;
   }
 }
-async function ox() {
+async function ax() {
   try {
     const n = (await _o()).transaction(Ke, "readwrite").objectStore(Ke);
     return await new Promise((r, o) => {
@@ -9136,9 +9166,9 @@ async function ox() {
     return console.error("[PresetTransfer] IndexedDB clear failed:", e), !1;
   }
 }
-async function ix() {
+async function lx() {
   try {
-    const e = await As();
+    const e = await Ps();
     let t = 0;
     const n = e.map((r) => {
       const o = JSON.stringify(r).length;
@@ -9179,10 +9209,10 @@ function Be(e) {
 function Co(e) {
   return (Array.isArray(e == null ? void 0 : e.prompts) ? e.prompts : []).some((n) => !!Lt(n));
 }
-async function sx(e) {
+async function cx(e) {
   const t = String(e ?? "").trim();
   if (!t) return null;
-  const n = await Ps(t);
+  const n = await As(t);
   if (!n || typeof n != "object") return null;
   const r = Ye(n.patch);
   return {
@@ -9191,13 +9221,13 @@ async function sx(e) {
     stitchCount: Be(r)
   };
 }
-async function Rg(e, t) {
+async function Wg(e, t) {
   const n = String(e ?? "").trim();
-  return n ? await rx(n, t) : !1;
+  return n ? await sx(n, t) : !1;
 }
-async function ax(e) {
+async function dx(e) {
   try {
-    const t = await sx(e), n = t == null ? void 0 : t.patch;
+    const t = await cx(e), n = t == null ? void 0 : t.patch;
     return !n || typeof n != "object" ? null : n;
   } catch {
     return null;
@@ -9222,7 +9252,7 @@ async function gl(e, t, n = {}) {
     patch: l,
     stitchCount: c
   };
-  return await Rg(a.normalizedBase, d), d;
+  return await Wg(a.normalizedBase, d), d;
 }
 async function Oc(e, t, n = {}) {
   const { now: r = Date.now(), force: o = !1, deleteIfEmpty: i = !0 } = n;
@@ -9247,21 +9277,21 @@ async function Oc(e, t, n = {}) {
     patch: c,
     stitchCount: d
   };
-  return await Rg(l.normalizedBase, u), {
+  return await Wg(l.normalizedBase, u), {
     status: "saved",
     normalizedBase: l.normalizedBase,
     stitchCount: d,
     state: u
   };
 }
-async function lx(e, t = {}) {
+async function px(e, t = {}) {
   const { threshold: n = 0.82 } = t, r = String(e ?? "").trim();
   if (!r) return null;
   const o = Re(r);
   if (!(o != null && o.normalizedBase)) return null;
   let i = [];
   try {
-    i = await As();
+    i = await Ps();
   } catch {
     i = [];
   }
@@ -9289,9 +9319,9 @@ async function lx(e, t = {}) {
     similarity: s.similarity
   } : null;
 }
-const Dg = "ptReasoningBinding", cx = "#update_oai_preset, #new_oai_preset";
+const Fg = "ptReasoningBinding", ux = "#update_oai_preset, #new_oai_preset";
 function ml() {
-  const e = S();
+  const e = k();
   return {
     name: String(e("#reasoning_select").val() ?? ""),
     prefix: String(e("#reasoning_prefix").val() ?? ""),
@@ -9299,32 +9329,32 @@ function ml() {
     separator: String(e("#reasoning_separator").val() ?? "")
   };
 }
-function dx() {
+function fx() {
   try {
     const e = ie().chatCompletionSettings;
     if (!e) return;
     const t = ml();
     if (!t.prefix || !t.suffix) return;
-    (!e.extensions || typeof e.extensions != "object") && (e.extensions = {}), e.extensions[Dg] = t;
+    (!e.extensions || typeof e.extensions != "object") && (e.extensions = {}), e.extensions[Fg] = t;
   } catch (e) {
     console.warn("写入解析方案绑定失败:", e);
   }
 }
 let tp = !1;
-function px() {
+function gx() {
   tp || (tp = !0, window.addEventListener(
     "click",
     (e) => {
-      e.target instanceof Element && e.target.closest(cx) && dx();
+      e.target instanceof Element && e.target.closest(ux) && fx();
     },
     !0
   ));
 }
 function Nc(e) {
   var t;
-  return ((t = e == null ? void 0 : e.extensions) == null ? void 0 : t[Dg]) ?? null;
+  return ((t = e == null ? void 0 : e.extensions) == null ? void 0 : t[Fg]) ?? null;
 }
-function ux(e, t) {
+function mx(e, t) {
   const n = String(e).split(".").map((o) => parseInt(o, 10) || 0), r = String(t).split(".").map((o) => parseInt(o, 10) || 0);
   for (let o = 0; o < Math.max(n.length, r.length); o++)
     if ((n[o] ?? 0) !== (r[o] ?? 0)) return (n[o] ?? 0) - (r[o] ?? 0);
@@ -9340,10 +9370,10 @@ function np(e) {
   }
   return { base: "", version: null };
 }
-function fx(e, t) {
+function hx(e, t) {
   return e === t ? !0 : Math.min(e.length, t.length) >= 2 && (e.startsWith(t) || t.startsWith(e));
 }
-function gx(e) {
+function bx(e) {
   var r, o, i;
   const t = np(e);
   if (!t.version) return null;
@@ -9351,23 +9381,23 @@ function gx(e) {
   for (const s of ((r = K()) == null ? void 0 : r.presetNames) ?? []) {
     if (s === e) continue;
     const a = np(s);
-    if (!a.version || !fx(a.base, t.base)) continue;
+    if (!a.version || !hx(a.base, t.base)) continue;
     const l = Nc((i = (o = V.API).getPreset) == null ? void 0 : i.call(o, s));
-    !(l != null && l.prefix) || !(l != null && l.suffix) || (!n || ux(a.version, n.version) > 0) && (n = { name: s, version: a.version, bound: l });
+    !(l != null && l.prefix) || !(l != null && l.suffix) || (!n || mx(a.version, n.version) > 0) && (n = { name: s, version: a.version, bound: l });
   }
   return n;
 }
-function mx(e, t) {
+function yx(e, t) {
   const n = Nc(t);
   if (n != null && n.prefix && (n != null && n.suffix)) return { bound: n, from: null };
-  const r = gx(e);
+  const r = bx(e);
   return r ? { bound: r.bound, from: r.name } : { bound: null, from: null };
 }
-function Wg(e, t, n = null) {
+function Ug(e, t, n = null) {
   var r, o;
   try {
     if (!t || !t.prefix || !t.suffix) return !1;
-    const i = S(), s = ml();
+    const i = k(), s = ml();
     if (s.prefix === t.prefix && s.suffix === t.suffix && s.separator === t.separator) return !1;
     const a = i("#reasoning_select");
     t.name && a.find("option").filter((c, d) => d.value === t.name).length && a.val(t.name).trigger("change");
@@ -9380,7 +9410,7 @@ function Wg(e, t, n = null) {
 function Ts(e, t) {
   var n;
   try {
-    return ((n = ie().chatCompletionSettings) == null ? void 0 : n.preset_settings_openai) !== e ? !1 : Wg(e, Nc(t));
+    return ((n = ie().chatCompletionSettings) == null ? void 0 : n.preset_settings_openai) !== e ? !1 : Ug(e, Nc(t));
   } catch {
     return !1;
   }
@@ -9411,7 +9441,7 @@ function rt(e, t, n) {
   const r = e[e.length - 1];
   r && r.type === t ? r.text += n : e.push({ type: t, text: n });
 }
-function hx(e) {
+function wx(e) {
   const t = [];
   for (let s = 0; s < e.length; s++) {
     const a = e[s], l = e[s - 1], c = e[s + 1];
@@ -9431,7 +9461,7 @@ function hx(e) {
     s.type === "del" ? r += s.text : s.type === "add" ? o += s.text : (i(), rt(n, "same", s.text));
   return i(), n;
 }
-function bx(e, t) {
+function vx(e, t) {
   const n = String(e ?? "").replace(/\r\n/g, `
 `).split(`
 `), r = String(t ?? "").replace(/\r\n/g, `
@@ -9454,41 +9484,41 @@ function bx(e, t) {
 `));
   l();
   const c = i[i.length - 1];
-  return c && (c.text = c.text.replace(/\n$/, "")), hx(i.filter((d) => d.text));
+  return c && (c.text = c.text.replace(/\n$/, "")), wx(i.filter((d) => d.text));
 }
-const Do = "pt-version-move-modal", ip = "#e8912d", Ur = "#d64545", oi = "#2e9e5b", Fg = `color: ${Ur}; text-decoration: line-through; text-decoration-color: ${Ur};`, Ug = `color: ${oi}; text-decoration: none; background: rgba(46,158,91,0.14); font-weight: 600;`, sp = (e, t) => {
+const Do = "pt-version-move-modal", ip = "#e8912d", Ur = "#d64545", oi = "#2e9e5b", Hg = `color: ${Ur}; text-decoration: line-through; text-decoration-color: ${Ur};`, Vg = `color: ${oi}; text-decoration: none; background: rgba(46,158,91,0.14); font-weight: 600;`, sp = (e, t) => {
   var n;
   return ((n = (Array.isArray(e == null ? void 0 : e.prompts) ? e.prompts : []).find((r) => (r == null ? void 0 : r.identifier) === t)) == null ? void 0 : n.content) ?? "";
 };
-function yx(e) {
+function xx(e) {
   const t = [];
   return e.forEach((n, r) => {
     if (n.type === "del") {
-      t.push(`<del style="${Fg}">${D(n.text)}</del>`);
+      t.push(`<del style="${Hg}">${G(n.text)}</del>`);
       return;
     }
     if (n.type === "add") {
-      t.push(`<ins style="${Ug}">${D(n.text)}</ins>`);
+      t.push(`<ins style="${Vg}">${G(n.text)}</ins>`);
       return;
     }
     const o = n.text.split(`
 `), i = r === 0 ? 0 : 2, s = r === e.length - 1 ? 0 : 2;
     if (o.length <= i + s + 3) {
-      t.push(`<span style="opacity: 0.6;">${D(n.text)}</span>`);
+      t.push(`<span style="opacity: 0.6;">${G(n.text)}</span>`);
       return;
     }
     const a = o.slice(0, i).join(`
 `), l = o.slice(o.length - s).join(`
 `), c = o.length - i - s;
     t.push(
-      `<span style="opacity: 0.6;">${D(a)}${i ? `
+      `<span style="opacity: 0.6;">${G(a)}${i ? `
 ` : ""}</span><span style="display: block; opacity: 0.45; font-style: italic; margin: 4px 0;">⋯ 一样的 ${c} 行 ⋯</span><span style="opacity: 0.6;">${s ? `
-` : ""}${D(l)}</span>`
+` : ""}${G(l)}</span>`
     );
   }), t.join("");
 }
-function wx({ targetName: e, targetData: t, candidates: n }) {
-  const r = S(), o = q(), i = Y.getVars(), s = o.document;
+function $x({ targetName: e, targetData: t, candidates: n }) {
+  const r = k(), o = q(), i = Y.getVars(), s = o.document;
   r(`#${Do}`, s).remove();
   const a = (u, p, f = !1) => `
     <button id="${u}" type="button" style="
@@ -9497,7 +9527,7 @@ function wx({ targetName: e, targetData: t, candidates: n }) {
       color: ${f ? `var(--pt-body-color, ${i.textColor})` : i.textColor};
       border-radius: 12px; padding: 10px 14px; cursor: pointer;
       font-weight: ${f ? 800 : 700}; font-size: calc(var(--pt-font-size) * 0.875);
-    ">${D(p)}</button>`, l = `
+    ">${G(p)}</button>`, l = `
     <div id="${Do}" style="
       --pt-font-size: ${i.fontSize};
       ${Y.getModalBaseStyles({ maxWidth: "640px" })}
@@ -9512,12 +9542,12 @@ function wx({ targetName: e, targetData: t, candidates: n }) {
         <div style="padding: 14px 16px; border-bottom: 1px solid ${i.borderColor}; background: ${i.sectionBg};">
           <div style="font-weight: 800; font-size: calc(var(--pt-font-size) * 1.0625);">版本搬迁</div>
           <div style="font-size: calc(var(--pt-font-size) * 0.8125); opacity: 0.85; margin-top: 4px; overflow-wrap: anywhere;">
-            把旧版里你自己的条目搬进「${D(e)}」，位置和分组照旧，搬过去的会打上缝合记号
+            把旧版里你自己的条目搬进「${G(e)}」，位置和分组照旧，搬过去的会打上缝合记号
           </div>
           <label style="display: flex; align-items: center; gap: 8px; margin-top: 10px; font-size: calc(var(--pt-font-size) * 0.8125);">
             <span style="flex: none;">从哪份搬</span>
             <select id="pt-vm-source" style="flex: 1; min-width: 0; padding: 6px 8px; border-radius: 8px; border: 1px solid ${i.borderColor}; background: ${i.inputBg}; color: ${i.textColor};">
-              ${n.map((u, p) => `<option value="${p}">${D(u.name)}（你的 ${u.plan.mine.length} 条${u.binding ? "，带解析方案" : ""}）</option>`).join("")}
+              ${n.map((u, p) => `<option value="${p}">${G(u.name)}（你的 ${u.plan.mine.length} 条${u.binding ? "，带解析方案" : ""}）</option>`).join("")}
             </select>
           </label>
         </div>
@@ -9538,25 +9568,25 @@ function wx({ targetName: e, targetData: t, candidates: n }) {
     const { plan: p, binding: f } = n[u], g = p.mine.map(
       (_) => c(
         `class="pt-vm-mine" data-id="${te(_.identifier)}" checked`,
-        `${D(_.name)}${_.inserted ? "" : '<span style="opacity:.6">（没插入）</span>'}`
+        `${G(_.name)}${_.inserted ? "" : '<span style="opacity:.6">（没插入）</span>'}`
       )
-    ).join(""), h = (_, A, P) => `
+    ).join(""), m = (_, P, A) => `
       <label style="flex: none; width: 44px; display: flex; justify-content: center; padding: 4px 0;">
-        <input type="checkbox" class="pt-vm-changed pt-vm-${A}" data-id="${te(_)}" style="accent-color: ${P}; width: 18px; height: 18px; box-shadow: 0 0 0 2px ${P}; border-radius: 3px;">
-      </label>`, m = p.changed.map(
+        <input type="checkbox" class="pt-vm-changed pt-vm-${P}" data-id="${te(_)}" style="accent-color: ${A}; width: 18px; height: 18px; box-shadow: 0 0 0 2px ${A}; border-radius: 3px;">
+      </label>`, b = p.changed.map(
       (_) => `
         <div style="border-bottom: 1px dashed ${i.borderColor};">
           <div style="display: flex; align-items: center; gap: 4px; padding: 4px 0;">
-            <span class="pt-vm-diff-toggle" data-id="${te(_.identifier)}" data-target="${te(_.targetIdentifier)}" style="flex: 1; min-width: 0; overflow-wrap: anywhere; color:${ip}; font-weight:700; cursor: pointer;"><span class="pt-vm-arrow" style="display: inline-block; width: 1em; opacity: 0.7;">▸</span>${D(_.name)}</span>
-            ${h(_.identifier, "overwrite", Ur)}${h(_.identifier, "copy", oi)}
+            <span class="pt-vm-diff-toggle" data-id="${te(_.identifier)}" data-target="${te(_.targetIdentifier)}" style="flex: 1; min-width: 0; overflow-wrap: anywhere; color:${ip}; font-weight:700; cursor: pointer;"><span class="pt-vm-arrow" style="display: inline-block; width: 1em; opacity: 0.7;">▸</span>${G(_.name)}</span>
+            ${m(_.identifier, "overwrite", Ur)}${m(_.identifier, "copy", oi)}
           </div>
           <div class="pt-vm-diff" style="display: none;"></div>
         </div>`
-    ).join(""), w = p.changed.length ? `<div style="display: flex; align-items: center; gap: 4px; font-size: calc(var(--pt-font-size) * 0.75); font-weight: 700;">
+    ).join(""), y = p.changed.length ? `<div style="display: flex; align-items: center; gap: 4px; font-size: calc(var(--pt-font-size) * 0.75); font-weight: 700;">
           <span style="flex: 1;"></span>
           <a href="#" class="pt-vm-col" data-kind="overwrite" style="flex: none; width: 44px; text-align: center; color:${Ur};">覆盖</a>
           <a href="#" class="pt-vm-col" data-kind="copy" style="flex: none; width: 44px; text-align: center; color:${oi};">+缝</a>
-        </div>` : "", v = f ? `<div style="margin-bottom: 12px; padding: 8px 10px; border-radius: 8px; border: 1px dashed ${i.borderColor}; line-height: 1.5;">会把这份绑的解析方案${f.name ? `「${D(f.name)}」` : ""}带过去（${D(f.prefix)} … ${D(f.suffix)}），新版现在还没绑</div>` : "";
+        </div>` : "", v = f ? `<div style="margin-bottom: 12px; padding: 8px 10px; border-radius: 8px; border: 1px dashed ${i.borderColor}; line-height: 1.5;">会把这份绑的解析方案${f.name ? `「${G(f.name)}」` : ""}带过去（${G(f.prefix)} … ${G(f.suffix)}），新版现在还没绑</div>` : "";
     r("#pt-vm-body", s).html(`
       ${v}
       <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 4px;">
@@ -9571,57 +9601,57 @@ function wx({ targetName: e, targetData: t, candidates: n }) {
       <div style="font-size: calc(var(--pt-font-size) * 0.8125); line-height: 1.5; margin-bottom: 6px;">
         <span style="color:${Ur}; font-weight:700;">红色</span>是把旧版条目覆盖到新预设对应条目，<span style="color:${oi}; font-weight:700;">绿色</span>是在对应条目下方移植一个条目，不选择就是使用新版条目。点条目名字看两版哪里不一样
       </div>
-      ${w}
-      ${m || '<div style="opacity:.6">没有</div>'}
+      ${y}
+      ${b || '<div style="opacity:.6">没有</div>'}
     `);
   }
   return d(0), new Promise((u) => {
     let p = !1;
-    const f = (h) => {
-      p || (p = !0, r(`#${Do}`, s).remove(), u(h));
+    const f = (m) => {
+      p || (p = !0, r(`#${Do}`, s).remove(), u(m));
     }, g = r(`#${Do}`, s);
     g.on("change", "#pt-vm-source", function() {
       d(Number(r(this).val()) || 0);
     }), g.on("click", ".pt-vm-diff-toggle", function() {
-      const h = r(this).closest("div").next(".pt-vm-diff"), m = h.is(":visible");
-      if (r(this).find(".pt-vm-arrow").text(m ? "▸" : "▾"), m) {
-        h.hide();
+      const m = r(this).closest("div").next(".pt-vm-diff"), b = m.is(":visible");
+      if (r(this).find(".pt-vm-arrow").text(b ? "▸" : "▾"), b) {
+        m.hide();
         return;
       }
-      if (!h.data("ready")) {
-        const w = n[Number(r("#pt-vm-source", s).val()) || 0], v = bx(sp(w.data, this.dataset.id), sp(t, this.dataset.target));
-        h.html(`
+      if (!m.data("ready")) {
+        const y = n[Number(r("#pt-vm-source", s).val()) || 0], v = vx(sp(y.data, this.dataset.id), sp(t, this.dataset.target));
+        m.html(`
           <div style="font-size: calc(var(--pt-font-size) * 0.75); opacity: 0.8; margin: 2px 0 6px;">
-            <del style="${Fg}">红色划掉的</del>只有旧版有 ·
-            <ins style="${Ug}">绿色的</ins>只有新版有
+            <del style="${Hg}">红色划掉的</del>只有旧版有 ·
+            <ins style="${Vg}">绿色的</ins>只有新版有
           </div>
-          <div style="white-space: pre-wrap; overflow-wrap: anywhere; word-break: break-word; font-size: calc(var(--pt-font-size) * 0.8125); line-height: 1.55; max-height: calc(var(--pt-vh, 1vh) * 45); overflow-y: auto; overflow-x: hidden; padding: 8px 10px; margin-bottom: 8px; border-radius: 8px; background: ${i.inputBg}; border: 1px solid ${i.borderColor};">${yx(v)}</div>`), h.data("ready", !0);
+          <div style="white-space: pre-wrap; overflow-wrap: anywhere; word-break: break-word; font-size: calc(var(--pt-font-size) * 0.8125); line-height: 1.55; max-height: calc(var(--pt-vh, 1vh) * 45); overflow-y: auto; overflow-x: hidden; padding: 8px 10px; margin-bottom: 8px; border-radius: 8px; background: ${i.inputBg}; border: 1px solid ${i.borderColor};">${xx(v)}</div>`), m.data("ready", !0);
       }
-      h.show();
-    }), g.on("click", "#pt-vm-all, #pt-vm-none", function(h) {
-      h.preventDefault(), r(".pt-vm-mine", s).prop("checked", this.id === "pt-vm-all");
+      m.show();
+    }), g.on("click", "#pt-vm-all, #pt-vm-none", function(m) {
+      m.preventDefault(), r(".pt-vm-mine", s).prop("checked", this.id === "pt-vm-all");
     }), g.on("change", ".pt-vm-changed", function() {
       if (!this.checked) return;
-      const h = this.classList.contains("pt-vm-overwrite") ? "copy" : "overwrite";
-      r(`.pt-vm-${h}`, s).filter((m, w) => w.dataset.id === this.dataset.id).prop("checked", !1);
-    }), g.on("click", ".pt-vm-col", function(h) {
-      h.preventDefault();
-      const m = this.dataset.kind, w = r(`.pt-vm-${m}`, s), v = w.filter(":not(:checked)").length > 0;
-      w.each((_, A) => {
-        A.checked = v, v && r(A).trigger("change");
+      const m = this.classList.contains("pt-vm-overwrite") ? "copy" : "overwrite";
+      r(`.pt-vm-${m}`, s).filter((b, y) => y.dataset.id === this.dataset.id).prop("checked", !1);
+    }), g.on("click", ".pt-vm-col", function(m) {
+      m.preventDefault();
+      const b = this.dataset.kind, y = r(`.pt-vm-${b}`, s), v = y.filter(":not(:checked)").length > 0;
+      y.each((_, P) => {
+        P.checked = v, v && r(P).trigger("change");
       });
     }), g.on("click", "#pt-vm-skip", () => f(null)), g.on("click", "#pt-vm-confirm", () => {
-      const h = Number(r("#pt-vm-source", s).val()) || 0, m = (w) => r(w, s).filter(":checked").map((v, _) => String(_.dataset.id)).get();
+      const m = Number(r("#pt-vm-source", s).val()) || 0, b = (y) => r(y, s).filter(":checked").map((v, _) => String(_.dataset.id)).get();
       f({
-        sourceName: n[h].name,
-        mineIds: m(".pt-vm-mine"),
-        useMineIds: m(".pt-vm-copy"),
-        overwriteIds: m(".pt-vm-overwrite")
+        sourceName: n[m].name,
+        mineIds: b(".pt-vm-mine"),
+        useMineIds: b(".pt-vm-copy"),
+        overwriteIds: b(".pt-vm-overwrite")
       });
     });
   });
 }
-const Hg = 100001, vx = /* @__PURE__ */ new Set([
+const Kg = 100001, Sx = /* @__PURE__ */ new Set([
   "main",
   "nsfw",
   "dialogueExamples",
@@ -9642,29 +9672,29 @@ function ap(e) {
     return JSON.parse(JSON.stringify(e));
   }
 }
-function xx(e) {
-  const t = ((e == null ? void 0 : e.prompt_order) ?? []).find((n) => n && n.character_id === Hg);
+function kx(e) {
+  const t = ((e == null ? void 0 : e.prompt_order) ?? []).find((n) => n && n.character_id === Kg);
   return (Array.isArray(t == null ? void 0 : t.order) ? t.order : []).map((n) => n == null ? void 0 : n.identifier).filter(Boolean);
 }
 function lp(e) {
   return typeof e == "string" ? e.replace(/\r\n/g, `
 `).trim() : "";
 }
-function $x(e, t) {
+function _x(e, t) {
   const n = (Array.isArray(e == null ? void 0 : e.prompts) ? e.prompts : []).filter((p) => p == null ? void 0 : p.identifier), r = (Array.isArray(t == null ? void 0 : t.prompts) ? t.prompts : []).filter((p) => p == null ? void 0 : p.identifier), o = new Map(r.map((p) => [p.identifier, p])), i = /* @__PURE__ */ new Map();
   for (const p of r) {
     const f = so(p.name);
     f && !i.has(f) && i.set(f, p);
   }
-  const s = xx(e), a = new Set(s), l = new Map(n.map((p) => [p.identifier, p])), c = [...s.filter((p) => l.has(p)), ...n.map((p) => p.identifier).filter((p) => !a.has(p))], d = [], u = [];
+  const s = kx(e), a = new Set(s), l = new Map(n.map((p) => [p.identifier, p])), c = [...s.filter((p) => l.has(p)), ...n.map((p) => p.identifier).filter((p) => !a.has(p))], d = [], u = [];
   for (const p of c) {
-    if (vx.has(p)) continue;
-    const f = l.get(p), g = o.get(p) ?? i.get(so(f.name)), h = typeof f.name == "string" && f.name.trim() ? f.name : p;
+    if (Sx.has(p)) continue;
+    const f = l.get(p), g = o.get(p) ?? i.get(so(f.name)), m = typeof f.name == "string" && f.name.trim() ? f.name : p;
     if (!g) {
-      d.push({ identifier: p, name: h, inserted: a.has(p) });
+      d.push({ identifier: p, name: m, inserted: a.has(p) });
       continue;
     }
-    Je(g) || lp(f.content) !== lp(g.content) && u.push({ identifier: p, name: h, targetIdentifier: g.identifier });
+    Je(g) || lp(f.content) !== lp(g.content) && u.push({ identifier: p, name: m, targetIdentifier: g.identifier });
   }
   return { mine: d, changed: u };
 }
@@ -9674,35 +9704,43 @@ function cp(e) {
   const n = { ...e, [vt]: { ...t } };
   return delete n[vt][to], Object.keys(n[vt]).length === 0 && delete n[vt], n;
 }
-function Sx(e, t, n, r = {}) {
-  var m, w, v, _;
-  const o = new Set(r.mineIds ?? n.mine.map((A) => A.identifier)), i = new Set(r.useMineIds ?? []), s = new Set(r.overwriteIds ?? []), a = (/* @__PURE__ */ new Date()).toISOString(), l = ap(e);
-  l.prompts = (l.prompts ?? []).map((A) => A != null && A.identifier ? o.has(A.identifier) ? Lt(A) ? A : Ha(A, { now: a }) : Je(A) ? cp(A) : A : A);
+function Cx(e, t, n, r = {}) {
+  var b, y, v, _, P, A;
+  const o = new Set(r.mineIds ?? n.mine.map((S) => S.identifier)), i = new Set(r.useMineIds ?? []), s = new Set(r.overwriteIds ?? []), a = (/* @__PURE__ */ new Date()).toISOString(), l = ap(e);
+  l.prompts = (l.prompts ?? []).map((S) => S != null && S.identifier ? o.has(S.identifier) ? Lt(S) ? S : Ha(S, { now: a }) : Je(S) ? cp(S) : S : S);
   let c = { addedPrompts: 0, updatedPrompts: 0, groupedStitches: 0 };
   o.size > 0 && (c = Is(t, wr(l)));
   let d = 0, u = 0;
-  const p = new Map((e.prompts ?? []).filter((A) => A == null ? void 0 : A.identifier).map((A) => [A.identifier, A])), f = (t.prompt_order ?? []).find((A) => A && A.character_id === Hg), g = (w = (m = t.extensions) == null ? void 0 : m.baibaiToolkit) == null ? void 0 : w.presetPromptGroups;
-  for (const A of n.changed) {
-    const P = p.get(A.identifier);
-    if (!P) continue;
-    if (s.has(A.identifier)) {
-      const x = t.prompts.find((y) => (y == null ? void 0 : y.identifier) === A.targetIdentifier);
-      x && (x.content = P.content, u += 1);
+  const p = new Map((e.prompts ?? []).filter((S) => S == null ? void 0 : S.identifier).map((S) => [S.identifier, S])), f = (t.prompt_order ?? []).find((S) => S && S.character_id === Kg), g = (y = (b = t.extensions) == null ? void 0 : b.baibaiToolkit) == null ? void 0 : y.presetPromptGroups;
+  for (const S of n.changed) {
+    const h = p.get(S.identifier);
+    if (!h) continue;
+    if (s.has(S.identifier)) {
+      const C = t.prompts.find((I) => (I == null ? void 0 : I.identifier) === S.targetIdentifier);
+      C && (C.content = h.content, u += 1);
       continue;
     }
-    if (!i.has(A.identifier)) continue;
-    const C = Ha(cp(ap(P)), { now: a });
-    if (C.identifier = mo(t, `${A.identifier}-feng`), C.name = `${A.name}（缝）`, t.prompts.push(C), Array.isArray(f == null ? void 0 : f.order)) {
-      const x = f.order.findIndex((y) => (y == null ? void 0 : y.identifier) === A.targetIdentifier);
-      x !== -1 && f.order.splice(x + 1, 0, { identifier: C.identifier, enabled: !1 });
+    if (!i.has(S.identifier)) continue;
+    const w = Ha(cp(ap(h)), { now: a });
+    if (w.identifier = mo(t, `${S.identifier}-feng`), w.name = `${S.name}（缝）`, t.prompts.push(w), Array.isArray(f == null ? void 0 : f.order)) {
+      const C = f.order.findIndex((I) => (I == null ? void 0 : I.identifier) === S.targetIdentifier);
+      C !== -1 && f.order.splice(C + 1, 0, { identifier: w.identifier, enabled: !1 });
     }
-    const b = (_ = (v = g == null ? void 0 : g.prompts) == null ? void 0 : v[A.targetIdentifier]) == null ? void 0 : _.groupId;
-    b && (g.prompts[C.identifier] = { groupId: b }), d += 1;
+    const x = (_ = (v = g == null ? void 0 : g.prompts) == null ? void 0 : v[S.targetIdentifier]) == null ? void 0 : _.groupId;
+    if (x) g.prompts[w.identifier] = { groupId: x };
+    else if (!((P = g == null ? void 0 : g.groups) != null && P.length)) {
+      const C = (((A = t.extensions) == null ? void 0 : A.entryGrouping) ?? []).find((I) => {
+        var T, B;
+        return (B = (T = I == null ? void 0 : I.memberIdentifiers) == null ? void 0 : T.includes) == null ? void 0 : B.call(T, S.targetIdentifier);
+      });
+      C && C.memberIdentifiers.push(w.identifier);
+    }
+    d += 1;
   }
-  const h = Ng(ao(e), t) || !!c.reasoningCarried;
-  return { moved: c.addedPrompts + c.updatedPrompts, grouped: c.groupedStitches ?? 0, copied: d, overwritten: u, reasoningCarried: h };
+  const m = Ng(ao(e), t) || !!c.reasoningCarried;
+  return { moved: c.addedPrompts + c.updatedPrompts, grouped: c.groupedStitches ?? 0, copied: d, overwritten: u, reasoningCarried: m };
 }
-function kx(e, t) {
+function Ix(e, t) {
   return ao(t) ? null : ao(e);
 }
 const dp = "__ptPresetTransferSkipAutoMigrateUntilByPresetName", pp = 60 * 1e3;
@@ -9716,32 +9754,32 @@ function jc() {
   }
   return t ? { ...e, ...t } : e;
 }
-function Vg() {
+function Yg() {
   const e = typeof q == "function" ? q() : window, t = e == null ? void 0 : e[dp];
   if (t && typeof t == "object") return t;
   const n = {};
   return e && typeof e == "object" && (e[dp] = n), n;
 }
-function _x(e, t = pp) {
+function Ax(e, t = pp) {
   const n = String(e ?? "").trim();
   if (!n) return !1;
-  const r = Math.max(1e3, Number(t) || pp), o = Vg();
+  const r = Math.max(1e3, Number(t) || pp), o = Yg();
   return o[n] = Date.now() + r, !0;
 }
 function Lc(e) {
   const t = String(e ?? "").trim();
   if (!t) return !1;
-  const n = Vg(), r = n[t];
+  const n = Yg(), r = n[t];
   return typeof r != "number" ? !1 : Date.now() <= r ? !0 : (delete n[t], !1);
 }
-async function Kg(e) {
+async function qg(e) {
   const t = Re(e);
   if (!(t != null && t.normalizedBase)) return null;
-  const n = await ax(t.normalizedBase);
+  const n = await dx(t.normalizedBase);
   if (n && Be(n) > 0)
     return { base: t.normalizedBase, patch: n };
   if (!(t != null && t.version)) return null;
-  const r = await lx(e);
+  const r = await px(e);
   return r != null && r.patch && Be(r.patch) > 0 ? { base: r.base, patch: r.patch } : null;
 }
 function Io(e) {
@@ -9780,7 +9818,7 @@ function Gc() {
     }
   return n;
 }
-function Cx(e) {
+function Px(e) {
   var i;
   const t = ie(), n = (i = t == null ? void 0 : t.getPresetManager) == null ? void 0 : i.call(t, e);
   if (!n) return null;
@@ -9793,7 +9831,7 @@ function Cx(e) {
     context: t
   };
 }
-function Yg(e, t) {
+function Xg(e, t) {
   const n = Array.isArray(e == null ? void 0 : e.presetNames) ? e.presetNames : [], r = Re(t);
   if (!(r != null && r.version)) return null;
   let o = null;
@@ -9820,7 +9858,7 @@ function Yg(e, t) {
 function Xi(e) {
   return typeof window < "u" && typeof window.confirm == "function" ? window.confirm(String(e ?? "")) : !0;
 }
-const Ix = /* @__PURE__ */ new Set([
+const Ex = /* @__PURE__ */ new Set([
   "main",
   "nsfw",
   "dialogueExamples",
@@ -9844,7 +9882,7 @@ async function Rc(e, t, n = 15e3) {
       a = ee(e, t);
     } catch {
     }
-    if ((Array.isArray(a == null ? void 0 : a.prompts) ? a.prompts : []).some((c) => (c == null ? void 0 : c.identifier) && !Ix.has(c.identifier))) return a;
+    if ((Array.isArray(a == null ? void 0 : a.prompts) ? a.prompts : []).some((c) => (c == null ? void 0 : c.identifier) && !Ex.has(c.identifier))) return a;
     if (!o && ((s = (i = V.API).getLoadedPresetName) == null ? void 0 : s.call(i)) === t) {
       o = !0;
       const c = window.jQuery ?? window.$;
@@ -9855,7 +9893,7 @@ async function Rc(e, t, n = 15e3) {
     await new Promise((c) => setTimeout(c, 500));
   }
 }
-async function qg(e, t, n, r = {}) {
+async function Jg(e, t, n, r = {}) {
   const { toastPrefix: o = "", showSuccessToast: i = !0, showNoOpToast: s = !1, insertedEnabled: a } = r, l = ee(e, t), c = wr(l), d = Be(c);
   if (d === 0)
     return s && E.info(`${o}未检测到可迁移的缝合条目`), { stitchCount: 0, applied: null };
@@ -9864,7 +9902,7 @@ async function qg(e, t, n, r = {}) {
     `${o}缝合已迁移：${d} 条（新增 ${u.addedPrompts}，更新 ${u.updatedPrompts}）`
   ), { stitchCount: d, applied: u };
 }
-async function Px(e, t, n, r = {}) {
+async function Tx(e, t, n, r = {}) {
   const { switchToTarget: o = !1, toastPrefix: i = "", showSuccessToast: s = !0, showNoOpToast: a = !1, insertedEnabled: l } = r, c = Be(t);
   if (c === 0)
     return a && E.info(`${i}未检测到可迁移的缝合条目`), { stitchCount: 0, applied: null };
@@ -9878,8 +9916,8 @@ async function Px(e, t, n, r = {}) {
     }
   return { stitchCount: c, applied: u };
 }
-async function Xg(e, t, n, r = {}) {
-  const { switchToTarget: o = !1, toastPrefix: i = "", insertedEnabled: s } = r, a = await Rc(e, n), l = await qg(e, t, a, {
+async function Qg(e, t, n, r = {}) {
+  const { switchToTarget: o = !1, toastPrefix: i = "", insertedEnabled: s } = r, a = await Rc(e, n), l = await Jg(e, t, a, {
     toastPrefix: i,
     showSuccessToast: !0,
     showNoOpToast: !1,
@@ -9894,12 +9932,12 @@ async function Xg(e, t, n, r = {}) {
     }
   return l;
 }
-function Jg(e, t) {
+function Zg(e, t) {
   return (Array.isArray(e == null ? void 0 : e.presetNames) ? e.presetNames : []).filter((r) => r && r !== t && Mc(t, r).match);
 }
 function Dc(e, t, n) {
   const r = [];
-  for (const o of Jg(e, t)) {
+  for (const o of Zg(e, t)) {
     let i;
     try {
       i = ee(e, o);
@@ -9907,30 +9945,30 @@ function Dc(e, t, n) {
       continue;
     }
     if (!Array.isArray(i == null ? void 0 : i.prompts) || i.prompts.length === 0) continue;
-    const s = $x(i, n), a = kx(i, n);
+    const s = _x(i, n), a = Ix(i, n);
     s.mine.length === 0 && s.changed.length === 0 && !a || r.push({ name: o, data: i, plan: s, binding: a, hasStitch: Co(i), version: Re(o).version });
   }
   return r.sort((o, i) => Number(i.hasStitch) - Number(o.hasStitch) || Bg(i.version, o.version)), r;
 }
 async function Wc(e, t, n, r) {
-  const o = await wx({ targetName: e, targetData: t, candidates: n });
+  const o = await $x({ targetName: e, targetData: t, candidates: n });
   if (!o)
     return window.toastr && window.toastr.info(`${r}已跳过版本搬迁`), !1;
-  const i = n.find((a) => a.name === o.sourceName) ?? n[0], s = Sx(i.data, t, i.plan, o);
+  const i = n.find((a) => a.name === o.sourceName) ?? n[0], s = Cx(i.data, t, i.plan, o);
   return window.toastr && window.toastr.success(
     `${r}已从「${i.name}」搬过来 ${s.moved} 条${s.copied ? `，另缝了 ${s.copied} 条你的旧版（关着）` : ""}${s.overwritten ? `，覆盖了 ${s.overwritten} 条` : ""}`
   ), !0;
 }
-async function Qg(e, t) {
+async function em(e, t) {
   if (!(jc().presetAutoMigrateOnImportEnabled === !0) || Lc(t)) return !1;
   const o = Re(t);
   if (!(o != null && o.version)) return !1;
-  if (Jg(e, t).length > 0) {
+  if (Zg(e, t).length > 0) {
     const a = await Rc(e, t), l = Dc(e, t, a);
     if (l.length > 0)
       return await Wc(t, a, l, "[导入自动] ") && (await e.presetManager.savePreset(t, a), Ts(t, a)), !0;
   }
-  const i = await Kg(t);
+  const i = await qg(t);
   if (i != null && i.patch) {
     const a = Be(i.patch);
     return a > 0 && !Xi(
@@ -9940,7 +9978,7 @@ async function Qg(e, t) {
 
 【确定】迁移
 【取消】跳过（不修改该预设）`
-    ) ? (E.info("[导入自动] 已取消缝合迁移"), !0) : (await Px(e, i.patch, t, {
+    ) ? (E.info("[导入自动] 已取消缝合迁移"), !0) : (await Tx(e, i.patch, t, {
       switchToTarget: !1,
       toastPrefix: "[导入自动] ",
       showSuccessToast: !0,
@@ -9948,7 +9986,7 @@ async function Qg(e, t) {
       insertedEnabled: !1
     }), !0);
   }
-  const s = Yg(e, t);
+  const s = Xg(e, t);
   if (!s) return !1;
   try {
     const a = ee(e, s), l = wr(a), c = Be(l);
@@ -9963,13 +10001,13 @@ async function Qg(e, t) {
       return E.info("[导入自动] 已取消缝合迁移"), !0;
   } catch {
   }
-  return await Xg(e, s, t, {
+  return await Qg(e, s, t, {
     switchToTarget: !1,
     toastPrefix: "[导入自动] ",
     insertedEnabled: !1
   }), !0;
 }
-let Pe = {
+let Ae = {
   active: !1,
   pollTimer: null,
   knownPresets: /* @__PURE__ */ new Set(),
@@ -9977,42 +10015,42 @@ let Pe = {
   importInProgress: /* @__PURE__ */ new Set()
 };
 function rn(e) {
-  e && Pe.processedImports.set(String(e), Date.now());
+  e && Ae.processedImports.set(String(e), Date.now());
 }
-function Ax(e, t = 15e3) {
+function Mx(e, t = 15e3) {
   if (!e) return !1;
-  const n = String(e), r = Pe.processedImports.get(n);
-  return r ? Date.now() - r > t ? (Pe.processedImports.delete(n), !1) : !0 : !1;
+  const n = String(e), r = Ae.processedImports.get(n);
+  return r ? Date.now() - r > t ? (Ae.processedImports.delete(n), !1) : !0 : !1;
 }
-function Ex(e) {
+function Bx(e) {
   const t = Array.isArray(e == null ? void 0 : e.presetNames) ? e.presetNames : [];
-  Pe.knownPresets = new Set(t);
+  Ae.knownPresets = new Set(t);
 }
-async function Tx() {
+async function zx() {
   if (Gc(), !(jc().presetAutoMigrateOnImportEnabled === !0)) return;
   const n = K();
   if (!n) return;
   const r = Array.isArray(n.presetNames) ? n.presetNames : [], o = new Set(r), i = [];
   for (const s of o)
-    Pe.knownPresets.has(s) || i.push(s);
+    Ae.knownPresets.has(s) || i.push(s);
   if (i.length === 0) {
-    Pe.knownPresets = o;
+    Ae.knownPresets = o;
     return;
   }
   for (const s of i)
-    if (s && !Lc(s) && !Ax(s) && !Pe.importInProgress.has(s)) {
-      Pe.importInProgress.add(s);
+    if (s && !Lc(s) && !Mx(s) && !Ae.importInProgress.has(s)) {
+      Ae.importInProgress.add(s);
       try {
-        await Qg(n, s), rn(s);
+        await em(n, s), rn(s);
       } catch (a) {
         console.error("[PresetTransfer] 导入自动迁移失败:", a), E.error("[导入自动] 迁移失败: " + ((a == null ? void 0 : a.message) ?? a));
       } finally {
-        Pe.importInProgress.delete(s);
+        Ae.importInProgress.delete(s);
       }
     }
-  Pe.knownPresets = o;
+  Ae.knownPresets = o;
 }
-function Mx(e, t) {
+function Ox(e, t) {
   if (!e || !t) return null;
   try {
     const n = ee(e, t);
@@ -10020,25 +10058,25 @@ function Mx(e, t) {
       return t;
   } catch {
   }
-  return Yg(e, t);
+  return Xg(e, t);
 }
-async function Bx(e) {
+async function Nx(e) {
   var a, l;
   if (!(jc().presetAutoMigrateOnImportEnabled === !0)) return;
   const r = typeof e == "string" ? e : e && typeof e == "object" ? e.presetName || e.name || e.preset : null, o = e && typeof e == "object" ? e.data : null;
   if (!r || !o || typeof o != "object" || Lc(r)) return;
   const i = Re(r);
   if (!(i != null && i.version)) return;
-  const s = Cx("openai");
-  if (s && !Pe.importInProgress.has(r)) {
-    Pe.importInProgress.add(r);
+  const s = Px("openai");
+  if (s && !Ae.importInProgress.has(r)) {
+    Ae.importInProgress.add(r);
     try {
       const c = Dc(s, r, o);
       if (c.length > 0) {
         await Wc(r, o, c, "[导入自动] ") && gl(r, o, { force: !0 }), rn(r);
         return;
       }
-      const d = await Kg(r), u = (d == null ? void 0 : d.patch) ?? null;
+      const d = await qg(r), u = (d == null ? void 0 : d.patch) ?? null;
       let p = { stitchCount: 0, applied: null }, f = d != null && d.base ? "[snapshot]" : null;
       if (u) {
         const g = Be(u);
@@ -10054,18 +10092,18 @@ async function Bx(e) {
             E.info("[导入自动] 已取消缝合迁移"), rn(r);
             return;
           }
-          const m = Is(o, u, { insertedEnabled: !1 });
-          p = { stitchCount: g, applied: m };
+          const b = Is(o, u, { insertedEnabled: !1 });
+          p = { stitchCount: g, applied: b };
         }
       } else {
-        if (f = Mx(s, r), !f) {
+        if (f = Ox(s, r), !f) {
           console.info("[PresetTransfer] 导入自动迁移：未找到缝合源预设:", r), E.info("[导入自动] 未找到可迁移的缝合源预设"), rn(r);
           return;
         }
         try {
-          const g = ee(s, f), h = wr(g), m = Be(h);
-          if (m > 0 && !Xi(
-            `检测到导入的预设“${r}”可迁移 ${m} 条缝合（来源：${f}）。
+          const g = ee(s, f), m = wr(g), b = Be(m);
+          if (b > 0 && !Xi(
+            `检测到导入的预设“${r}”可迁移 ${b} 条缝合（来源：${f}）。
 
 是否执行自动迁移？
 
@@ -10077,7 +10115,7 @@ async function Bx(e) {
           }
         } catch {
         }
-        p = await qg(s, f, o, {
+        p = await Jg(s, f, o, {
           toastPrefix: "[导入自动] ",
           showSuccessToast: !1,
           showNoOpToast: !1,
@@ -10098,30 +10136,30 @@ async function Bx(e) {
     } catch (c) {
       console.error("[PresetTransfer] 导入自动迁移失败:", c), E.error("[导入自动] 迁移失败: " + ((c == null ? void 0 : c.message) ?? c));
     } finally {
-      Pe.importInProgress.delete(r);
+      Ae.importInProgress.delete(r);
     }
   }
 }
-function Zg() {
+function tm() {
   var t, n, r, o;
-  if (Pe.active) return !0;
+  if (Ae.active) return !0;
   const e = K();
-  e && (Ex(e), Io(e.presetManager)), Gc();
+  e && (Bx(e), Io(e.presetManager)), Gc();
   try {
     const i = ((n = (t = V.API).getLoadedPresetName) == null ? void 0 : n.call(t)) ?? null;
-    i && _x(String(i), 5e3);
+    i && Ax(String(i), 5e3);
   } catch {
   }
-  Pe.pollTimer = setInterval(() => {
-    Tx();
+  Ae.pollTimer = setInterval(() => {
+    zx();
   }, 2e3);
   try {
-    (o = (r = V.API).eventOn) == null || o.call(r, "oai_preset_import_ready", (i) => Bx(i));
+    (o = (r = V.API).eventOn) == null || o.call(r, "oai_preset_import_ready", (i) => Nx(i));
   } catch {
   }
-  return Pe.active = !0, !0;
+  return Ae.active = !0, !0;
 }
-async function em(e, t) {
+async function nm(e, t) {
   var o, i;
   if (!e || !t) {
     E.info("先在酒馆里切到要搬的新版预设");
@@ -10145,27 +10183,27 @@ async function em(e, t) {
     } catch {
     }
 }
-const tm = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
+const rm = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
   __proto__: null,
   ensureKnownPresetManagersSavePresetWrapped: Gc,
   ensurePresetManagerSavePresetWrapped: Io,
-  initPresetStitchAutomation: Zg,
-  maybeAutoMigrateOnImport: Qg,
-  migrateStitches: Xg,
-  openVersionMoveForPreset: em
+  initPresetStitchAutomation: tm,
+  maybeAutoMigrateOnImport: em,
+  migrateStitches: Qg,
+  openVersionMoveForPreset: nm
 }, Symbol.toStringTag, { value: "Module" }));
-let lo = localStorage.getItem("preset-transfer-entry-states-save-world-bindings") !== "false", nm = !0;
-function rm() {
+let lo = localStorage.getItem("preset-transfer-entry-states-save-world-bindings") !== "false", om = !0;
+function im() {
   return lo;
 }
-function om(e) {
+function sm(e) {
   lo = !!e;
 }
-function zx() {
-  return nm;
+function jx() {
+  return om;
 }
-function Ox(e) {
-  nm = !!e;
+function Lx(e) {
+  om = !!e;
 }
 let Un = null, Hr = !1, Fe = null;
 function Ji() {
@@ -10230,7 +10268,7 @@ function ii() {
   } catch {
   }
 }
-function Po(e) {
+function Ao(e) {
   if (!Array.isArray(e)) return [];
   const t = [], n = /* @__PURE__ */ new Set();
   return e.forEach((r) => {
@@ -10248,7 +10286,7 @@ function Fc(e) {
   return Array.isArray(t.versions) && (n.versions = t.versions.map((r) => {
     if (!r || typeof r != "object") return null;
     const o = { ...r };
-    return (!o.states || typeof o.states != "object") && (o.states = {}), o.worldBindings = Po(o.worldBindings), o;
+    return (!o.states || typeof o.states != "object") && (o.states = {}), o.worldBindings = Ao(o.worldBindings), o;
   }).filter(Boolean)), n;
 }
 function Tn(e) {
@@ -10262,7 +10300,7 @@ function Tn(e) {
     return console.warn(`获取预设 "${e}" 的条目状态配置失败:`, t), si();
   }
 }
-async function Ao(e, t) {
+async function Po(e, t) {
   var n, r, o, i;
   try {
     const s = Fc(t), a = K == null ? void 0 : K();
@@ -10317,35 +10355,35 @@ function Uc(e) {
     return console.error("获取当前条目状态失败:", i), {};
   }
 }
-async function Nx(e, t, n) {
+async function Gx(e, t, n) {
   var r, o, i, s, a, l, c, d;
   try {
     const u = K();
     if (!u) throw new Error("无法获取API信息");
-    const p = u.presetManager, f = e === "in_use" && typeof (p == null ? void 0 : p.getSelectedPresetName) == "function" && ((r = p.getSelectedPresetName) == null ? void 0 : r.call(p)) || e, g = Tn(f), h = g.versions.find((_) => _.id === t);
-    if (!h)
+    const p = u.presetManager, f = e === "in_use" && typeof (p == null ? void 0 : p.getSelectedPresetName) == "function" && ((r = p.getSelectedPresetName) == null ? void 0 : r.call(p)) || e, g = Tn(f), m = g.versions.find((_) => _.id === t);
+    if (!m)
       throw new Error("状态版本不存在");
-    const m = ee(u, f);
-    if (!m) throw new Error("预设不存在");
-    m.prompt_order || (m.prompt_order = []);
-    const w = 100001;
-    let v = m.prompt_order.find((_) => _.character_id === w);
-    v || (v = { character_id: w, order: [] }, m.prompt_order.push(v)), v.order.forEach((_) => {
-      _.identifier && (Object.prototype.hasOwnProperty.call(h.states, _.identifier) ? _.enabled = h.states[_.identifier] : _.enabled = !1);
-    }), await p.savePreset(f, m, { skipUpdate: !0 });
+    const b = ee(u, f);
+    if (!b) throw new Error("预设不存在");
+    b.prompt_order || (b.prompt_order = []);
+    const y = 100001;
+    let v = b.prompt_order.find((_) => _.character_id === y);
+    v || (v = { character_id: y, order: [] }, b.prompt_order.push(v)), v.order.forEach((_) => {
+      _.identifier && (Object.prototype.hasOwnProperty.call(m.states, _.identifier) ? _.enabled = m.states[_.identifier] : _.enabled = !1);
+    }), await p.savePreset(f, b, { skipUpdate: !0 });
     try {
       const _ = (o = p == null ? void 0 : p.getSelectedPresetName) == null ? void 0 : o.call(p);
       if (_ && _ === f) {
-        const A = (s = (i = p.getPresetList) == null ? void 0 : i.call(p)) == null ? void 0 : s.settings;
-        if (A) {
-          A.prompt_order || (A.prompt_order = []);
-          let P = A.prompt_order.find((C) => C.character_id === w);
-          P || (P = { character_id: w, order: [] }, A.prompt_order.push(P)), P.order.forEach((C) => {
-            C.identifier && (Object.prototype.hasOwnProperty.call(h.states, C.identifier) ? C.enabled = h.states[C.identifier] : C.enabled = !1);
+        const P = (s = (i = p.getPresetList) == null ? void 0 : i.call(p)) == null ? void 0 : s.settings;
+        if (P) {
+          P.prompt_order || (P.prompt_order = []);
+          let A = P.prompt_order.find((S) => S.character_id === y);
+          A || (A = { character_id: y, order: [] }, P.prompt_order.push(A)), A.order.forEach((S) => {
+            S.identifier && (Object.prototype.hasOwnProperty.call(m.states, S.identifier) ? S.enabled = m.states[S.identifier] : S.enabled = !1);
           }), (l = (a = u.context) == null ? void 0 : a.saveSettingsDebounced) == null || l.call(a);
           try {
-            const C = await import("/scripts/openai.js");
-            (d = (c = C == null ? void 0 : C.promptManager) == null ? void 0 : c.render) == null || d.call(c, !1);
+            const S = await import("/scripts/openai.js");
+            (d = (c = S == null ? void 0 : S.promptManager) == null ? void 0 : c.render) == null || d.call(c, !1);
           } catch {
           }
         }
@@ -10353,12 +10391,12 @@ async function Nx(e, t, n) {
     } catch (_) {
       console.warn("[EntryStates] Failed to sync active settings after apply:", _);
     }
-    return g.currentVersion = t, await Ao(f, g), lo && Object.prototype.hasOwnProperty.call(h, "worldBindings") && n && await n(h.worldBindings), !0;
+    return g.currentVersion = t, await Po(f, g), lo && Object.prototype.hasOwnProperty.call(m, "worldBindings") && n && await n(m.worldBindings), !0;
   } catch (u) {
     throw console.error("应用条目状态失败:", u), u;
   }
 }
-async function jx(e, t, n) {
+async function Rx(e, t, n) {
   try {
     const r = Uc(e), o = Tn(e);
     let i = null;
@@ -10369,29 +10407,29 @@ async function jx(e, t, n) {
       createdAt: (/* @__PURE__ */ new Date()).toISOString(),
       states: r
     };
-    if (lo && i !== null && (s.worldBindings = i), o.versions.push(s), o.currentVersion = s.id, await Ao(e, o))
+    if (lo && i !== null && (s.worldBindings = i), o.versions.push(s), o.currentVersion = s.id, await Po(e, o))
       return s;
     throw new Error("保存失败");
   } catch (r) {
     throw console.error("保存条目状态版本失败:", r), r;
   }
 }
-async function im(e, t) {
+async function am(e, t) {
   try {
     const n = Tn(e), r = n.versions.findIndex((o) => o.id === t);
     if (r === -1)
       throw new Error("版本不存在");
-    return n.versions.splice(r, 1), n.currentVersion === t && (n.currentVersion = null), await Ao(e, n);
+    return n.versions.splice(r, 1), n.currentVersion === t && (n.currentVersion = null), await Po(e, n);
   } catch (n) {
     throw console.error("删除条目状态版本失败:", n), n;
   }
 }
-async function sm(e, t, n) {
+async function lm(e, t, n) {
   try {
     const r = Tn(e), o = r.versions.find((i) => i.id === t);
     if (!o)
       throw new Error("版本不存在");
-    return o.name = n, await Ao(e, r);
+    return o.name = n, await Po(e, r);
   } catch (r) {
     throw console.error("重命名条目状态版本失败:", r), r;
   }
@@ -10402,9 +10440,9 @@ async function Hc() {
     throw Wo = null, e;
   })), Wo;
 }
-function am() {
+function cm() {
   try {
-    const e = S();
+    const e = k();
     if (!e) return null;
     const t = e("#world_info");
     if (!t.length) return null;
@@ -10414,140 +10452,140 @@ function am() {
     return n.each(function() {
       const o = e(this).text().trim();
       o && !r.includes(o) && r.push(o);
-    }), Po(r);
+    }), Ao(r);
   } catch (e) {
     return console.warn("[EntryStates] 读取界面世界书选择失败:", e), null;
   }
 }
-async function lm() {
-  const e = am();
+async function dm() {
+  const e = cm();
   if (Array.isArray(e))
     return e;
   try {
     const t = await Hc(), n = Array.isArray(t.selected_world_info) ? t.selected_world_info : [];
-    return Po(n);
+    return Ao(n);
   } catch (t) {
     return console.warn("[EntryStates] 获取世界书选择失败:", t), null;
   }
 }
-async function cm(e) {
-  var p, f, g, h;
-  const t = S(), n = Po(Array.isArray(e) ? e : []), r = n.length > 0;
+async function pm(e) {
+  var p, f, g, m;
+  const t = k(), n = Ao(Array.isArray(e) ? e : []), r = n.length > 0;
   let o = null;
   const i = async () => (o || (o = await Hc()), o), s = () => {
     if (!t) return [];
-    const m = t("#world_info");
-    return m.length ? m.find("option").map((w, v) => t(v).text().trim()).get().filter(Boolean) : [];
+    const b = t("#world_info");
+    return b.length ? b.find("option").map((y, v) => t(v).text().trim()).get().filter(Boolean) : [];
   };
   let a = t ? t("#world_info") : null, l = a && a.length ? s() : [];
   if (r && l.length === 0)
     try {
-      const m = await i();
-      typeof m.updateWorldInfoList == "function" && await m.updateWorldInfoList(), (!a || !a.length) && (a = t ? t("#world_info") : null), a && a.length ? l = s() : Array.isArray(m.world_names) && (l = m.world_names.slice());
-    } catch (m) {
-      console.warn("[EntryStates] 更新世界书列表失败:", m);
+      const b = await i();
+      typeof b.updateWorldInfoList == "function" && await b.updateWorldInfoList(), (!a || !a.length) && (a = t ? t("#world_info") : null), a && a.length ? l = s() : Array.isArray(b.world_names) && (l = b.world_names.slice());
+    } catch (b) {
+      console.warn("[EntryStates] 更新世界书列表失败:", b);
     }
   if (!l.length && r)
     try {
-      const m = await i();
-      Array.isArray(m.world_names) && (l = m.world_names.slice());
-    } catch (m) {
-      console.warn("[EntryStates] 获取世界书列表失败:", m);
+      const b = await i();
+      Array.isArray(b.world_names) && (l = b.world_names.slice());
+    } catch (b) {
+      console.warn("[EntryStates] 获取世界书列表失败:", b);
     }
   const c = new Set(l), d = [], u = [];
-  if (r && n.forEach((m) => {
-    !c.size || c.has(m) ? d.push(m) : u.push(m);
+  if (r && n.forEach((b) => {
+    !c.size || c.has(b) ? d.push(b) : u.push(b);
   }), a && a.length)
     if (!r)
       a.val([]).trigger("change");
     else if (d.length > 0) {
-      const m = [], w = new Set(d);
+      const b = [], y = new Set(d);
       a.find("option").each(function() {
         const v = t(this).text().trim();
-        w.has(v) && m.push(t(this).val());
-      }), a.val(m).trigger("change");
+        y.has(v) && b.push(t(this).val());
+      }), a.val(b).trigger("change");
     } else u.length === n.length && a.val([]).trigger("change");
   else {
     if (!o && (r || !r))
       try {
         await i();
-      } catch (m) {
-        return console.warn("[EntryStates] 同步世界书失败:", m), { applied: d, missing: u };
+      } catch (b) {
+        return console.warn("[EntryStates] 同步世界书失败:", b), { applied: d, missing: u };
       }
     if (!o)
       return { applied: d, missing: u };
     r ? d.length > 0 && (o.selected_world_info = d.slice()) : o.selected_world_info = [];
     try {
-      const m = ie();
-      (p = m == null ? void 0 : m.saveSettingsDebounced) == null || p.call(m), (h = (f = m == null ? void 0 : m.eventSource) == null ? void 0 : f.emit) == null || h.call(f, (g = m.eventTypes) == null ? void 0 : g.WORLDINFO_SETTINGS_UPDATED);
-    } catch (m) {
-      console.warn("[EntryStates] 同步世界书事件失败:", m);
+      const b = ie();
+      (p = b == null ? void 0 : b.saveSettingsDebounced) == null || p.call(b), (m = (f = b == null ? void 0 : b.eventSource) == null ? void 0 : f.emit) == null || m.call(f, (g = b.eventTypes) == null ? void 0 : g.WORLDINFO_SETTINGS_UPDATED);
+    } catch (b) {
+      console.warn("[EntryStates] 同步世界书事件失败:", b);
     }
   }
   return { applied: d, missing: u };
 }
-async function dm(e, t) {
-  return await Nx(e, t, async (r) => {
+async function um(e, t) {
+  return await Gx(e, t, async (r) => {
     try {
-      const { applied: o, missing: i } = await cm(r);
+      const { applied: o, missing: i } = await pm(r);
       i.length && E.warning(`世界书未找到: ${i.join("、")}`), o.length ? E.success(`已同步世界书: ${o.join("、")}`) : Array.isArray(r) && r.length === 0 && E.info("世界书选择已清空");
     } catch (o) {
       console.warn("同步世界书失败:", o), E.error("同步世界书失败: " + o.message);
     }
   });
 }
-async function pm(e, t) {
-  return await jx(e, t, async () => {
-    const r = await lm();
+async function fm(e, t) {
+  return await Rx(e, t, async () => {
+    const r = await dm();
     return r === null && E.warning("获取世界书选择失败，已跳过绑定保存"), r;
   });
 }
-const um = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
+const gm = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
   __proto__: null,
-  applyEntryStates: dm,
-  applyWorldBindings: cm,
-  deleteEntryStatesVersion: im,
+  applyEntryStates: um,
+  applyWorldBindings: pm,
+  deleteEntryStatesVersion: am,
   getCurrentEntryStates: Uc,
-  getCurrentWorldSelection: lm,
+  getCurrentWorldSelection: dm,
   getDefaultEntryStates: si,
-  getEntryStatesGroupByPrefix: zx,
-  getEntryStatesSaveWorldBindings: rm,
+  getEntryStatesGroupByPrefix: jx,
+  getEntryStatesSaveWorldBindings: im,
   getPresetEntryStates: Tn,
   getWorldInfoModule: Hc,
-  getWorldSelectionFromDom: am,
+  getWorldSelectionFromDom: cm,
   hookPresetSaveToProtectExtensions: Ji,
   normalizeEntryStatesConfig: Fc,
-  renameEntryStatesVersion: sm,
-  sanitizeWorldBindings: Po,
-  saveCurrentEntryStatesAsVersion: pm,
-  savePresetEntryStates: Ao,
-  setEntryStatesGroupByPrefix: Ox,
-  setEntryStatesSaveWorldBindings: om,
+  renameEntryStatesVersion: lm,
+  sanitizeWorldBindings: Ao,
+  saveCurrentEntryStatesAsVersion: fm,
+  savePresetEntryStates: Po,
+  setEntryStatesGroupByPrefix: Lx,
+  setEntryStatesSaveWorldBindings: sm,
   unhookPresetSaveToProtectExtensions: ii
 }, Symbol.toStringTag, { value: "Module" }));
-let fm = localStorage.getItem("preset-transfer-regex-binding-enabled") !== "false";
-const Lx = 2, gm = "preset-transfer-regex-baseline-v2";
+let mm = localStorage.getItem("preset-transfer-regex-binding-enabled") !== "false";
+const Dx = 2, hm = "preset-transfer-regex-baseline-v2";
 let on = null;
-const Gx = {
+const Wx = {
   GLOBAL: "global",
   // 全局正则，永不禁用
   EXCLUSIVE: "exclusive"
   // 专属正则，可被多个预设设置，切换时智能管理
 };
-function Rx() {
+function Fx() {
   if (on) return on;
   try {
-    const e = localStorage.getItem(gm), t = e ? JSON.parse(e) : {};
+    const e = localStorage.getItem(hm), t = e ? JSON.parse(e) : {};
     on = t && typeof t == "object" ? t : {};
   } catch {
     on = {};
   }
   return on;
 }
-function Dx(e) {
+function Ux(e) {
   on = e && typeof e == "object" ? e : {};
   try {
-    localStorage.setItem(gm, JSON.stringify(on));
+    localStorage.setItem(hm, JSON.stringify(on));
   } catch {
   }
 }
@@ -10601,7 +10639,7 @@ function He(e) {
     return console.warn(`获取预设 "${e}" 的正则绑定配置失败:`, n), $t();
   }
 }
-function mm(e) {
+function bm(e) {
   const t = JSON.parse(JSON.stringify(e));
   return t.prompts && Array.isArray(t.prompts) && (t.prompts = t.prompts.filter((n) => n != null)), t.prompt_order && Array.isArray(t.prompt_order) && (t.prompt_order = t.prompt_order.filter((n) => n != null).map((n) => n && n.order && Array.isArray(n.order) ? {
     ...n,
@@ -10611,7 +10649,7 @@ function mm(e) {
 async function Ms(e, t) {
   try {
     const n = sr(t), r = {
-      version: Lx,
+      version: Dx,
       bound: n.bound,
       // Keep legacy field for backwards compatibility / exports.
       exclusive: n.exclusive
@@ -10630,7 +10668,7 @@ async function Ms(e, t) {
       return await V.API.replacePreset(e, i), !0;
     } catch (s) {
       console.warn("Failed to replace preset directly, retrying with cleaned data:", s);
-      const a = mm(i);
+      const a = bm(i);
       return a.extensions.regexBindings = r, await V.API.replacePreset(e, a), console.log("Preset saved successfully with cleaned data"), !0;
     }
   } catch (n) {
@@ -10647,7 +10685,7 @@ function vr() {
     return console.error("获取正则列表失败:", e), [];
   }
 }
-function hm(e, t, { fromBindings: n, toBindings: r } = {}) {
+function ym(e, t, { fromBindings: n, toBindings: r } = {}) {
   try {
     const o = n != null ? sr(n) : e ? He(e) : $t(), i = r != null ? sr(r) : He(t), s = new Set((o.exclusive || []).map(je)), a = new Set((i.exclusive || []).map(je)), l = /* @__PURE__ */ new Map();
     i.bound.forEach((f) => {
@@ -10656,9 +10694,9 @@ function hm(e, t, { fromBindings: n, toBindings: r } = {}) {
     const c = /* @__PURE__ */ new Set([...s, ...a]);
     try {
       const f = K == null ? void 0 : K(), g = f == null ? void 0 : f.presetNames;
-      Array.isArray(g) && g.forEach((h) => {
-        const m = h === t && r != null ? i : h === e && n != null ? o : He(h);
-        ((m == null ? void 0 : m.exclusive) || []).forEach((w) => c.add(je(w)));
+      Array.isArray(g) && g.forEach((m) => {
+        const b = m === t && r != null ? i : m === e && n != null ? o : He(m);
+        ((b == null ? void 0 : b.exclusive) || []).forEach((y) => c.add(je(y)));
       });
     } catch {
     }
@@ -10690,37 +10728,37 @@ function hm(e, t, { fromBindings: n, toBindings: r } = {}) {
 }
 async function ar(e, t, n = {}) {
   try {
-    const { fromIds: r, toIds: o, desiredById: i, toBindings: s, allBoundIds: a } = hm(
+    const { fromIds: r, toIds: o, desiredById: i, toBindings: s, allBoundIds: a } = ym(
       e,
       t,
       n
     );
     if (((a == null ? void 0 : a.size) || 0) === 0 && ((r == null ? void 0 : r.size) || 0) === 0)
       return !0;
-    const l = vr(), c = new Map(l.map((g) => [je(g.id), g])), d = Rx();
+    const l = vr(), c = new Map(l.map((g) => [je(g.id), g])), d = Fx();
     a.forEach((g) => {
       if (Object.prototype.hasOwnProperty.call(d, g)) return;
-      const h = c.get(g);
-      h && (d[g] = !!h.enabled);
+      const m = c.get(g);
+      m && (d[g] = !!m.enabled);
     });
-    const u = new Set(Array.from(r).filter((g) => !a.has(g))), p = (g) => (g.forEach((h) => {
-      const m = je(h.id);
-      if (a.has(m)) {
-        h.enabled = i.has(m) ? !!i.get(m) : !1;
+    const u = new Set(Array.from(r).filter((g) => !a.has(g))), p = (g) => (g.forEach((m) => {
+      const b = je(m.id);
+      if (a.has(b)) {
+        m.enabled = i.has(b) ? !!i.get(b) : !1;
         return;
       }
-      u.has(m) && Object.prototype.hasOwnProperty.call(d, m) && (h.enabled = !!d[m]);
+      u.has(b) && Object.prototype.hasOwnProperty.call(d, b) && (m.enabled = !!d[b]);
     }), g), f = await V.API.updateTavernRegexesWith(p, { scope: "global" });
     return Array.isArray(f) && f.forEach((g) => {
-      const h = je(g.id);
-      a.has(h) || (d[h] = !!g.enabled);
-    }), Dx(d), !0;
+      const m = je(g.id);
+      a.has(m) || (d[m] = !!g.enabled);
+    }), Ux(d), !0;
   } catch (r) {
     return console.error("切换正则失败:", r), E.error("正则切换失败: " + r.message), !1;
   }
 }
-function Wx(e, t, n) {
-  const r = S();
+function Hx(e, t, n) {
+  const r = k();
   if (r("#regex-switching-feedback").remove(), e.length === 0 && t.length === 0)
     return;
   localStorage.getItem("preset-transfer-font-size");
@@ -10738,8 +10776,8 @@ function Wx(e, t, n) {
   `);
   r("body").append(i);
 }
-function Fx() {
-  const e = S();
+function Vx() {
+  const e = k();
   setTimeout(() => {
     e("#regex-switching-feedback").fadeOut(300, function() {
       e(this).remove();
@@ -10747,33 +10785,33 @@ function Fx() {
   }, 1e3);
 }
 function xr() {
-  return fm;
+  return mm;
 }
-function bm(e) {
-  fm = e;
+function wm(e) {
+  mm = e;
 }
-const ym = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
+const vm = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
   __proto__: null,
-  REGEX_BINDING_TYPES: Gx,
-  analyzeRegexChanges: hm,
+  REGEX_BINDING_TYPES: Wx,
+  analyzeRegexChanges: ym,
   getAllAvailableRegexes: vr,
   getDefaultRegexBindings: $t,
   getPresetRegexBindings: He,
   getRegexBindingEnabled: xr,
-  hideRegexSwitchingFeedback: Fx,
-  minimalCleanPresetData: mm,
+  hideRegexSwitchingFeedback: Vx,
+  minimalCleanPresetData: bm,
   savePresetRegexBindings: Ms,
-  setRegexBindingEnabled: bm,
-  showRegexSwitchingFeedback: Wx,
+  setRegexBindingEnabled: wm,
+  showRegexSwitchingFeedback: Hx,
   switchPresetRegexes: ar
 }, Symbol.toStringTag, { value: "Module" }));
-let Nn = rm();
+let Nn = im();
 function Vc() {
-  S()("#st-native-entry-states-panel").remove();
+  k()("#st-native-entry-states-panel").remove();
 }
-function wm() {
+function xm() {
   var o, i;
-  const e = S(), t = e("#openai_api-presets");
+  const e = k(), t = e("#openai_api-presets");
   if (!t.length) return !1;
   if (e("#st-native-entry-states-panel").length) return !0;
   e("#st-native-entry-states-styles").length || e("head").append(`
@@ -10808,14 +10846,14 @@ function wm() {
         <div id="st-entry-states-status" style="opacity: .9;">加载中...</div>
       </div>
     </div>`;
-  t.append(n), vm();
+  t.append(n), $m();
   const r = (i = (o = V.API).getLoadedPresetName) == null ? void 0 : i.call(o);
   return r && Cn(r), !0;
 }
 function bn(e) {
-  const n = S()("#st-native-entry-states-panel");
+  const n = k()("#st-native-entry-states-panel");
   if (!n.length) return;
-  const r = Tn(e), o = Uc(e), i = Object.keys(o).length, s = Object.values(o).filter(Boolean).length, a = (c) => Array.isArray(c) ? c.length === 0 ? '<div class="version-world" style="font-size: 12px; opacity: 0.75;">世界书: 无</div>' : `<div class="version-world" style="font-size: 12px; opacity: 0.75;">世界书: ${c.map((u) => D(u)).join("、")}</div>` : '<div class="version-world" style="font-size: 12px; opacity: 0.75;">世界书: 未保存</div>';
+  const r = Tn(e), o = Uc(e), i = Object.keys(o).length, s = Object.values(o).filter(Boolean).length, a = (c) => Array.isArray(c) ? c.length === 0 ? '<div class="version-world" style="font-size: 12px; opacity: 0.75;">世界书: 无</div>' : `<div class="version-world" style="font-size: 12px; opacity: 0.75;">世界书: ${c.map((u) => G(u)).join("、")}</div>` : '<div class="version-world" style="font-size: 12px; opacity: 0.75;">世界书: 未保存</div>';
   let l = `
     <div style="margin-bottom: 12px; padding: 8px; background: rgba(0,0,0,0.05); border-radius: 6px;">
       <div style="font-weight: 600; margin-bottom: 4px;">当前状态</div>
@@ -10834,12 +10872,12 @@ function bn(e) {
   else {
     l += '<div style="margin-bottom: 8px; font-weight: 600;">已保存的状态版本</div>';
     const c = (g) => {
-      const h = g.id === r.currentVersion, m = new Date(g.createdAt).toLocaleDateString(), w = Object.keys(g.states).length, v = Object.values(g.states).filter(Boolean).length, _ = a(g.worldBindings);
+      const m = g.id === r.currentVersion, b = new Date(g.createdAt).toLocaleDateString(), y = Object.keys(g.states).length, v = Object.values(g.states).filter(Boolean).length, _ = a(g.worldBindings);
       return `
-        <div class="version-item ${h ? "current-version" : ""}" data-version-id="${g.id}" style="display:flex; align-items:center; gap:8px; padding:6px 8px; border-radius:6px; background: rgba(0,0,0,0.03); margin-bottom:6px;">
+        <div class="version-item ${m ? "current-version" : ""}" data-version-id="${g.id}" style="display:flex; align-items:center; gap:8px; padding:6px 8px; border-radius:6px; background: rgba(0,0,0,0.03); margin-bottom:6px;">
           <div style="flex: 1;">
-            <div class="version-name">${D(g.name)}</div>
-            <div class="version-date" style="opacity:.8; font-size:12px;">${m} · ${v}/${w} 开启</div>
+            <div class="version-name">${G(g.name)}</div>
+            <div class="version-date" style="opacity:.8; font-size:12px;">${b} · ${v}/${y} 开启</div>
             ${_}
           </div>
           <div class="version-actions" style="display:flex; gap:6px;">
@@ -10853,37 +10891,37 @@ function bn(e) {
           </div>
         </div>`;
     }, d = "__ungrouped__", u = (g) => {
-      const h = (g || "").match(/^(【[^】]+】|[^-\[\]_.:：]+[-\[\]_.:：])/);
-      let m = h ? h[1].replace(/[-\[\]_.:：]$/, "").replace(/^【|】$/g, "") : "";
-      return m = (m || "").replace(/['"\\]/g, "").trim(), m.length ? m : d;
+      const m = (g || "").match(/^(【[^】]+】|[^-\[\]_.:：]+[-\[\]_.:：])/);
+      let b = m ? m[1].replace(/[-\[\]_.:：]$/, "").replace(/^【|】$/g, "") : "";
+      return b = (b || "").replace(/['"\\]/g, "").trim(), b.length ? b : d;
     }, p = /* @__PURE__ */ new Map(), f = [];
     r.versions.forEach((g) => {
-      const h = u(g.name || "");
-      if (h === d) {
+      const m = u(g.name || "");
+      if (m === d) {
         f.push(g);
         return;
       }
-      p.has(h) || p.set(h, []), p.get(h).push(g);
+      p.has(m) || p.set(m, []), p.get(m).push(g);
     }), l += '<div id="es-groups">', f.forEach((g) => {
       l += c(g);
     });
-    for (const [g, h] of p.entries())
+    for (const [g, m] of p.entries())
       l += `
-          <div class="es-group" data-group="${D(g)}">
+          <div class="es-group" data-group="${G(g)}">
             <div class="es-group-title" style="display:flex; align-items:center; gap:8px; cursor:pointer; padding:6px 8px;">
               <span class="es-group-toggle" style="width:16px; text-align:center;">▶</span>
-              <span class="es-group-name" style="flex:1;">${D(g)}</span>
-              <span class="es-group-count" style="opacity:.7; font-size:12px;">${h.length}</span>
+              <span class="es-group-name" style="flex:1;">${G(g)}</span>
+              <span class="es-group-count" style="opacity:.7; font-size:12px;">${m.length}</span>
             </div>
-            <div class="es-group-content" style="display:none;">`, h.forEach((m) => {
-        l += c(m);
+            <div class="es-group-content" style="display:none;">`, m.forEach((b) => {
+        l += c(b);
       }), l += "</div></div>";
     l += "</div>";
   }
   n.find(".content").html(l);
 }
 function Kc(e) {
-  const t = S(), n = t("#st-native-entry-states-panel");
+  const t = k(), n = t("#st-native-entry-states-panel");
   n.length && (n.off("click", ".es-group-title").on("click", ".es-group-title", function() {
     const o = t(this).closest(".es-group").find(".es-group-content").first(), i = t(this).find(".es-group-toggle"), s = !o.is(":visible");
     o.slideToggle(120), i.text(s ? "▼" : "▶");
@@ -10896,7 +10934,7 @@ function Kc(e) {
       return;
     }
     try {
-      await dm(i, o), Cn(i), bn(i), E.success("状态已应用");
+      await um(i, o), Cn(i), bn(i), E.success("状态已应用");
     } catch (l) {
       console.error("应用状态失败:", l), E.error("应用状态失败: " + l.message);
     }
@@ -10906,7 +10944,7 @@ function Kc(e) {
     const o = t(this).closest(".version-item").data("version-id"), i = t(this).closest(".version-item").find(".version-name").text(), s = (c = (l = V.API).getLoadedPresetName) == null ? void 0 : c.call(l), a = prompt("请输入新名称:", i);
     if (!(!a || a === i))
       try {
-        await sm(s, o, a), bn(s), E.success("重命名成功");
+        await lm(s, o, a), bn(s), E.success("重命名成功");
       } catch (d) {
         console.error("重命名失败:", d), E.error("重命名失败: " + d.message);
       }
@@ -10916,14 +10954,14 @@ function Kc(e) {
     const o = t(this).closest(".version-item").data("version-id"), i = t(this).closest(".version-item").find(".version-name").text(), s = (l = (a = V.API).getLoadedPresetName) == null ? void 0 : l.call(a);
     if (confirm(`确定要删除状态版本"${i}"吗？`))
       try {
-        await im(s, o), bn(s), Cn(s), E.success("删除成功");
+        await am(s, o), bn(s), Cn(s), E.success("删除成功");
       } catch (c) {
         console.error("删除失败:", c), E.error("删除失败: " + c.message);
       }
   }));
 }
-function vm() {
-  const e = S(), t = e("#st-native-entry-states-panel");
+function $m() {
+  const e = k(), t = e("#st-native-entry-states-panel");
   t.length && (e("#st-entry-states-toggle").off("click").on("click", function() {
     var o, i;
     const n = t.find(".content"), r = n.is(":visible");
@@ -10944,17 +10982,17 @@ function vm() {
       }
       const i = prompt("请输入状态版本名称:", "新状态版本");
       if (!i) return;
-      await pm(o, i), Cn(o), bn(o), E.success("状态已保存");
+      await fm(o, i), Cn(o), bn(o), E.success("状态已保存");
     } catch (o) {
       console.error("保存状态失败:", o), E.error("保存状态失败: " + o.message);
     }
   }), e("#entry-states-world-bindings-toggle").off("click").on("click", function() {
-    Nn = !Nn, om(Nn), localStorage.setItem("preset-transfer-entry-states-save-world-bindings", Nn), e(this).text(Nn ? "世界书:启用" : "世界书:暂停");
+    Nn = !Nn, sm(Nn), localStorage.setItem("preset-transfer-entry-states-save-world-bindings", Nn), e(this).text(Nn ? "世界书:启用" : "世界书:暂停");
   }));
 }
 function Cn(e) {
   try {
-    const n = S()("#st-native-entry-states-panel");
+    const n = k()("#st-native-entry-states-panel");
     if (!n.length) return;
     const r = Tn(e), o = Array.isArray(r.versions) ? r.versions.length : 0;
     n.find("#st-entry-states-status").text(`预设: ${e}（已保存 ${o} 个状态版本）`);
@@ -10962,10 +11000,10 @@ function Cn(e) {
     console.warn("更新条目状态管理面板失败:", t);
   }
 }
-const xm = "preset-transfer-regex-script-groupings-v2", $m = "regexScriptGroupings", Qi = 2, hl = "global", Ux = /* @__PURE__ */ new Set(["global", "scoped", "preset"]);
+const Sm = "preset-transfer-regex-script-groupings-v2", km = "regexScriptGroupings", Qi = 2, hl = "global", Kx = /* @__PURE__ */ new Set(["global", "scoped", "preset"]);
 function Bs(e) {
   const t = String(e ?? hl).trim().toLowerCase();
-  return Ux.has(t) ? t : hl;
+  return Kx.has(t) ? t : hl;
 }
 const In = "分组";
 function Yc() {
@@ -10976,11 +11014,11 @@ function Yc() {
   }
   return `pt-rsg-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 10)}`;
 }
-function Hx(e) {
+function Yx(e) {
   return !!e && typeof e == "object" && !Array.isArray(e);
 }
 function zs(e) {
-  if (!Hx(e)) return null;
+  if (!Yx(e)) return null;
   const t = typeof e.id == "string" && e.id ? e.id : Yc(), r = String(e.name ?? e.groupName ?? In).trim() || In, o = Bs(e.scope), i = Array.isArray(e.memberIds) ? e.memberIds.map(String).filter(Boolean) : Array.isArray(e.members) ? e.members.map(String).filter(Boolean) : null;
   return !i || i.length === 0 ? null : {
     id: t,
@@ -10990,54 +11028,54 @@ function zs(e) {
     collapsed: Object.prototype.hasOwnProperty.call(e, "collapsed") ? !!e.collapsed : !0
   };
 }
-function Vx() {
+function qx() {
   try {
-    const { node: e } = Oe(), t = e == null ? void 0 : e[$m];
+    const { node: e } = Oe(), t = e == null ? void 0 : e[km];
     if (t && typeof t == "object") return t;
   } catch {
   }
   try {
-    const e = localStorage.getItem(xm);
+    const e = localStorage.getItem(Sm);
     return e ? JSON.parse(e) : null;
   } catch {
     return null;
   }
 }
-function Kx(e) {
+function Xx(e) {
   const t = e && typeof e == "object" ? e : { version: Qi, groups: [] };
   try {
     const { context: n, node: r } = Oe({ create: !0 });
-    r && (r[$m] = t, Gt(n));
+    r && (r[km] = t, Gt(n));
   } catch {
   }
   try {
-    localStorage.setItem(xm, JSON.stringify(t));
+    localStorage.setItem(Sm, JSON.stringify(t));
   } catch {
   }
 }
-function Sm(e, t) {
+function _m(e, t) {
   if (!e || !Array.isArray(e.memberIds) || e.memberIds.length === 0) return null;
   if (!Array.isArray(t) || t.length === 0) return [];
   const n = new Set(e.memberIds.map(String));
   return t.filter((r) => n.has(String(r)));
 }
 function Mn(e = null) {
-  const t = Vx(), r = (Array.isArray(t == null ? void 0 : t.groups) ? t.groups : Array.isArray(t) ? t : []).map(zs).filter(Boolean);
+  const t = qx(), r = (Array.isArray(t == null ? void 0 : t.groups) ? t.groups : Array.isArray(t) ? t : []).map(zs).filter(Boolean);
   if (e == null) return r;
   const o = Bs(e);
   return r.filter((i) => i.scope === o);
 }
 function Eo(e) {
-  Kx({ version: Qi, groups: e.map(zs).filter(Boolean) });
+  Xx({ version: Qi, groups: e.map(zs).filter(Boolean) });
 }
 function Wt(e, t = {}) {
   const n = t && Object.prototype.hasOwnProperty.call(t, "scope") ? t.scope : null;
   return Mn(n).map((o) => {
-    const i = Sm(o, e), s = !i || i.length === 0, a = s ? -1 : e.indexOf(i[0]);
+    const i = _m(o, e), s = !i || i.length === 0, a = s ? -1 : e.indexOf(i[0]);
     return { ...o, unresolved: s, memberIds: i ?? [], anchorIndex: a };
   });
 }
-function Yx(e, t = {}) {
+function Jx(e, t = {}) {
   const n = /* @__PURE__ */ new Set(), r = Wt(e, t);
   for (const o of r)
     if (!o.unresolved)
@@ -11045,7 +11083,7 @@ function Yx(e, t = {}) {
         i && n.add(String(i));
   return n;
 }
-async function km(e, t, { collapsed: n = !0, scope: r = hl } = {}) {
+async function Cm(e, t, { collapsed: n = !0, scope: r = hl } = {}) {
   try {
     const o = String(t ?? In).trim() || In, i = Bs(r), s = Array.isArray(e) ? e.map(String).filter(Boolean) : [];
     if (s.length === 0) return !1;
@@ -11088,7 +11126,7 @@ async function fp(e) {
     return console.warn("[RegexGrouping] remove group failed:", t), !1;
   }
 }
-async function qx(e = []) {
+async function Qx(e = []) {
   try {
     const t = Mn(), n = new Map(t.map((r) => [r.id, r]));
     for (const r of Array.isArray(e) ? e : []) {
@@ -11109,12 +11147,12 @@ async function qx(e = []) {
     return console.warn("[RegexGrouping] bulk set group members failed:", t), !1;
   }
 }
-function Xx(e, t) {
+function Zx(e, t) {
   const n = new Set(Array.isArray(e) ? e.map(String) : []);
   if (n.size === 0) return { version: Qi, groups: [] };
   const r = Mn(), o = [];
   for (const i of r) {
-    const s = Sm(i, t);
+    const s = _m(i, t);
     !s || s.length === 0 || !s.every((l) => n.has(String(l))) || o.push({
       name: i.name,
       collapsed: !!i.collapsed,
@@ -11123,7 +11161,7 @@ function Xx(e, t) {
   }
   return { version: Qi, groups: o };
 }
-async function Jx(e, t = []) {
+async function e0(e, t = []) {
   if (!e || typeof e != "object") return { imported: 0 };
   const n = Array.isArray(e.groups) ? e.groups : [];
   if (n.length === 0) return { imported: 0 };
@@ -11142,7 +11180,7 @@ async function Jx(e, t = []) {
   }
   return Eo(o), { imported: i };
 }
-function Qx(e) {
+function t0(e) {
   const t = Array.isArray(e) ? e : [], n = t.map((l) => String((l == null ? void 0 : l.id) ?? "")).filter(Boolean), r = new Map(t.map((l) => [String((l == null ? void 0 : l.id) ?? ""), l]).filter(([l]) => l)), o = [], i = /* @__PURE__ */ new Set(), s = Wt(n).filter((l) => !(l != null && l.unresolved)).filter((l) => Array.isArray(l == null ? void 0 : l.memberIds) && l.memberIds.length > 0);
   for (const l of s) {
     const c = Array.isArray(l == null ? void 0 : l.memberIds) ? l.memberIds.map(String).filter(Boolean) : [];
@@ -11168,9 +11206,9 @@ function Qx(e) {
     items: t
   }), o;
 }
-function _m({ regexes: e = [], bindings: t = { exclusive: [] } } = {}) {
-  const n = Array.isArray(t == null ? void 0 : t.exclusive) ? t.exclusive.map(String) : [], r = Qx(e), o = (a) => {
-    const l = String(a == null ? void 0 : a.id), c = n.includes(l), d = l.replace(/"/g, "&quot;"), u = D((a == null ? void 0 : a.script_name) || l), p = a != null && a.enabled ? "●" : "○";
+function Im({ regexes: e = [], bindings: t = { exclusive: [] } } = {}) {
+  const n = Array.isArray(t == null ? void 0 : t.exclusive) ? t.exclusive.map(String) : [], r = t0(e), o = (a) => {
+    const l = String(a == null ? void 0 : a.id), c = n.includes(l), d = l.replace(/"/g, "&quot;"), u = G((a == null ? void 0 : a.script_name) || l), p = a != null && a.enabled ? "●" : "○";
     return `
       <div class="regex-row" data-id="${d}">
         <label class="rb-label ${c ? "bound" : "unbound"}">
@@ -11196,7 +11234,7 @@ function _m({ regexes: e = [], bindings: t = { exclusive: [] } } = {}) {
         <div class="rb-group" data-group-id="${te((a == null ? void 0 : a.id) ?? "")}" data-group="${te((a == null ? void 0 : a.name) ?? "")}">
           <div class="rb-group-title">
             <span class="rb-group-toggle">${f}</span>
-            <span class="rb-group-name">${D((a == null ? void 0 : a.name) ?? "未分组")}</span>
+            <span class="rb-group-name">${G((a == null ? void 0 : a.name) ?? "未分组")}</span>
             <span class="rb-group-count">${c}/${d}</span>
             <button class="rb-group-batch-btn menu_button">批量</button>
           </div>
@@ -11206,12 +11244,12 @@ function _m({ regexes: e = [], bindings: t = { exclusive: [] } } = {}) {
         </div>`;
   }).join("")}</div>` };
 }
-const qc = "▶", Cm = "▼";
+const qc = "▶", Am = "▼";
 let Xc = null, Hn = null, wa = !1;
 function $r(e) {
   e && (Xc = e);
 }
-function Im() {
+function Pm() {
   if (Hn) {
     try {
       Hn.disconnect();
@@ -11220,8 +11258,8 @@ function Im() {
     Hn = null;
   }
 }
-function Pm() {
-  const e = S(), t = e("#st-native-regex-panel");
+function Em() {
+  const e = k(), t = e("#st-native-regex-panel");
   if (!t.length || Hn) return;
   const r = (window.parent && window.parent !== window ? window.parent.MutationObserver : null) || window.MutationObserver;
   if (typeof r != "function") return;
@@ -11231,7 +11269,7 @@ function Pm() {
     if (wa) return;
     const i = e("#st-native-regex-panel");
     if (!i.length) {
-      Im();
+      Pm();
       return;
     }
     const s = i.find(".content").first();
@@ -11249,8 +11287,8 @@ function Pm() {
     }
   }), Hn.observe(o, { childList: !0, subtree: !0 }));
 }
-function Am(e) {
-  const t = S(), n = e && e.length ? e : t("#pt-preset-regex-binding-modal");
+function Tm(e) {
+  const t = k(), n = e && e.length ? e : t("#pt-preset-regex-binding-modal");
   if (!n.length) return t();
   const r = n.filter("#pt-preset-regex-binding-modal");
   if (r.length) return r.first();
@@ -11258,7 +11296,7 @@ function Am(e) {
   return o.length ? o.first() : t();
 }
 function Jc() {
-  S()("#st-native-regex-panel").remove(), Im(), Xc = null;
+  k()("#st-native-regex-panel").remove(), Pm(), Xc = null;
 }
 function Os(e) {
   if (!(e != null && e.length)) return;
@@ -11277,7 +11315,7 @@ function Os(e) {
 }
 function Qc() {
   var o, i;
-  const e = S(), t = e("#openai_api-presets");
+  const e = k(), t = e("#openai_api-presets");
   if (!t.length) return !1;
   if (e("#st-native-regex-panel").length) return !0;
   e("#st-native-regex-styles").length || e("head").append(`
@@ -11418,13 +11456,13 @@ function Qc() {
         <div class="preset-regex-list" id="preset-regex-list"></div>
       </div>
     </div>`;
-  t.append(n), Em(), Pm();
+  t.append(n), Mm(), Em();
   const r = (i = (o = V.API).getLoadedPresetName) == null ? void 0 : i.call(o);
   return r && Ft(r), !0;
 }
 function yn(e) {
   $r(e);
-  const n = S()("#st-native-regex-panel");
+  const n = k()("#st-native-regex-panel");
   if (!n.length) return;
   Os(n);
   const r = He(e), o = vr(), i = new Map(o.map((d, u) => [String(d.id), u])), s = new Map(o.map((d) => [String(d.id), d])), a = (n.find("#preset-regex-search").val() || "").toLowerCase(), c = (Array.isArray(r.bound) ? r.bound.slice() : []).filter((d) => d && d.id != null).map((d) => ({ id: String(d.id), enabled: !!d.enabled })).filter((d) => s.has(d.id)).sort((d, u) => (i.get(d.id) ?? 1e9) - (i.get(u.id) ?? 1e9)).filter((d) => {
@@ -11432,9 +11470,9 @@ function yn(e) {
     const u = s.get(d.id);
     return ((u == null ? void 0 : u.script_name) || String(d.id)).toLowerCase().includes(a);
   }).map((d) => {
-    const u = s.get(d.id), p = D((u == null ? void 0 : u.script_name) || String(d.id)), f = u != null && u.enabled ? "已启用" : "未启用";
+    const u = s.get(d.id), p = G((u == null ? void 0 : u.script_name) || String(d.id)), f = u != null && u.enabled ? "已启用" : "未启用";
     return `
-        <div class="pr-row" data-id="${D(d.id)}">
+        <div class="pr-row" data-id="${G(d.id)}">
           <label class="pr-toggle-wrap checkbox flex-container" title="启用/禁用（仅影响该预设）">
             <input type="checkbox" class="pr-toggle" ${d.enabled ? "checked" : ""} />
             <span class="pr-toggle-on fa-solid fa-toggle-on fa-lg" title="点击禁用"></span>
@@ -11448,7 +11486,7 @@ function yn(e) {
 }
 function Zc(e) {
   $r(e);
-  const t = S(), n = t("#st-native-regex-panel");
+  const t = k(), n = t("#st-native-regex-panel");
   if (!n.length) return;
   Os(n);
   const r = Ve(() => yn(e), 250);
@@ -11471,30 +11509,30 @@ function Zc(e) {
 }
 function ed(e, t) {
   $r(e);
-  const n = Am(t);
+  const n = Tm(t);
   if (!n.length) return;
-  const r = He(e), o = vr(), i = _m({ regexes: o, bindings: r }), s = n.find(".pt-regex-binding-content").first();
+  const r = He(e), o = vr(), i = Im({ regexes: o, bindings: r }), s = n.find(".pt-regex-binding-content").first();
   s.length && s.html(i.html);
 }
 function td(e, t, { onSaved: n } = {}) {
   $r(e);
-  const r = S(), o = Am(t);
+  const r = k(), o = Tm(t);
   if (!o.length) return;
   const i = o.find("#rb-groups");
   i.off("click", ".rb-group-title").on("click", ".rb-group-title", function(l) {
     if (r(l.target).closest(".rb-group-batch-btn").length) return;
     const c = r(this), d = c.next(".rb-group-content"), u = c.find(".rb-group-toggle"), p = d.hasClass("collapsed");
-    d.toggleClass("collapsed", !p), u.text(p ? Cm : qc);
+    d.toggleClass("collapsed", !p), u.text(p ? Am : qc);
   }), i.off("click", ".rb-group-batch-btn").on("click", ".rb-group-batch-btn", function(l) {
     var g;
     l.preventDefault(), l.stopPropagation();
     const d = r(this).closest(".rb-group").find(".regex-row"), u = [
-      { fn: (h) => h.find(".rb-exclusive").prop("checked", !0) },
-      { fn: (h) => h.find(".rb-exclusive").prop("checked", !1) }
+      { fn: (m) => m.find(".rb-exclusive").prop("checked", !0) },
+      { fn: (m) => m.find(".rb-exclusive").prop("checked", !1) }
     ], p = window.prompt("1=全选绑定, 2=全取消绑定"), f = { 1: 0, 2: 1 }[(g = p == null ? void 0 : p.trim) == null ? void 0 : g.call(p)] ?? -1;
     f >= 0 && (u[f].fn(d), d.find(".rb-label").each(function() {
-      const h = r(this).find(".rb-exclusive").is(":checked");
-      r(this).toggleClass("bound", h).toggleClass("unbound", !h).find(".badge").text(h ? "已绑定" : "未绑定").toggleClass("menu_button", h);
+      const m = r(this).find(".rb-exclusive").is(":checked");
+      r(this).toggleClass("bound", m).toggleClass("unbound", !m).find(".badge").text(m ? "已绑定" : "未绑定").toggleClass("menu_button", m);
     }));
   }), i.off("change", ".rb-exclusive").on("change", ".rb-exclusive", function() {
     const l = r(this).closest(".rb-label"), c = r(this).is(":checked");
@@ -11505,8 +11543,8 @@ function td(e, t, { onSaved: n } = {}) {
     o.find("#rb-groups .rb-group").each(function() {
       let d = !1;
       r(this).find(".regex-row").each(function() {
-        const u = r(this).find(".name").text().toLowerCase(), p = r(this).find(".rb-exclusive").is(":checked"), h = (!l || u.includes(l)) && (c === "all" || c === "bound" && p || c === "unbound" && !p);
-        r(this).toggle(h), d = d || h;
+        const u = r(this).find(".name").text().toLowerCase(), p = r(this).find(".rb-exclusive").is(":checked"), m = (!l || u.includes(l)) && (c === "all" || c === "bound" && p || c === "unbound" && !p);
+        r(this).toggle(m), d = d || m;
       }), r(this).toggle(d);
     });
   }, a = Ve(s, 300);
@@ -11516,8 +11554,8 @@ function td(e, t, { onSaved: n } = {}) {
       o.find("#rb-groups .regex-row").each(function() {
         const f = String(r(this).data("id"));
         if (!r(this).find(".rb-exclusive").is(":checked")) return;
-        const h = Object.prototype.hasOwnProperty.call(c, f) ? !!c[f] : !0;
-        d.push({ id: f, enabled: h });
+        const m = Object.prototype.hasOwnProperty.call(c, f) ? !!c[f] : !0;
+        d.push({ id: f, enabled: m });
       });
       const u = { bound: d };
       if (await Ms(e, u)) {
@@ -11539,7 +11577,7 @@ function td(e, t, { onSaved: n } = {}) {
 }
 function nd(e) {
   $r(e);
-  const t = S(), n = Y.getVars();
+  const t = k(), n = Y.getVars();
   t("#pt-preset-regex-binding-modal").remove();
   const r = t(`
     <div id="pt-preset-regex-binding-modal" style="
@@ -11549,7 +11587,7 @@ function nd(e) {
     ">
       <div class="inner">
         <div class="header">
-          <div class="title">绑定管理：${D(e)}</div>
+          <div class="title">绑定管理：${G(e)}</div>
           <button id="pt-preset-regex-binding-save" class="menu_button" style="white-space:nowrap;">保存</button>
           <button id="pt-preset-regex-binding-close" class="menu_button" style="white-space:nowrap;">关闭</button>
         </div>
@@ -11565,12 +11603,12 @@ function nd(e) {
     }
   }), r.find("#rb-save").hide();
 }
-function Em() {
-  const e = S(), t = e("#st-native-regex-panel");
+function Mm() {
+  const e = k(), t = e("#st-native-regex-panel");
   t.length && (e("#st-regex-toggle").off("click").on("click", function() {
     var o, i;
     const n = t.find(".content"), r = n.is(":visible");
-    if (n.slideToggle(150), e(this).text(r ? qc : Cm), !r)
+    if (n.slideToggle(150), e(this).text(r ? qc : Am), !r)
       try {
         const s = (i = (o = V.API).getLoadedPresetName) == null ? void 0 : i.call(o);
         s ? Ft(s) : t.find("#st-regex-binding-status").text("未检测到当前预设");
@@ -11592,9 +11630,9 @@ function Em() {
   }));
 }
 function Ft(e) {
-  $r(e), Pm();
+  $r(e), Em();
   try {
-    const n = S()("#st-native-regex-panel");
+    const n = k()("#st-native-regex-panel");
     if (!n.length) return;
     Os(n);
     const r = He(e), o = Array.isArray(r.bound) ? r.bound.length : Array.isArray(r.exclusive) ? r.exclusive.length : 0;
@@ -11608,36 +11646,36 @@ function Ft(e) {
   }
 }
 let va = 0, sn = null, jn = { entryStatesPanelEnabled: !0, regexBindingEnabled: !0 };
-function Tm() {
+function Bm() {
   sn && (clearTimeout(sn), sn = null), va = 0;
   const e = () => {
     va++;
     const t = jn || {}, n = !!t.entryStatesPanelEnabled, r = !!t.regexBindingEnabled;
     n || Vc(), r || Jc(), (n || r) && Ji();
-    const o = !n || wm(), i = !r || Qc();
+    const o = !n || xm(), i = !r || Qc();
     o && i || va >= 10 || (sn = setTimeout(e, 500));
   };
   e();
 }
-function Zx() {
-  Tm();
+function n0() {
+  Bm();
 }
 function ai(e) {
   jn = {
     entryStatesPanelEnabled: !!(e != null && e.entryStatesPanelEnabled),
     regexBindingEnabled: !!(e != null && e.regexBindingEnabled)
-  }, jn.entryStatesPanelEnabled || Vc(), jn.regexBindingEnabled || Jc(), sn && (clearTimeout(sn), sn = null), (jn.entryStatesPanelEnabled || jn.regexBindingEnabled) && Tm();
+  }, jn.entryStatesPanelEnabled || Vc(), jn.regexBindingEnabled || Jc(), sn && (clearTimeout(sn), sn = null), (jn.entryStatesPanelEnabled || jn.regexBindingEnabled) && Bm();
 }
 const rd = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
   __proto__: null,
-  bindNativeEntryStatesMainPanelEvents: vm,
+  bindNativeEntryStatesMainPanelEvents: $m,
   bindNativeEntryStatesPanelEvents: Kc,
   bindNativePresetRegexPanelEvents: Zc,
   bindNativeRegexBindingPanelEvents: td,
-  bindNativeRegexPanelEvents: Em,
-  ensureNativeEntryStatesPanelInjected: wm,
+  bindNativeRegexPanelEvents: Mm,
+  ensureNativeEntryStatesPanelInjected: xm,
   ensureNativeRegexPanelInjected: Qc,
-  initNativeRegexPanelIntegration: Zx,
+  initNativeRegexPanelIntegration: n0,
   openPresetRegexBindingManager: nd,
   removeNativeEntryStatesPanel: Vc,
   removeNativeRegexPanel: Jc,
@@ -11648,10 +11686,10 @@ const rd = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
   updateNativeEntryStatesPanel: Cn,
   updateNativeRegexPanel: Ft
 }, Symbol.toStringTag, { value: "Module" }));
-function e0(e) {
+function r0(e) {
   var t, n;
   try {
-    const r = S();
+    const r = k();
     Qc();
     const o = e || ((n = (t = V.API).getLoadedPresetName) == null ? void 0 : n.call(t));
     o && nd(o);
@@ -11659,18 +11697,18 @@ function e0(e) {
     console.warn("打开原生面板失败:", r);
   }
 }
-function t0(e, t) {
+function o0(e, t) {
   return t.exclusive.includes(e) ? "exclusive" : "";
 }
 function Zi(e) {
-  const t = S();
+  const t = k();
   He(e).exclusive.length, t("#left-preset").val(), t("#right-preset").val();
 }
-const Mm = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
+const zm = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
   __proto__: null,
-  createRegexBindingModal: e0,
-  getCurrentRegexBindingType: t0,
-  renderRegexListComponent: _m,
+  createRegexBindingModal: r0,
+  getCurrentRegexBindingType: o0,
+  renderRegexListComponent: Im,
   updatePresetRegexStatus: Zi
 }, Symbol.toStringTag, { value: "Module" }));
 let od = {
@@ -11693,7 +11731,7 @@ let od = {
             this.handlePresetChange(null, e);
           } catch {
           }
-        }, 0), px(), this.isActive = !0;
+        }, 0), gx(), this.isActive = !0;
       } catch (e) {
         console.error("初始化全局预设监听器失败:", e);
       }
@@ -11722,7 +11760,7 @@ let od = {
       const n = ((t = (e = V.API).getLoadedPresetName) == null ? void 0 : t.call(e)) ?? null;
       if (n) return n;
       try {
-        const s = S()("#settings_preset_openai").find(":selected").text();
+        const s = k()("#settings_preset_openai").find(":selected").text();
         if (s) return String(s);
       } catch {
       }
@@ -11745,7 +11783,7 @@ let od = {
       }, n = e.parentWindow ?? window, r = typeof V.API.eventOn == "function" ? V.API.eventOn : null;
       r && (r("oai_preset_changed_after", () => setTimeout(() => t(null), 0)), r("preset_changed", (o) => setTimeout(() => t(o), 0)));
       try {
-        const o = S();
+        const o = k();
         o(document).off("change.presetTransfer", "#settings_preset_openai").on("change.presetTransfer", "#settings_preset_openai", function() {
           const i = o(this).find(":selected").text();
           i && t({ name: String(i) });
@@ -11851,8 +11889,8 @@ let od = {
         }
       if (t)
         try {
-          const { bound: a, from: l } = mx(t, (s = (i = V.API).getPreset) == null ? void 0 : s.call(i, t));
-          Wg(t, a, l);
+          const { bound: a, from: l } = yx(t, (s = (i = V.API).getPreset) == null ? void 0 : s.call(i, t));
+          Ug(t, a, l);
         } catch (a) {
           console.warn("解析方案切换失败（已忽略）:", a);
         }
@@ -11860,7 +11898,7 @@ let od = {
         if (Zi(t), typeof Cn == "function") {
           Cn(t);
           try {
-            const l = S()("#st-native-entry-states-panel");
+            const l = k()("#st-native-entry-states-panel");
             l.length && l.find(".content").is(":visible") && (bn(t), Kc(t));
           } catch {
           }
@@ -11868,7 +11906,7 @@ let od = {
         if (typeof Ft == "function") {
           Ft(t);
           try {
-            const a = S(), l = a("#st-native-regex-panel");
+            const a = k(), l = a("#st-native-regex-panel");
             if (l.length) {
               const d = l.find(".content").is(":visible"), u = a("#preset-regex-search").val();
               d && (yn(t), Zc(t), u && a("#preset-regex-search").val(u));
@@ -11884,11 +11922,11 @@ let od = {
     }
   }
 };
-const Bm = () => od.init(), zm = () => od.stop(), Om = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
+const Om = () => od.init(), Nm = () => od.stop(), jm = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
   __proto__: null,
   globalPresetListener: od,
-  init: Bm,
-  stop: zm
+  init: Om,
+  stop: Nm
 }, Symbol.toStringTag, { value: "Module" }));
 let xa = null;
 async function id() {
@@ -11912,11 +11950,11 @@ function bl(e) {
   const t = e.pt_meta;
   t && typeof t == "object" && !Array.isArray(t) && Object.prototype.hasOwnProperty.call(t, "presetTransfer") && (delete t.presetTransfer, Object.keys(t).length === 0 && delete e.pt_meta), Object.values(e).forEach(bl);
 }
-function n0(e) {
+function i0(e) {
   const t = me(e);
   return bl(t), t;
 }
-async function r0() {
+async function s0() {
   try {
     const e = await id();
     typeof e.updateWorldInfoList == "function" && await e.updateWorldInfoList();
@@ -11935,7 +11973,7 @@ async function r0() {
     return console.warn("导出全局世界书失败:", e), { version: 1, globalSelect: [], items: [] };
   }
 }
-async function o0(e, { action: t, prefix: n } = {}) {
+async function a0(e, { action: t, prefix: n } = {}) {
   var p;
   if (!e || typeof e != "object") return { imported: 0, appliedGlobalSelect: 0 };
   const r = Array.isArray(e.items) ? e.items : [];
@@ -11947,13 +11985,13 @@ async function o0(e, { action: t, prefix: n } = {}) {
   for (const f of r) {
     const g = String((f == null ? void 0 : f.name) ?? "").trim();
     if (!g) continue;
-    let h = g;
-    a === "rename" && n && (h = n + h), a === "rename" && i.has(h) && (h = `${h}_${String(Te()).slice(0, 8)}`);
-    const m = f == null ? void 0 : f.data;
-    if (!(!m || typeof m != "object") && !(a !== "overwrite" && i.has(h))) {
+    let m = g;
+    a === "rename" && n && (m = n + m), a === "rename" && i.has(m) && (m = `${m}_${String(Te()).slice(0, 8)}`);
+    const b = f == null ? void 0 : f.data;
+    if (!(!b || typeof b != "object") && !(a !== "overwrite" && i.has(m))) {
       if (typeof o.saveWorldInfo != "function")
         throw new Error("World Info module missing saveWorldInfo");
-      await o.saveWorldInfo(h, m, !0), i.add(h), s.set(g, h), l += 1;
+      await o.saveWorldInfo(m, b, !0), i.add(m), s.set(g, m), l += 1;
     }
   }
   typeof o.updateWorldInfoList == "function" && await o.updateWorldInfoList();
@@ -11965,7 +12003,7 @@ async function o0(e, { action: t, prefix: n } = {}) {
     console.warn("设置全局世界书失败:", f);
   }
   try {
-    const f = S();
+    const f = k();
     f("#world_info").length && f("#world_info").val(u).trigger("change");
   } catch {
   }
@@ -11976,16 +12014,16 @@ async function o0(e, { action: t, prefix: n } = {}) {
   }
   return { imported: l, appliedGlobalSelect: u.length };
 }
-async function Nm(e, { includeGlobalWorldbooks: t = !1 } = {}) {
+async function Lm(e, { includeGlobalWorldbooks: t = !1 } = {}) {
   var n;
   try {
     const r = K();
     if (!r || !r.presetManager)
       throw new Error("无法获取预设管理器");
-    const o = n0(ee(r, e));
+    const o = i0(ee(r, e));
     if (!o)
       throw new Error(`预设 "${e}" 不存在`);
-    const i = He(e), s = vr(), a = Array.isArray(i.exclusive) ? i.exclusive.map(String) : [], l = s.filter((w) => a.includes(String(w.id))), c = s.map((w) => String((w == null ? void 0 : w.id) ?? "")).filter(Boolean), d = Xx(a, c), u = t ? await r0() : null, p = {
+    const i = He(e), s = vr(), a = Array.isArray(i.exclusive) ? i.exclusive.map(String) : [], l = s.filter((y) => a.includes(String(y.id))), c = s.map((y) => String((y == null ? void 0 : y.id) ?? "")).filter(Boolean), d = Zx(a, c), u = t ? await s0() : null, p = {
       type: "preset_with_regex_bundle",
       version: "2.0",
       metadata: {
@@ -12004,20 +12042,20 @@ async function Nm(e, { includeGlobalWorldbooks: t = !1 } = {}) {
         exclusive: a
       },
       ...u ? { worldbooks: u } : {}
-    }, f = (/* @__PURE__ */ new Date()).toISOString().slice(0, 19).replace(/[:.]/g, "-"), g = `preset-bundle-${e}-${f}.json`, h = JSON.stringify(p, null, 2);
+    }, f = (/* @__PURE__ */ new Date()).toISOString().slice(0, 19).replace(/[:.]/g, "-"), g = `preset-bundle-${e}-${f}.json`, m = JSON.stringify(p, null, 2);
     if (typeof download == "function")
-      download(h, g, "application/json");
+      download(m, g, "application/json");
     else {
-      const w = new Blob([h], { type: "application/json" }), v = URL.createObjectURL(w), _ = document.createElement("a");
+      const y = new Blob([m], { type: "application/json" }), v = URL.createObjectURL(y), _ = document.createElement("a");
       _.href = v, _.download = g, document.body.appendChild(_), _.click(), document.body.removeChild(_), URL.revokeObjectURL(v);
     }
-    const m = t ? "（含全局世界书）" : "";
-    E.success(`预设包已导出${m}: ${g}`);
+    const b = t ? "（含全局世界书）" : "";
+    E.success(`预设包已导出${b}: ${g}`);
   } catch (r) {
     throw console.error("导出预设包失败:", r), r;
   }
 }
-async function jm(e) {
+async function Gm(e) {
   try {
     const t = await new Promise((r, o) => {
       const i = new FileReader();
@@ -12027,12 +12065,12 @@ async function jm(e) {
       throw new Error("不是有效的预设包文件");
     if (!n.preset || !n.regexes || !n.bindings)
       throw new Error("预设包文件格式不完整");
-    await Lm(n);
+    await Rm(n);
   } catch (t) {
     throw console.error("导入预设包失败:", t), t;
   }
 }
-async function Lm(e) {
+async function Rm(e) {
   var a;
   Y.getVars();
   const t = e.metadata.presetName, n = V.API.getPreset(t), r = vr(), o = e.regexes.filter(
@@ -12052,13 +12090,13 @@ async function Lm(e) {
     await ad(e, "none", "");
     return;
   }
-  await Gm(e, n, o, s);
+  await Dm(e, n, o, s);
 }
-async function Gm(e, t, n, r) {
-  const o = S(), i = Y.getVars(), s = zi("--SmartThemeEmColor", i.textColor);
+async function Dm(e, t, n, r) {
+  const o = k(), i = Y.getVars(), s = zi("--SmartThemeEmColor", i.textColor);
   return xe(), new Promise((a) => {
-    var g, h, m;
-    const l = e.metadata.presetName, c = D(String(l ?? "")), d = Array.isArray((g = e == null ? void 0 : e.worldbooks) == null ? void 0 : g.items) && e.worldbooks.items.length > 0, u = ((m = (h = e == null ? void 0 : e.worldbooks) == null ? void 0 : h.items) == null ? void 0 : m.length) ?? 0, p = !!t || ((n == null ? void 0 : n.length) ?? 0) > 0 || ((r == null ? void 0 : r.length) ?? 0) > 0, f = `
+    var g, m, b;
+    const l = e.metadata.presetName, c = G(String(l ?? "")), d = Array.isArray((g = e == null ? void 0 : e.worldbooks) == null ? void 0 : g.items) && e.worldbooks.items.length > 0, u = ((b = (m = e == null ? void 0 : e.worldbooks) == null ? void 0 : m.items) == null ? void 0 : b.length) ?? 0, p = !!t || ((n == null ? void 0 : n.length) ?? 0) > 0 || ((r == null ? void 0 : r.length) ?? 0) > 0, f = `
       <div id="conflict-resolution-dialog" style="--pt-font-size: ${i.fontSize}; position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; height: 100dvh; height: calc(var(--pt-vh, 1vh) * 100); background: rgba(0, 0, 0, 0.5); backdrop-filter: blur(8px); z-index: 10003; display: flex; align-items: center; justify-content: center; padding: 20px; padding-top: calc(20px + env(safe-area-inset-top)); padding-bottom: calc(20px + env(safe-area-inset-bottom));">
         <div style="background: ${i.bgColor}; border-radius: 16px; padding: 24px; max-width: 500px; width: 100%; color: ${i.textColor}; box-shadow: 0 20px 40px rgba(0,0,0,0.1); max-height: 80vh; max-height: 80dvh; max-height: calc(var(--pt-vh, 1vh) * 80); overflow-y: auto;">
           <div style="text-align: center; margin-bottom: 20px; padding-bottom: 16px; border-bottom: 1px solid ${i.borderColor};">
@@ -12077,7 +12115,7 @@ async function Gm(e, t, n, r) {
               <div style="margin-bottom: 16px; padding: 12px; background: ${i.sectionBg}; border-radius: 8px;">
                 <strong>正则冲突：</strong> ${n.length} 个正则表达式名称已存在
                 <div style="margin-top: 8px; font-size: ${i.fontSizeSmall}; color: ${i.tipColor};">
-                  ${n.slice(0, 3).map((w) => D(String((w == null ? void 0 : w.scriptName) ?? (w == null ? void 0 : w.script_name) ?? ""))).join(", ")}${n.length > 3 ? "..." : ""}
+                  ${n.slice(0, 3).map((y) => G(String((y == null ? void 0 : y.scriptName) ?? (y == null ? void 0 : y.script_name) ?? ""))).join(", ")}${n.length > 3 ? "..." : ""}
                 </div>
               </div>
             ` : ""}
@@ -12125,48 +12163,48 @@ async function Gm(e, t, n, r) {
       </div>
     `;
     o("body").append(f), o("#rename-prefix-section").toggle(o('input[name="conflict-action"]:checked').val() === "rename"), o('input[name="conflict-action"]').on("change", function() {
-      const w = o(this).val() === "rename";
-      o("#rename-prefix-section").toggle(w);
+      const y = o(this).val() === "rename";
+      o("#rename-prefix-section").toggle(y);
     }), o("#confirm-import").on("click", async function() {
-      const w = o('input[name="conflict-action"]:checked').val(), v = o("#rename-prefix").val() || "", _ = d ? o("#pt-import-global-worldbooks").prop("checked") : !1;
+      const y = o('input[name="conflict-action"]:checked').val(), v = o("#rename-prefix").val() || "", _ = d ? o("#pt-import-global-worldbooks").prop("checked") : !1;
       o("#conflict-resolution-dialog").remove();
       try {
-        await ad(e, w, v, { importWorldbooks: _ }), a();
-      } catch (A) {
-        console.error("执行导入失败:", A), E.error("导入失败: " + A.message), a();
+        await ad(e, y, v, { importWorldbooks: _ }), a();
+      } catch (P) {
+        console.error("执行导入失败:", P), E.error("导入失败: " + P.message), a();
       }
     }), o("#cancel-import").on("click", function() {
       o("#conflict-resolution-dialog").remove(), a();
-    }), o("#conflict-resolution-dialog").on("click", function(w) {
-      w.target === this && (o(this).remove(), a());
+    }), o("#conflict-resolution-dialog").on("click", function(y) {
+      y.target === this && (o(this).remove(), a());
     });
   });
 }
 async function ad(e, t, n, { importWorldbooks: r = !0 } = {}) {
   var o, i, s;
   try {
-    const a = S();
+    const a = k();
     let l = e.metadata.presetName;
     t === "rename" && n && (l = n + l);
     const c = [];
-    for (const h of e.regexes) {
-      const m = h.script_name;
-      let w = h.script_name;
-      t === "rename" && n && (w = n + w, h.script_name = w, h.scriptName = w);
-      const v = Te(), _ = h.id;
-      h.id = v, c.push({ oldId: _, newId: v }), await V.API.updateTavernRegexesWith((A) => {
+    for (const m of e.regexes) {
+      const b = m.script_name;
+      let y = m.script_name;
+      t === "rename" && n && (y = n + y, m.script_name = y, m.scriptName = y);
+      const v = Te(), _ = m.id;
+      m.id = v, c.push({ oldId: _, newId: v }), await V.API.updateTavernRegexesWith((P) => {
         if (t === "overwrite") {
-          const P = A.findIndex((C) => C.scriptName === w || C.script_name === w);
-          P !== -1 && A.splice(P, 1);
+          const A = P.findIndex((S) => S.scriptName === y || S.script_name === y);
+          A !== -1 && P.splice(A, 1);
         }
-        return A.push(h), A;
+        return P.push(m), P;
       });
     }
-    const d = JSON.parse(JSON.stringify(e.bindings || {})), u = (h) => {
-      const m = c.find((w) => w.oldId === h);
-      return m ? m.newId : h;
+    const d = JSON.parse(JSON.stringify(e.bindings || {})), u = (m) => {
+      const b = c.find((y) => y.oldId === m);
+      return b ? b.newId : m;
     };
-    Array.isArray(d.exclusive) && (d.exclusive = d.exclusive.map(u)), Array.isArray(d.bound) && (d.bound = d.bound.filter((h) => h && typeof h == "object" && h.id != null).map((h) => ({ ...h, id: u(h.id) })), Array.isArray(d.exclusive) || (d.exclusive = d.bound.map((h) => h.id)));
+    Array.isArray(d.exclusive) && (d.exclusive = d.exclusive.map(u)), Array.isArray(d.bound) && (d.bound = d.bound.filter((m) => m && typeof m == "object" && m.id != null).map((m) => ({ ...m, id: u(m.id) })), Array.isArray(d.exclusive) || (d.exclusive = d.bound.map((m) => m.id)));
     const p = K();
     if (p && p.presetManager)
       await p.presetManager.savePreset(l, e.preset);
@@ -12179,20 +12217,20 @@ async function ad(e, t, n, { importWorldbooks: r = !0 } = {}) {
       }
     }, 500);
     try {
-      await Jx(e.regexScriptGroupings, c);
-    } catch (h) {
-      console.warn("导入正则分组失败:", h);
+      await e0(e.regexScriptGroupings, c);
+    } catch (m) {
+      console.warn("导入正则分组失败:", m);
     }
     let f = null;
     if (r && ((i = (o = e == null ? void 0 : e.worldbooks) == null ? void 0 : o.items) != null && i.length))
       try {
-        f = await o0(e.worldbooks, { action: t, prefix: n });
-      } catch (h) {
-        console.warn("导入全局世界书失败:", h);
+        f = await a0(e.worldbooks, { action: t, prefix: n });
+      } catch (m) {
+        console.warn("导入全局世界书失败:", m);
       }
     try {
-      const h = ie();
-      (s = h == null ? void 0 : h.saveSettingsDebounced) == null || s.call(h);
+      const m = ie();
+      (s = m == null ? void 0 : m.saveSettingsDebounced) == null || s.call(m);
     } catch {
     }
     const g = f ? `，世界书: ${f.imported} 个` : "";
@@ -12201,42 +12239,42 @@ async function ad(e, t, n, { importWorldbooks: r = !0 } = {}) {
     throw console.error("执行导入失败:", a), a;
   }
 }
-const Rm = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
-  __proto__: null,
-  executeImport: ad,
-  exportPresetBundle: Nm,
-  handleImportConflicts: Lm,
-  importPresetBundle: jm,
-  showConflictResolutionDialog: Gm
-}, Symbol.toStringTag, { value: "Module" }));
-async function Dm() {
-  return await ix();
-}
-async function i0(e) {
-  return await hn(e);
-}
-async function s0() {
-  return await ox();
-}
-async function a0() {
-  const e = await Dm();
-  console.log("=== 预设缝合快照统计 (IndexedDB) ==="), console.log(`快照数量: ${e.count}`), console.log(`总大小: ${e.totalSizeKB} KB`), console.log(""), e.snapshots.length > 0 ? (console.table(e.snapshots), console.log(""), console.log("清理命令:"), console.log('  清理单个: await window.PresetTransfer.SnapshotUtils.removeSnapshot("预设base名称")'), console.log("  清理全部: await window.PresetTransfer.SnapshotUtils.clearAllSnapshots()")) : console.log("当前没有快照数据");
-}
 const Wm = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
   __proto__: null,
-  clearAllSnapshots: s0,
-  getSnapshotStats: Dm,
-  printSnapshotStats: a0,
-  removeSnapshot: i0
+  executeImport: ad,
+  exportPresetBundle: Lm,
+  handleImportConflicts: Rm,
+  importPresetBundle: Gm,
+  showConflictResolutionDialog: Dm
 }, Symbol.toStringTag, { value: "Module" }));
-let Ut = !1, Vr = null, Qe = null, ld = null, li = !1, ci = !1, Ht = null, Pn = /* @__PURE__ */ new Set(), lr = /* @__PURE__ */ new Set(), es = !1, Kr = null;
-function l0() {
+async function Fm() {
+  return await lx();
+}
+async function l0(e) {
+  return await hn(e);
+}
+async function c0() {
+  return await ax();
+}
+async function d0() {
+  const e = await Fm();
+  console.log("=== 预设缝合快照统计 (IndexedDB) ==="), console.log(`快照数量: ${e.count}`), console.log(`总大小: ${e.totalSizeKB} KB`), console.log(""), e.snapshots.length > 0 ? (console.table(e.snapshots), console.log(""), console.log("清理命令:"), console.log('  清理单个: await window.PresetTransfer.SnapshotUtils.removeSnapshot("预设base名称")'), console.log("  清理全部: await window.PresetTransfer.SnapshotUtils.clearAllSnapshots()")) : console.log("当前没有快照数据");
+}
+const Um = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
+  __proto__: null,
+  clearAllSnapshots: c0,
+  getSnapshotStats: Fm,
+  printSnapshotStats: d0,
+  removeSnapshot: l0
+}, Symbol.toStringTag, { value: "Module" }));
+let Ut = !1, Vr = null, Qe = null, ld = null, li = !1, ci = !1, Ht = null, An = /* @__PURE__ */ new Set(), lr = /* @__PURE__ */ new Set(), es = !1, Kr = null;
+function p0() {
   if (!es) {
     Kr = async (e) => {
       var n;
       if (!Ut) return;
       const t = String(((n = e == null ? void 0 : e.detail) == null ? void 0 : n.worldbookName) ?? "").trim();
-      t && (lr.add(t), !(!Ht || Ht !== t) && (Pn = await Qt(t, { forceRefresh: !0 }), lr.delete(t), To()));
+      t && (lr.add(t), !(!Ht || Ht !== t) && (An = await Qt(t, { forceRefresh: !0 }), lr.delete(t), To()));
     };
     try {
       (window.parent && window.parent !== window ? window.parent : window).addEventListener("pt:worldbook-common-favorites-changed", Kr), es = !0;
@@ -12244,7 +12282,7 @@ function l0() {
     }
   }
 }
-function c0() {
+function u0() {
   if (es) {
     try {
       const e = window.parent && window.parent !== window ? window.parent : window;
@@ -12256,31 +12294,31 @@ function c0() {
 }
 function Ns() {
   var i;
-  const t = S()("#world_editor_select");
+  const t = k()("#world_editor_select");
   if (!t.length || !String(t.val() ?? "").trim()) return null;
   const r = t.find("option:selected");
   return String(((i = r == null ? void 0 : r.text) == null ? void 0 : i.call(r)) ?? "").trim() || null;
 }
 function Bn() {
-  return S()("#world_popup_entries_list");
+  return k()("#world_popup_entries_list");
 }
-function d0(e) {
+function f0(e) {
   if (!(e != null && e.length)) return;
   const t = Y.getVars();
   e.addClass("pt-wb-common-root");
   const n = e[0];
   n.style.setProperty("--pt-section-bg", t.sectionBg), n.style.setProperty("--pt-border", t.borderColor), n.style.setProperty("--pt-text", t.textColor), n.style.setProperty("--pt-tip", t.tipColor);
 }
-function Fm(e) {
-  const n = S()(e), r = n.data("uid");
+function Hm(e) {
+  const n = k()(e), r = n.data("uid");
   if (r != null && String(r).trim()) return String(r).trim();
   const o = n.attr("uid");
   if (o != null && String(o).trim()) return String(o).trim();
   const i = n.attr("data-uid");
   return i != null && String(i).trim() ? String(i).trim() : "";
 }
-function Um(e, t, n) {
-  const r = S(), o = e.find(".inline-drawer-header .world_entry_thin_controls").first();
+function Vm(e, t, n) {
+  const r = k(), o = e.find(".inline-drawer-header .world_entry_thin_controls").first();
   if (!o.length) return;
   let i = e.find(".pt-wb-common-fav-toggle").first();
   if (!i.length) {
@@ -12292,69 +12330,69 @@ function Um(e, t, n) {
     const s = o.find(".killSwitch").first();
     s.length ? s.after(i) : o.prepend(i);
   }
-  i.attr("data-uid", t), i.toggleClass("is-favorite", !!n), i.addClass("fa-star"), i.toggleClass("fa-solid", !!n), i.toggleClass("fa-regular", !n), i.attr("title", n ? "从世界书常用移除" : "加入世界书常用"), u0(i);
+  i.attr("data-uid", t), i.toggleClass("is-favorite", !!n), i.addClass("fa-star"), i.toggleClass("fa-solid", !!n), i.toggleClass("fa-regular", !n), i.attr("title", n ? "从世界书常用移除" : "加入世界书常用"), m0(i);
 }
-async function Hm(e) {
-  Ht = e, Pn = await Qt(e, { forceRefresh: !0 });
+async function Km(e) {
+  Ht = e, An = await Qt(e, { forceRefresh: !0 });
 }
-async function p0(e) {
+async function g0(e) {
   const t = Ns();
   if (!t) return;
   const n = String(e.attr("data-uid") ?? e.data("uid") ?? "").trim();
   if (n)
     try {
-      await Lf(t, n), Pn = await Qt(t, { forceRefresh: !0 }), To();
+      await Lf(t, n), An = await Qt(t, { forceRefresh: !0 }), To();
     } catch (r) {
       console.error("PresetTransfer: failed to toggle worldbook common favorite", r), E.error("操作失败: " + ((r == null ? void 0 : r.message) ?? r));
     }
 }
-function u0(e) {
+function m0(e) {
   if (!(e != null && e.length)) return;
-  const t = S();
+  const t = k();
   e.off(".pt-wb-common-fav"), e.on("click.pt-wb-common-fav", async function(n) {
-    n.preventDefault(), n.stopPropagation(), await p0(t(this));
+    n.preventDefault(), n.stopPropagation(), await g0(t(this));
   }), e.on("keydown.pt-wb-common-fav", function(n) {
     n.key !== "Enter" && n.key !== " " || (n.preventDefault(), t(this).trigger("click"));
   });
 }
-function f0(e, t, n) {
+function h0(e, t, n) {
   if (!Ut) return;
   const r = String(e ?? "").trim(), o = String(t ?? "").trim();
   if (!r || !o || !Ht || Ht !== r) return;
-  Pn.delete(o), lr.delete(r);
-  const i = S(), s = Bn();
+  An.delete(o), lr.delete(r);
+  const i = k(), s = Bn();
   s.length && s.find(".world_entry").each(function() {
-    const a = Fm(this);
+    const a = Hm(this);
     if (!(!a || a !== o))
-      return Um(i(this), o, n), !1;
+      return Vm(i(this), o, n), !1;
   });
 }
-async function g0() {
+async function b0() {
   if (!Ut) return;
-  const e = S(), t = Bn();
+  const e = k(), t = Bn();
   if (!t.length) return;
-  d0(t);
+  f0(t);
   const n = Ns();
   if (!n) return;
   const r = n !== Ht || lr.has(n);
-  Pn = await Qt(n, { forceRefresh: r }), Ht = n, lr.delete(n), t.find(".world_entry").each(function() {
-    const o = Fm(this);
-    o && Um(e(this), o, Pn.has(o));
+  An = await Qt(n, { forceRefresh: r }), Ht = n, lr.delete(n), t.find(".world_entry").each(function() {
+    const o = Hm(this);
+    o && Vm(e(this), o, An.has(o));
   });
 }
 function To() {
   Ut && (li || (li = !0, Promise.resolve().then(() => {
-    li = !1, g0();
+    li = !1, b0();
   })));
 }
-function m0() {
-  const e = S();
+function y0() {
+  const e = k();
   return Bn().length ? (e("#world_editor_select").off("change.pt-wb-common").on("change.pt-wb-common", async () => {
     const n = Ns();
-    n && (await Hm(n), To());
+    n && (await Km(n), To());
   }), !0) : !1;
 }
-function h0() {
+function w0() {
   const e = Bn();
   if (e.length) {
     if (Qe) {
@@ -12377,27 +12415,27 @@ function yl() {
   }
   ld = null;
   try {
-    S()("#world_editor_select").off("change.pt-wb-common");
+    k()("#world_editor_select").off("change.pt-wb-common");
     const t = Bn();
     t != null && t.length && (t.find(".pt-wb-common-fav-toggle").off(".pt-wb-common-fav"), t.find(".pt-wb-common-fav-toggle").remove(), t.removeClass("pt-wb-common-root"));
   } catch {
   }
 }
-async function b0() {
-  const e = S();
+async function v0() {
+  const e = k();
   if (!(e != null && e.fn) || !Bn().length) return !1;
   const n = Ns();
-  return n && await Hm(n), m0() ? (h0(), setTimeout(() => To(), 0), !0) : !1;
+  return n && await Km(n), y0() ? (w0(), setTimeout(() => To(), 0), !0) : !1;
 }
-function y0() {
+function x0() {
   var r;
   if (Vr) return;
-  const t = ((r = S()("body")) == null ? void 0 : r[0]) ?? document.body;
+  const t = ((r = k()("body")) == null ? void 0 : r[0]) ?? document.body;
   if (!t) return;
-  const n = new MutationObserver(() => void Vm());
+  const n = new MutationObserver(() => void Ym());
   n.observe(t, { childList: !0, subtree: !0 }), Vr = n;
 }
-async function Vm() {
+async function Ym() {
   if (Ut && !ci) {
     ci = !0;
     try {
@@ -12407,16 +12445,16 @@ async function Vm() {
         return;
       }
       if (Qe && ld === t) return;
-      Qe && yl(), await b0();
+      Qe && yl(), await v0();
     } finally {
       ci = !1;
     }
   }
 }
-function w0() {
-  Ut || (Ut = !0, y0(), l0(), Vm());
+function $0() {
+  Ut || (Ut = !0, x0(), p0(), Ym());
 }
-function v0() {
+function S0() {
   if (Ut = !1, Vr) {
     try {
       Vr.disconnect();
@@ -12424,15 +12462,15 @@ function v0() {
     }
     Vr = null;
   }
-  c0(), yl(), li = !1, Ht = null, Pn = /* @__PURE__ */ new Set(), lr = /* @__PURE__ */ new Set(), ci = !1;
+  u0(), yl(), li = !1, Ht = null, An = /* @__PURE__ */ new Set(), lr = /* @__PURE__ */ new Set(), ci = !1;
 }
-const Vt = "pt-worldbook-common-modal", Km = "pt-worldbook-common-modal-styles";
+const Vt = "pt-worldbook-common-modal", qm = "pt-worldbook-common-modal-styles";
 let ts = !1, $a = !1, wl = /* @__PURE__ */ new Map();
-function Ym() {
-  const e = S();
-  e(`#${Vt}`).remove(), e(`#${Km}`).remove();
+function Xm() {
+  const e = k();
+  e(`#${Vt}`).remove(), e(`#${qm}`).remove();
 }
-function x0() {
+function k0() {
   const e = Y.getVars();
   return `
         #${Vt} {
@@ -12449,7 +12487,7 @@ function x0() {
         }
     `;
 }
-function $0(e) {
+function _0(e) {
   const t = /* @__PURE__ */ new Map();
   for (const r of e) {
     const o = String((r == null ? void 0 : r.worldbookName) ?? "").trim();
@@ -12475,29 +12513,29 @@ function $0(e) {
   }
   return n;
 }
-function qm(e) {
+function Jm(e) {
   const t = e.filter((o) => o.exists), n = t.filter((o) => o.enabled).length, r = t.length;
   return { enabledCount: n, total: r, checked: r > 0 && n === r, indeterminate: n > 0 && n < r };
 }
 function js(e) {
   return e.filter(Boolean).join("");
 }
-function Xm(e, t = !1) {
+function Qm(e, t = !1) {
   const n = js(e);
   return wl.has(n) ? wl.get(n) : t;
 }
-function S0(e, t) {
+function C0(e, t) {
   wl.set(js(e), !!t);
 }
-function k0(e) {
-  const t = js(["wb", e.worldbookName]), n = [...e.ungrouped, ...e.groupList.flatMap((l) => l.items)], r = qm(n), o = Xm(["wb", e.worldbookName], !0), i = e.groupList.map((l) => _0(e.worldbookName, l)).join(""), s = e.ungrouped.map((l) => Jm(e.worldbookName, l)).join(""), a = e.ungrouped.length ? `<div class="pt-wb-common-entries pt-wb-common-ungrouped">${s}</div>` : "";
+function I0(e) {
+  const t = js(["wb", e.worldbookName]), n = [...e.ungrouped, ...e.groupList.flatMap((l) => l.items)], r = Jm(n), o = Qm(["wb", e.worldbookName], !0), i = e.groupList.map((l) => A0(e.worldbookName, l)).join(""), s = e.ungrouped.map((l) => Zm(e.worldbookName, l)).join(""), a = e.ungrouped.length ? `<div class="pt-wb-common-entries pt-wb-common-ungrouped">${s}</div>` : "";
   return `
-        <div class="pt-wb-common-worldbook" data-worldbook="${D(e.worldbookName)}">
-            <div class="pt-entry-group-header pt-wb-common-header ${o ? "" : "is-expanded"}" data-pt-collapse-key="${D(t)}">
+        <div class="pt-wb-common-worldbook" data-worldbook="${G(e.worldbookName)}">
+            <div class="pt-entry-group-header pt-wb-common-header ${o ? "" : "is-expanded"}" data-pt-collapse-key="${G(t)}">
                 <span class="pt-entry-group-toggle"></span>
                 <label class="checkbox_label alignItemsCenter flexGap5 pt-wb-common-checkbox">
                     <input class="pt-wb-common-worldbook-toggle" type="checkbox" ${r.checked ? "checked" : ""} ${r.total ? "" : "disabled"} data-indeterminate="${r.indeterminate ? "1" : "0"}" />
-                    <span class="pt-entry-group-name">${D(e.worldbookName)}</span>
+                    <span class="pt-entry-group-name">${G(e.worldbookName)}</span>
                 </label>
                 <span class="pt-entry-group-count">${r.enabledCount}/${r.total}</span>
             </div>
@@ -12507,15 +12545,15 @@ function k0(e) {
         </div>
     `;
 }
-function _0(e, t) {
-  const n = js(["grp", e, t.groupId || t.groupName]), r = qm(t.items), o = Xm(["grp", e, t.groupId || t.groupName], !0), i = t.items.map((s) => Jm(e, s)).join("");
+function A0(e, t) {
+  const n = js(["grp", e, t.groupId || t.groupName]), r = Jm(t.items), o = Qm(["grp", e, t.groupId || t.groupName], !0), i = t.items.map((s) => Zm(e, s)).join("");
   return `
-        <div class="pt-wb-common-group" data-worldbook="${D(e)}" data-group="${D(t.groupId || "")}">
-            <div class="pt-entry-group-header pt-wb-common-header ${o ? "" : "is-expanded"}" data-pt-collapse-key="${D(n)}">
+        <div class="pt-wb-common-group" data-worldbook="${G(e)}" data-group="${G(t.groupId || "")}">
+            <div class="pt-entry-group-header pt-wb-common-header ${o ? "" : "is-expanded"}" data-pt-collapse-key="${G(n)}">
                 <span class="pt-entry-group-toggle"></span>
                 <label class="checkbox_label alignItemsCenter flexGap5 pt-wb-common-checkbox">
                     <input class="pt-wb-common-group-toggle" type="checkbox" ${r.checked ? "checked" : ""} ${r.total ? "" : "disabled"} data-indeterminate="${r.indeterminate ? "1" : "0"}" />
-                    <span class="pt-entry-group-name">${D(t.groupName || "分组")}</span>
+                    <span class="pt-entry-group-name">${G(t.groupName || "分组")}</span>
                 </label>
                 <span class="pt-entry-group-count">${r.enabledCount}/${r.total}</span>
             </div>
@@ -12527,34 +12565,34 @@ function _0(e, t) {
         </div>
     `;
 }
-function Jm(e, t) {
+function Zm(e, t) {
   const n = String((t == null ? void 0 : t.uid) ?? ""), r = String((t == null ? void 0 : t.name) ?? "").trim() || `UID: ${n}`;
   return `
-        <div class="pt-wb-common-entry" data-worldbook="${D(e)}" data-uid="${D(n)}">
+        <div class="pt-wb-common-entry" data-worldbook="${G(e)}" data-uid="${G(n)}">
             <label class="checkbox_label alignItemsCenter flexGap5 pt-wb-common-checkbox">
                 <input class="pt-wb-common-entry-toggle" type="checkbox" ${t.enabled ? "checked" : ""} ${t.exists ? "" : "disabled"} />
-                <span class="pt-wb-common-entry-name">${D(r)}</span>
+                <span class="pt-wb-common-entry-name">${G(r)}</span>
                 ${t.exists ? "" : '<span class="pt-wb-common-entry-missing">已删除</span>'}
             </label>
             <button class="menu_button pt-wb-common-entry-remove" type="button">移除</button>
         </div>
     `;
 }
-function C0(e) {
+function P0(e) {
   e.find('input[type="checkbox"][data-indeterminate="1"]').each(function() {
     this.indeterminate = !0;
   });
 }
-async function I0() {
-  const t = S()(`#${Vt} .pt-wb-common-list`);
+async function E0() {
+  const t = k()(`#${Vt} .pt-wb-common-list`);
   if (!t.length) return;
   const n = await Gf();
   if (!n.length) {
     t.html('<div class="pt-wb-common-empty">暂无常用条目</div>');
     return;
   }
-  const o = $0(n).map(k0).join("");
-  t.html(o), C0(t);
+  const o = _0(n).map(I0).join("");
+  t.html(o), P0(t);
 }
 async function co(e) {
   if (!$a) {
@@ -12567,26 +12605,26 @@ async function co(e) {
   }
 }
 async function po() {
-  const t = S()(`#${Vt} .pt-wb-common-status`);
+  const t = k()(`#${Vt} .pt-wb-common-status`);
   t.text("加载中...");
   try {
-    await I0(), t.text("");
+    await E0(), t.text("");
   } catch (n) {
     console.error("PresetTransfer: failed to render worldbook common panel", n), t.text("加载失败");
   }
 }
-function P0(e) {
-  const t = S();
+function T0(e) {
+  const t = k();
   e.off("click.pt-wb-common-collapse"), e.on("click.pt-wb-common-collapse", ".pt-wb-common-header", function(n) {
     if (t(n.target).is("input, button, label")) return;
     const r = t(this), o = String(r.data("pt-collapse-key") ?? "");
     if (!o) return;
     const i = o.split(""), a = !r.hasClass("is-expanded");
-    S0(i, !a), r.toggleClass("is-expanded", a), r.next(".pt-entry-group-wrapper").toggleClass("is-expanded", a);
+    C0(i, !a), r.toggleClass("is-expanded", a), r.next(".pt-entry-group-wrapper").toggleClass("is-expanded", a);
   });
 }
-function A0(e) {
-  const t = S();
+function M0(e) {
+  const t = k();
   e.off("input.pt-wb-common-entry"), e.on("input.pt-wb-common-entry", ".pt-wb-common-entry-toggle", async function() {
     const n = t(this).closest(".pt-wb-common-entry"), r = String(n.data("worldbook") ?? ""), o = String(n.data("uid") ?? ""), i = t(this).prop("checked");
     await co(async () => {
@@ -12594,8 +12632,8 @@ function A0(e) {
     });
   });
 }
-function E0(e) {
-  const t = S();
+function B0(e) {
+  const t = k();
   e.off("input.pt-wb-common-group"), e.on("input.pt-wb-common-group", ".pt-wb-common-group-toggle", async function() {
     const n = t(this).closest(".pt-wb-common-group"), r = String(n.data("worldbook") ?? ""), o = t(this).prop("checked"), i = n.find(".pt-wb-common-entry-toggle:not(:disabled)").closest(".pt-wb-common-entry").map((s, a) => String(t(a).data("uid") ?? "").trim()).get().filter(Boolean);
     await co(async () => {
@@ -12608,21 +12646,21 @@ function E0(e) {
     });
   });
 }
-function T0(e) {
-  const t = S();
+function z0(e) {
+  const t = k();
   e.off("click.pt-wb-common-remove"), e.on("click.pt-wb-common-remove", ".pt-wb-common-entry-remove", async function(n) {
     n.preventDefault();
     const r = t(this).closest(".pt-wb-common-entry"), o = String(r.data("worldbook") ?? ""), i = String(r.data("uid") ?? "");
     await co(async () => {
-      await Ss(o, i, !1), f0(o, i, !1), await po();
+      await Ss(o, i, !1), h0(o, i, !1), await po();
     });
   });
 }
-function M0(e) {
+function O0(e) {
   e.find(".pt-wb-common-close").off("click.pt").on("click.pt", () => rs());
 }
-function B0(e) {
-  const t = S();
+function N0(e) {
+  const t = k();
   e.off("mousedown.pt-wb-common-overlay"), e.on("mousedown.pt-wb-common-overlay", (n) => {
     t(n.target).is(`#${Vt}`) && rs();
   }), e.off("keydown.pt-wb-common-esc"), e.on("keydown.pt-wb-common-esc", (n) => {
@@ -12631,9 +12669,9 @@ function B0(e) {
 }
 async function ns() {
   if (ts) return;
-  ts = !0, xe(), Ym();
-  const e = S();
-  e("head").append(`<style id="${Km}">${x0()}</style>`);
+  ts = !0, xe(), Xm();
+  const e = k();
+  e("head").append(`<style id="${qm}">${k0()}</style>`);
   const t = `
         <div id="${Vt}" class="pt-wb-common-modal" tabindex="-1">
             <div class="pt-wb-common-content">
@@ -12652,28 +12690,28 @@ async function ns() {
     `;
   e("body").append(t);
   const n = e(`#${Vt}`);
-  n.focus(), M0(n), B0(n), P0(n), A0(n), E0(n), T0(n), await co(async () => po());
+  n.focus(), O0(n), N0(n), T0(n), M0(n), B0(n), z0(n), await co(async () => po());
 }
 function rs() {
-  ts && (ts = !1, Ym());
+  ts && (ts = !1, Xm());
 }
-const Qm = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
+const eh = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
   __proto__: null,
   closeWorldbookCommonPanel: rs,
   openWorldbookCommonPanel: ns
 }, Symbol.toStringTag, { value: "Module" }));
 let gp = !1, mp = () => !0;
-async function z0() {
+async function j0() {
   const [e, t] = await Promise.all([
     import("/scripts/slash-commands/SlashCommandParser.js"),
     import("/scripts/slash-commands/SlashCommand.js")
   ]);
   return { SlashCommandParser: e.SlashCommandParser, SlashCommand: t.SlashCommand };
 }
-async function O0({ enabled: e }) {
+async function L0({ enabled: e }) {
   if (typeof e == "function" && (mp = e), gp) return !0;
   try {
-    const { SlashCommandParser: t, SlashCommand: n } = await z0();
+    const { SlashCommandParser: t, SlashCommand: n } = await j0();
     return !(t != null && t.addCommandObject) || !(n != null && n.fromProps) ? !1 : (t.addCommandObject(
       n.fromProps({
         name: "pt-wb-common",
@@ -12688,18 +12726,18 @@ async function O0({ enabled: e }) {
 }
 const cr = "pt-wb-common-button", os = "pt-wb-common-fallback-bar", hp = "pt-wb-common-fallback-host";
 let is = !1, Yr = null;
-function N0() {
-  return S()("<div>").attr({ id: cr, tabindex: "0", role: "button", title: "世界书常用" }).addClass("qr--button menu_button interactable").text("世界书常用");
+function G0() {
+  return k()("<div>").attr({ id: cr, tabindex: "0", role: "button", title: "世界书常用" }).addClass("qr--button menu_button interactable").text("世界书常用");
 }
-function j0(e) {
+function R0(e) {
   e.off("click.pt-wb-common-btn").on("click.pt-wb-common-btn", async (t) => {
     t.preventDefault(), t.stopPropagation(), await ns();
   }).off("keydown.pt-wb-common-btn").on("keydown.pt-wb-common-btn", async (t) => {
     t.key !== "Enter" && t.key !== " " || (t.preventDefault(), t.stopPropagation(), await ns());
   });
 }
-function L0() {
-  const t = S()("#send_form");
+function D0() {
+  const t = k()("#send_form");
   if (!t.length) return null;
   const n = t.find(".qr--button.menu_button.interactable").first();
   if (n.length) {
@@ -12711,8 +12749,8 @@ function L0() {
   const r = t.find("#qr--bar > .qr--buttons").first();
   return r.length ? r : null;
 }
-function G0() {
-  const e = S(), t = e("#send_form");
+function W0() {
+  const e = k(), t = e("#send_form");
   if (!t.length) return null;
   let n = e(`#${os}`);
   if (!n.length) {
@@ -12726,44 +12764,44 @@ function G0() {
   return r.length ? r : null;
 }
 function bp(e) {
-  const t = S();
+  const t = k();
   if (!(e != null && e.length)) return !1;
   let n = t(`#${cr}`);
-  return n.length || (n = N0()), e.find(`#${cr}`).length || e.prepend(n), j0(n), !0;
+  return n.length || (n = G0()), e.find(`#${cr}`).length || e.prepend(n), R0(n), !0;
 }
-function R0() {
-  const t = S()(`#${os}`);
+function F0() {
+  const t = k()(`#${os}`);
   if (!t.length) return;
   t.find(`#${cr}`).length > 0 || t.remove();
 }
-function Zm() {
-  if (!S()("#send_form").length) return !1;
-  const n = L0();
+function th() {
+  if (!k()("#send_form").length) return !1;
+  const n = D0();
   if (n != null && n.length) {
     const o = bp(n);
-    return o && R0(), o;
+    return o && F0(), o;
   }
-  const r = G0();
+  const r = W0();
   return r != null && r.length ? bp(r) : !1;
 }
-function D0() {
+function U0() {
   var r;
   if (Yr) return;
-  const t = ((r = S()("body")) == null ? void 0 : r[0]) ?? document.body;
+  const t = ((r = k()("body")) == null ? void 0 : r[0]) ?? document.body;
   if (!t) return;
   const n = new MutationObserver(() => {
-    is && Zm();
+    is && th();
   });
   n.observe(t, { childList: !0, subtree: !0 }), Yr = n;
 }
-function W0() {
-  const e = S();
+function H0() {
+  const e = k();
   e(`#${cr}`).off(".pt-wb-common-btn"), e(`#${cr}`).remove(), e(`#${os}`).remove();
 }
-function eh() {
-  is || (is = !0, D0(), Zm());
+function nh() {
+  is || (is = !0, U0(), th());
 }
-function th() {
+function rh() {
   if (is = !1, Yr) {
     try {
       Yr.disconnect();
@@ -12771,16 +12809,16 @@ function th() {
     }
     Yr = null;
   }
-  W0();
+  H0();
 }
-const nh = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
+const oh = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
   __proto__: null,
-  destroyWorldbookCommonEventButton: th,
-  initWorldbookCommonEventButton: eh
-}, Symbol.toStringTag, { value: "Module" })), yp = "世界书常用", F0 = "/pt-wb-common";
+  destroyWorldbookCommonEventButton: rh,
+  initWorldbookCommonEventButton: nh
+}, Symbol.toStringTag, { value: "Module" })), yp = "世界书常用", V0 = "/pt-wb-common";
 let zr = !1, Vn = null, Or = 800, vl = 0;
-const U0 = 16;
-async function rh() {
+const K0 = 16;
+async function ih() {
   const e = globalThis.quickReplyApi;
   if (!e || typeof e.deleteQuickReply != "function" || typeof e.getQrByLabel != "function") return !1;
   const t = typeof e.listSets == "function" ? e.listSets.bind(e) : null, n = t ? t() : [];
@@ -12788,7 +12826,7 @@ async function rh() {
   for (const o of n)
     try {
       const i = e.getQrByLabel(o, yp);
-      if (!i || String((i == null ? void 0 : i.message) ?? "").trim() !== F0) continue;
+      if (!i || String((i == null ? void 0 : i.message) ?? "").trim() !== V0) continue;
       e.deleteQuickReply(o, yp), r = !0;
     } catch {
     }
@@ -12797,16 +12835,16 @@ async function rh() {
 function Sa() {
   Vn && (clearTimeout(Vn), Vn = null), Or = 800, vl = 0;
 }
-function H0() {
+function Y0() {
   if (Vn) return;
   Sa();
   const e = async () => {
     if (zr) return;
-    if (vl += 1, vl > U0) {
+    if (vl += 1, vl > K0) {
       Sa();
       return;
     }
-    if (await rh()) {
+    if (await ih()) {
       Sa();
       return;
     }
@@ -12814,18 +12852,18 @@ function H0() {
   };
   Vn = setTimeout(e, Or);
 }
-async function oh(e) {
+async function sh(e) {
   const t = !!e, n = zr;
-  if (zr = t, await O0({ enabled: () => zr }), !zr) {
-    H0(), await rh(), jf(), v0(), th();
+  if (zr = t, await L0({ enabled: () => zr }), !zr) {
+    Y0(), await ih(), jf(), S0(), rh();
     return;
   }
-  n || (Nf(), w0(), eh());
+  n || (Nf(), $0(), nh());
 }
-const ih = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
+const ah = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
   __proto__: null,
-  setWorldbookCommonFeatureActive: oh
-}, Symbol.toStringTag, { value: "Module" })), sh = "preset-transfer", ka = "main", xl = "preset-transfer:extension-update";
+  setWorldbookCommonFeatureActive: sh
+}, Symbol.toStringTag, { value: "Module" })), lh = "preset-transfer", ka = "main", xl = "preset-transfer:extension-update";
 let Ot = {
   status: "idle",
   checkedAt: 0,
@@ -12834,17 +12872,17 @@ let Ot = {
   changelog: null,
   error: null
 }, Fo = null, Uo = null;
-function V0() {
+function q0() {
   return Ot;
 }
-function K0() {
+function X0() {
   try {
     q().dispatchEvent(new CustomEvent(xl, { detail: Ot }));
   } catch {
   }
 }
-function Pr(e) {
-  Ot = { ...Ot, ...e }, K0();
+function Ar(e) {
+  Ot = { ...Ot, ...e }, X0();
 }
 function dr(e) {
   return typeof e != "string" ? "" : e.trim().replace(/^[vV]/, "").trim();
@@ -12869,7 +12907,7 @@ function $l(e, t) {
   }
   return 0;
 }
-function Y0(e) {
+function J0(e) {
   if (!e || typeof e != "string") return null;
   try {
     const t = new URL(e);
@@ -12880,7 +12918,7 @@ function Y0(e) {
     return null;
   }
 }
-function q0() {
+function Q0() {
   try {
     return new URL("../manifest.json", import.meta.url).toString();
   } catch {
@@ -12890,19 +12928,19 @@ function q0() {
 function vp({ owner: e, repo: t, branch: n, filePath: r }) {
   return `https://raw.githubusercontent.com/${e}/${t}/${n}/${r}`;
 }
-async function ah(e) {
+async function ch(e) {
   const t = await fetch(e, { cache: "no-store" });
   if (!t.ok)
     throw new Error(`HTTP ${t.status}: ${e}`);
   return t.json();
 }
-async function X0(e) {
+async function Z0(e) {
   const t = await fetch(e, { cache: "no-store" });
   if (!t.ok)
     throw new Error(`HTTP ${t.status}: ${e}`);
   return t.text();
 }
-function J0(e) {
+function e$(e) {
   const n = String(e || "").split(/\r?\n/), r = [];
   let o = null;
   for (const i of n) {
@@ -12916,8 +12954,8 @@ function J0(e) {
   return o && r.push(o), r.map((i) => ({ version: i.version, body: i.lines.join(`
 `).trim() }));
 }
-function Q0(e, t, n) {
-  const r = J0(e);
+function t$(e, t, n) {
+  const r = e$(e);
   if (!r.length)
     return {
       mode: "raw",
@@ -12933,24 +12971,24 @@ ${l.body}`.trim()).filter(Boolean).join(`
 ${r[0].body}`.trim()
   };
 }
-async function lh() {
-  const e = q0();
+async function dh() {
+  const e = Q0();
   if (!e) throw new Error("无法定位本地 manifest.json");
-  const t = await ah(e);
+  const t = await ch(e);
   return { url: e, manifest: t };
 }
-async function Z0() {
+async function n$() {
   return Fo || (Fo = (async () => {
-    Pr({ status: "checking", error: null });
+    Ar({ status: "checking", error: null });
     try {
-      const { manifest: e } = await lh(), t = Y0(e.homePage), n = {
-        name: sh,
+      const { manifest: e } = await dh(), t = J0(e.homePage), n = {
+        name: lh,
         version: dr(e.version),
         homePage: e.homePage || "",
         repo: t
       };
       if (!t)
-        return Pr({
+        return Ar({
           status: "error",
           checkedAt: Date.now(),
           local: n,
@@ -12962,13 +13000,13 @@ async function Z0() {
         ...t,
         branch: ka,
         filePath: "manifest.json"
-      }), o = await ah(r), i = {
+      }), o = await ch(r), i = {
         version: dr(o.version),
         manifestUrl: r,
         branch: ka
       };
       if (!($l(i.version, n.version) > 0))
-        return Pr({
+        return Ar({
           status: "up-to-date",
           checkedAt: Date.now(),
           local: n,
@@ -12983,15 +13021,15 @@ async function Z0() {
       });
       let l = "";
       try {
-        l = await X0(a);
+        l = await Z0(a);
       } catch {
         l = "";
       }
       const c = l ? {
         url: a,
-        ...Q0(l, n.version, i.version)
+        ...t$(l, n.version, i.version)
       } : null;
-      return Pr({
+      return Ar({
         status: "update-available",
         checkedAt: Date.now(),
         local: n,
@@ -13000,7 +13038,7 @@ async function Z0() {
         error: null
       }), Ot;
     } catch (e) {
-      return Pr({
+      return Ar({
         status: "error",
         checkedAt: Date.now(),
         error: (e == null ? void 0 : e.message) || String(e)
@@ -13008,7 +13046,7 @@ async function Z0() {
     }
   })(), Fo);
 }
-async function e$() {
+async function r$() {
   async function e() {
     return Uo || (Uo = (async () => {
       const o = await fetch("/csrf-token", { cache: "no-store", credentials: "same-origin" });
@@ -13028,7 +13066,7 @@ async function e$() {
     method: "POST",
     headers: n,
     credentials: "same-origin",
-    body: JSON.stringify({ extensionName: sh, global: !0 })
+    body: JSON.stringify({ extensionName: lh, global: !0 })
   });
   if (!r.ok) {
     const o = await r.text().catch(() => "");
@@ -13048,18 +13086,18 @@ function ss(e) {
   const t = e[Sl];
   t && typeof t == "object" && !Array.isArray(t) && Object.prototype.hasOwnProperty.call(t, kl) && (delete t[kl], Object.keys(t).length === 0 && delete e[Sl]), Object.values(e).forEach(ss);
 }
-function t$(e) {
+function o$(e) {
   const t = me(e);
   return ss(t), t;
 }
-function n$(e) {
+function i$(e) {
   if (typeof e != "string") return 2;
   const t = e.match(/\n([ \t]+)"/);
   if (!t) return 2;
   const n = t[1];
   return n.startsWith("	") ? "	" : n.length;
 }
-function ch(e) {
+function ph(e) {
   if (typeof e != "string" || !e.includes(Sl) || !e.includes(kl)) return null;
   let t;
   try {
@@ -13067,16 +13105,16 @@ function ch(e) {
   } catch {
     return null;
   }
-  return ss(t), JSON.stringify(t, null, n$(e));
+  return ss(t), JSON.stringify(t, null, i$(e));
 }
-function r$(e) {
+function s$(e) {
   if (!e || e.__presetTransferDownloadPatched) return !0;
   if (typeof e.download != "function") return !1;
   const t = e.download;
   return e.download = function(r, o, i) {
     try {
       if ((typeof i == "string" && i.toLowerCase().includes("json") || typeof o == "string" && o.toLowerCase().endsWith(".json")) && typeof r == "string") {
-        const a = ch(r);
+        const a = ph(r);
         typeof a == "string" && (r = a);
       }
     } catch {
@@ -13084,7 +13122,7 @@ function r$(e) {
     return t.call(this, r, o, i);
   }, e.__presetTransferDownloadPatched = !0, !0;
 }
-function o$(e) {
+function a$(e) {
   if (!e || e.__presetTransferBlobPatched) return !0;
   if (typeof e.Blob != "function") return !1;
   const t = e.Blob;
@@ -13092,7 +13130,7 @@ function o$(e) {
     try {
       const i = o == null ? void 0 : o.type, s = typeof i == "string" && i.toLowerCase().includes("json"), a = Array.isArray(r) ? r : [];
       if (s && a.length > 0 && a.every((l) => typeof l == "string")) {
-        const l = a.join(""), c = ch(l);
+        const l = a.join(""), c = ph(l);
         typeof c == "string" && (r = [c]);
       }
     } catch {
@@ -13105,7 +13143,7 @@ function o$(e) {
   }
   return n.prototype = t.prototype, e.Blob = n, e.__presetTransferBlobPatched = !0, !0;
 }
-async function i$(e) {
+async function l$(e) {
   if (!e || e.__presetTransferPromptManagerExportPatched) return !0;
   let t;
   try {
@@ -13121,26 +13159,26 @@ async function i$(e) {
     return e.__presetTransferPromptManagerExportPatched = !0, !0;
   function o(i, s, a = "export") {
     try {
-      return r.call(this, t$(i), s, a);
+      return r.call(this, o$(i), s, a);
     } catch {
       return r.call(this, i, s, a);
     }
   }
   return o.__presetTransferPatched = !0, n.prototype.export = o, e.__presetTransferPromptManagerExportPatched = !0, !0;
 }
-function s$(e = {}) {
+function c$(e = {}) {
   const { retryDelayMs: t = 500, maxAttempts: n = 20 } = e, r = (q == null ? void 0 : q()) ?? window;
   if (r.__presetTransferExportSanitizerInit) return;
   r.__presetTransferExportSanitizerInit = !0;
   let o = 0;
   const i = async () => {
     o += 1;
-    const s = o$(r), a = r$(r), l = await i$(r);
+    const s = a$(r), a = s$(r), l = await l$(r);
     s && a && l || o >= n || setTimeout(i, t);
   };
   i();
 }
-const Mo = ".pt-entry-more-btn", cd = ".pt-entry-more-menu", Nr = ".pt-entry-more-btn", dh = "completion_prompt_manager", _l = "bai-bai-preset-prompt-actions", dd = "pt-baibai-beautify-action";
+const Mo = ".pt-entry-more-btn", cd = ".pt-entry-more-menu", Nr = ".pt-entry-more-btn", uh = "completion_prompt_manager", _l = "bai-bai-preset-prompt-actions", dd = "pt-baibai-beautify-action";
 let as = !1, an = null, di = !1, Kn = !1;
 function zn() {
   return q().document;
@@ -13150,7 +13188,7 @@ function Ls(e, t) {
   (n = E[e]) == null || n.call(E, t);
 }
 function st() {
-  const e = S();
+  const e = k();
   e(cd).remove(), e(Mo).removeClass("is-open");
 }
 function Gs(e) {
@@ -13159,10 +13197,10 @@ function Gs(e) {
 function uo(e) {
   e.stopPropagation();
 }
-function a$(e) {
-  return S()(e).closest(".range-block");
+function d$(e) {
+  return k()(e).closest(".range-block");
 }
-function ph() {
+function fh() {
   var e, t;
   try {
     return ((t = (e = V.API).getLoadedPresetName) == null ? void 0 : t.call(e)) ?? null;
@@ -13170,11 +13208,11 @@ function ph() {
     return null;
   }
 }
-function l$(e) {
+function p$(e) {
   var t, n;
   return Kn && ((t = e == null ? void 0 : e.configuration) == null ? void 0 : t.prefix) === "completion_" && ((n = e == null ? void 0 : e.configuration) == null ? void 0 : n.containerIdentifier) === "completion_prompt_manager";
 }
-function uh(e) {
+function gh(e) {
   return `
     <span
       class="pt-entry-more-btn fa-solid fa-ellipsis fa-xs"
@@ -13186,7 +13224,7 @@ function uh(e) {
     </span>
   `;
 }
-function c$(e, t) {
+function u$(e, t) {
   const n = q(), r = t.getBoundingClientRect(), o = e.getBoundingClientRect(), i = r.right - o.width, s = r.bottom + 6, a = n.innerWidth - o.width - 8, l = n.innerHeight - o.height - 8;
   e.style.left = `${Math.max(8, Math.min(i, a))}px`, e.style.top = `${Math.max(8, Math.min(s, l))}px`;
 }
@@ -13198,12 +13236,12 @@ async function Rs() {
     console.warn("[EntryMoreBtn] Failed to refresh Prompt Manager:", n);
   }
 }
-async function d$(e) {
+async function f$(e) {
   var s;
   const t = K();
   if (!t)
     throw new Error("无法访问当前预设管理器。");
-  const n = ph();
+  const n = fh();
   if (!n)
     throw new Error("无法确定当前激活的预设。");
   const { getPresetDataFromManager: r } = await Promise.resolve().then(() => ho), o = r(t, n), i = (s = o == null ? void 0 : o.prompts) == null ? void 0 : s.find((a) => (a == null ? void 0 : a.identifier) === e);
@@ -13211,19 +13249,19 @@ async function d$(e) {
     throw new Error("找不到选中的条目。");
   await dc(t, n, [i], { refreshDisplay: !1 }), await Rs(), Ls("success", `已复制条目：${i.name ?? e}`);
 }
-async function fh(e) {
+async function mh(e) {
   const t = K();
   if (!t)
     throw new Error("无法访问当前预设管理器。");
   const { openBeautifyModal: n } = await Promise.resolve().then(() => xd);
   await n(e, t);
 }
-async function p$(e) {
+async function g$(e) {
   var d, u;
   const t = K();
   if (!t)
     throw new Error("无法访问当前预设管理器。");
-  const n = ph();
+  const n = fh();
   if (!n)
     throw new Error("无法确定当前激活的预设。");
   const { getPresetDataFromManager: r } = await Promise.resolve().then(() => ho), o = r(t, n), i = (d = o == null ? void 0 : o.prompts) == null ? void 0 : d.find((p) => (p == null ? void 0 : p.identifier) === e);
@@ -13253,13 +13291,13 @@ async function p$(e) {
     }
   } catch {
   }
-  await t.presetManager.savePreset(n, o, { skipUpdate: !0 }), await Pt(t, n, o), await Rs();
+  await t.presetManager.savePreset(n, o, { skipUpdate: !0 }), await At(t, n, o), await Rs();
   try {
     const { scheduleApplyGrouping: p } = await Promise.resolve().then(() => Fs);
     p == null || p(0);
   } catch {
   }
-  if (S()("#preset-transfer-modal").is(":visible"))
+  if (k()("#preset-transfer-modal").is(":visible"))
     try {
       const { loadAndDisplayEntries: p } = await Promise.resolve().then(() => kc);
       p == null || p(t);
@@ -13267,8 +13305,8 @@ async function p$(e) {
     }
   Ls("success", `已彻底删除条目：${s}`);
 }
-function u$(e, t) {
-  const n = S(), r = Y.getVars(), o = n(cd), i = o.length && o.attr("data-pt-identifier") === t && n(e).hasClass("is-open");
+function m$(e, t) {
+  const n = k(), r = Y.getVars(), o = n(cd), i = o.length && o.attr("data-pt-identifier") === t && n(e).hasClass("is-open");
   if (st(), i) return;
   const s = n(`
     <div
@@ -13295,47 +13333,47 @@ function u$(e, t) {
     st();
     try {
       if (c === "duplicate") {
-        await d$(t);
+        await f$(t);
         return;
       }
       if (c === "beautify") {
-        await fh(t);
+        await mh(t);
         return;
       }
       if (c === "delete") {
-        await p$(t);
+        await g$(t);
         return;
       }
     } catch (d) {
       console.error(`[EntryMoreBtn] Failed to run "${c}" action:`, d), Ls("error", `操作失败：${d.message}`);
     }
   });
-  const a = a$(e);
-  (a.length ? a : n(zn().body)).append(s), c$(s[0], e), n(e).addClass("is-open");
+  const a = d$(e);
+  (a.length ? a : n(zn().body)).append(s), u$(s[0], e), n(e).addClass("is-open");
 }
-function gh(e) {
+function hh(e) {
   Gs(e);
   const t = e.currentTarget, n = String(t.getAttribute("data-pt-identifier") ?? "").trim();
-  n && u$(t, n);
+  n && m$(t, n);
 }
-function f$(e) {
-  e.key !== "Enter" && e.key !== " " || (Gs(e), gh(e));
+function h$(e) {
+  e.key !== "Enter" && e.key !== " " || (Gs(e), hh(e));
 }
-function mh(e) {
+function bh(e) {
   Array.from(e.querySelectorAll(Mo)).forEach((t) => {
-    t.addEventListener("pointerdown", uo), t.addEventListener("mousedown", uo), t.addEventListener("click", gh), t.addEventListener("keydown", f$);
+    t.addEventListener("pointerdown", uo), t.addEventListener("mousedown", uo), t.addEventListener("click", hh), t.addEventListener("keydown", h$);
   });
 }
-function g$() {
+function b$() {
   if (as) return;
-  const e = S(), t = zn(), n = q(), r = e(t);
+  const e = k(), t = zn(), n = q(), r = e(t);
   r.off(`mousedown${Nr}`).on(`mousedown${Nr}`, (o) => {
     e(o.target).closest(`${cd}, ${Mo}`).length || st();
   }), r.off(`keydown${Nr}`).on(`keydown${Nr}`, (o) => {
     o.key === "Escape" && st();
   }), n.removeEventListener("resize", st), n.addEventListener("resize", st, { passive: !0 }), as = !0;
 }
-async function m$() {
+async function y$() {
   if (di) return;
   const [{ PromptManager: e, INJECTION_POSITION: t }, { renderTemplateAsync: n }, { escapeHtml: r }] = await Promise.all([
     import("/scripts/PromptManager.js"),
@@ -13349,7 +13387,7 @@ async function m$() {
   }
   const i = o.renderPromptManagerListItems;
   o.renderPromptManagerListItems = async function(...s) {
-    if (!l$(this))
+    if (!p$(this))
       return i.apply(this, s);
     if (!this.serviceSettings.prompts) return;
     st();
@@ -13358,55 +13396,55 @@ async function m$() {
     const { prefix: l } = this.configuration;
     let c = await n("promptManagerListHeader", { prefix: l });
     this.getPromptsForCharacter(this.activeCharacter).forEach((d) => {
-      var R, j, U;
+      var D, j, U;
       if (!d) return;
-      const u = this.getPromptOrderEntry(this.activeCharacter, d.identifier), p = u.enabled ? "" : `${l}prompt_manager_prompt_disabled`, f = `${l}prompt_manager_prompt_draggable`, g = d.marker ? `${l}prompt_manager_marker` : "", h = ((R = this.tokenHandler) == null ? void 0 : R.getCounts()[d.identifier]) ?? 0;
-      let m = "", w = "";
+      const u = this.getPromptOrderEntry(this.activeCharacter, d.identifier), p = u.enabled ? "" : `${l}prompt_manager_prompt_disabled`, f = `${l}prompt_manager_prompt_draggable`, g = d.marker ? `${l}prompt_manager_marker` : "", m = ((D = this.tokenHandler) == null ? void 0 : D.getCounts()[d.identifier]) ?? 0;
+      let b = "", y = "";
       const v = this.serviceSettings.openai_max_context - this.serviceSettings.openai_max_tokens;
       if (this.tokenUsage > v * 0.8 && d.identifier === "chatHistory") {
         const H = this.configuration.warningTokenThreshold, F = this.configuration.dangerTokenThreshold;
-        h <= F ? (m = "fa-solid tooltip fa-triangle-exclamation text_danger", w = "Very little of your chat history is being sent, consider deactivating some other prompts.") : h <= H && (m = "fa-solid tooltip fa-triangle-exclamation text_warning", w = "Only a few messages worth chat history are being sent.");
+        m <= F ? (b = "fa-solid tooltip fa-triangle-exclamation text_danger", y = "Very little of your chat history is being sent, consider deactivating some other prompts.") : m <= H && (b = "fa-solid tooltip fa-triangle-exclamation text_warning", y = "Only a few messages worth chat history are being sent.");
       }
-      const _ = h || "-";
-      let A = "";
-      this.isPromptDeletionAllowed(d) ? A = `
+      const _ = m || "-";
+      let P = "";
+      this.isPromptDeletionAllowed(d) ? P = `
           <span title="Remove" class="prompt-manager-detach-action caution fa-solid fa-chain-broken fa-xs"></span>
-        ` : A = '<span class="fa-solid"></span>';
-      let P = "", C = "";
-      this.isPromptEditAllowed(d) ? (P = `
+        ` : P = '<span class="fa-solid"></span>';
+      let A = "", S = "";
+      this.isPromptEditAllowed(d) ? (A = `
           <span title="Edit" class="prompt-manager-edit-action fa-solid fa-pencil fa-xs"></span>
-        `, C = uh(d.identifier)) : (P = '<span class="fa-solid"></span>', C = '<span class="fa-solid"></span>');
-      let b = "";
-      this.isPromptToggleAllowed(d) ? b = `
+        `, S = gh(d.identifier)) : (A = '<span class="fa-solid"></span>', S = '<span class="fa-solid"></span>');
+      let h = "";
+      this.isPromptToggleAllowed(d) ? h = `
           <span class="prompt-manager-toggle-action ${u.enabled ? "fa-solid fa-toggle-on" : "fa-solid fa-toggle-off"}"></span>
-        ` : b = '<span class="fa-solid"></span>';
-      const x = r(d.name), y = d.marker && d.injection_position !== t.ABSOLUTE, k = !d.marker && d.system_prompt && d.injection_position !== t.ABSOLUTE && !d.forbid_overrides, I = !d.marker && d.system_prompt && d.injection_position !== t.ABSOLUTE && d.forbid_overrides, M = !d.marker && !d.system_prompt && d.injection_position !== t.ABSOLUTE, z = d.injection_position === t.ABSOLUTE, O = Array.isArray(this.overriddenPrompts) && this.overriddenPrompts.includes(d.identifier), W = I ? `${l}prompt_manager_important` : "", B = d.role === "system" && (d.marker || d.system_prompt) ? "" : d.role, T = {
+        ` : h = '<span class="fa-solid"></span>';
+      const w = r(d.name), x = d.marker && d.injection_position !== t.ABSOLUTE, C = !d.marker && d.system_prompt && d.injection_position !== t.ABSOLUTE && !d.forbid_overrides, I = !d.marker && d.system_prompt && d.injection_position !== t.ABSOLUTE && d.forbid_overrides, T = !d.marker && !d.system_prompt && d.injection_position !== t.ABSOLUTE, B = d.injection_position === t.ABSOLUTE, O = Array.isArray(this.overriddenPrompts) && this.overriddenPrompts.includes(d.identifier), W = I ? `${l}prompt_manager_important` : "", z = d.role === "system" && (d.marker || d.system_prompt) ? "" : d.role, M = {
         assistant: { roleIcon: "fa-robot", roleTitle: "Prompt will be sent as Assistant" },
         user: { roleIcon: "fa-user", roleTitle: "Prompt will be sent as User" }
-      }, N = ((j = T[B]) == null ? void 0 : j.roleIcon) || "", L = ((U = T[B]) == null ? void 0 : U.roleTitle) || "";
+      }, N = ((j = M[z]) == null ? void 0 : j.roleIcon) || "", R = ((U = M[z]) == null ? void 0 : U.roleTitle) || "";
       c += `
         <li class="${l}prompt_manager_prompt ${f} ${p} ${g} ${W}" data-pm-identifier="${r(d.identifier)}">
           <span class="drag-handle">☰</span>
-          <span class="${l}prompt_manager_prompt_name" data-pm-name="${x}">
-            ${y ? '<span class="fa-fw fa-solid fa-thumb-tack" title="Marker"></span>' : ""}
-            ${k ? '<span class="fa-fw fa-solid fa-square-poll-horizontal" title="Global Prompt"></span>' : ""}
+          <span class="${l}prompt_manager_prompt_name" data-pm-name="${w}">
+            ${x ? '<span class="fa-fw fa-solid fa-thumb-tack" title="Marker"></span>' : ""}
+            ${C ? '<span class="fa-fw fa-solid fa-square-poll-horizontal" title="Global Prompt"></span>' : ""}
             ${I ? '<span class="fa-fw fa-solid fa-star" title="Important Prompt"></span>' : ""}
-            ${M ? '<span class="fa-fw fa-solid fa-asterisk" title="Preset Prompt"></span>' : ""}
-            ${z ? '<span class="fa-fw fa-solid fa-syringe" title="In-Chat Injection"></span>' : ""}
-            ${this.isPromptInspectionAllowed(d) ? `<a title="${x}" class="prompt-manager-inspect-action">${x}</a>` : `<span title="${x}">${x}</span>`}
-            ${N ? `<span data-role="${r(d.role)}" class="fa-xs fa-solid ${N}" title="${L}"></span>` : ""}
-            ${z ? `<small class="prompt-manager-injection-depth">@ ${r(d.injection_depth.toString())}</small>` : ""}
+            ${T ? '<span class="fa-fw fa-solid fa-asterisk" title="Preset Prompt"></span>' : ""}
+            ${B ? '<span class="fa-fw fa-solid fa-syringe" title="In-Chat Injection"></span>' : ""}
+            ${this.isPromptInspectionAllowed(d) ? `<a title="${w}" class="prompt-manager-inspect-action">${w}</a>` : `<span title="${w}">${w}</span>`}
+            ${N ? `<span data-role="${r(d.role)}" class="fa-xs fa-solid ${N}" title="${R}"></span>` : ""}
+            ${B ? `<small class="prompt-manager-injection-depth">@ ${r(d.injection_depth.toString())}</small>` : ""}
             ${O ? '<small class="fa-solid fa-address-card prompt-manager-overridden" title="Pulled from a character card"></small>' : ""}
           </span>
           <span>
             <span class="prompt_manager_prompt_controls">
-              ${A}
               ${P}
-              ${C}
-              ${b}
+              ${A}
+              ${S}
+              ${h}
             </span>
           </span>
-          <span class="prompt_manager_prompt_tokens" data-pm-tokens="${_}"><span class="${m}" title="${w}"> </span>${_}</span>
+          <span class="prompt_manager_prompt_tokens" data-pm-tokens="${_}"><span class="${b}" title="${y}"> </span>${_}</span>
         </li>
       `;
     }), a.insertAdjacentHTML("beforeend", c), Array.from(a.getElementsByClassName("prompt-manager-detach-action")).forEach((d) => {
@@ -13417,23 +13455,23 @@ async function m$() {
       d.addEventListener("click", this.handleEdit);
     }), Array.from(a.querySelectorAll(".prompt-manager-toggle-action")).forEach((d) => {
       d.addEventListener("click", this.handleToggle);
-    }), mh(a);
+    }), bh(a);
   }, o.__ptEntryMorePatched = !0, di = !0;
 }
-function h$(e) {
+function w$(e) {
   var n, r, o;
   const t = e.closest(".prompt_manager_prompt_controls");
   (n = t == null ? void 0 : t.querySelector(`.${_l}`)) == null || n.classList.remove("bai-bai-preset-prompt-actions-visible"), (r = t == null ? void 0 : t.querySelector(".bai-bai-preset-prompt-actions-hint")) == null || r.classList.remove("bai-bai-preset-prompt-actions-hint-hidden"), (o = t == null ? void 0 : t.closest("li")) == null || o.classList.remove("bai-bai-preset-prompt-actions-open");
 }
-function b$() {
+function v$() {
   const e = zn().createElement("span");
   return e.className = `menu_button bai-bai-preset-prompt-action-button fa-solid fa-wand-magic-sparkles ${dd}`, e.title = "美化正则", e.setAttribute("role", "button"), e.setAttribute("tabindex", "0"), e.addEventListener("pointerdown", uo), e.addEventListener("mousedown", uo), e.addEventListener("click", async (t) => {
     var r;
     Gs(t), t.stopImmediatePropagation();
     const n = (r = e.closest("li[data-pm-identifier]")) == null ? void 0 : r.getAttribute("data-pm-identifier");
-    if (h$(e), !!n)
+    if (w$(e), !!n)
       try {
-        await fh(n);
+        await mh(n);
       } catch (o) {
         console.error('[EntryMoreBtn] Failed to run "beautify" action:', o), Ls("error", `操作失败：${o.message}`);
       }
@@ -13441,19 +13479,19 @@ function b$() {
 }
 function xp() {
   if (!Kn) return;
-  const e = zn().getElementById(dh);
+  const e = zn().getElementById(uh);
   e && (e.querySelectorAll(`.${_l}`).forEach((t) => {
-    t.querySelector(`.${dd}`) || t.appendChild(b$());
+    t.querySelector(`.${dd}`) || t.appendChild(v$());
   }), e.querySelectorAll("li[data-pm-identifier]").forEach((t) => {
     const n = t.querySelector(".prompt_manager_prompt_controls");
     if (!n || n.querySelector(`${Mo}, .${_l}, .bai-bai-preset-prompt-icon-button`)) return;
     const r = n.querySelector(".prompt-manager-edit-action");
-    r && (r.insertAdjacentHTML("afterend", uh(t.getAttribute("data-pm-identifier"))), mh(n));
+    r && (r.insertAdjacentHTML("afterend", gh(t.getAttribute("data-pm-identifier"))), bh(n));
   }));
 }
-function y$() {
+function x$() {
   if (an) return;
-  const e = q(), t = zn().getElementById(dh);
+  const e = q(), t = zn().getElementById(uh);
   if (!t || typeof e.MutationObserver != "function") return;
   let n = !1;
   an = new e.MutationObserver(() => {
@@ -13462,28 +13500,28 @@ function y$() {
     }));
   }), an.observe(t, { childList: !0, subtree: !0 }), xp();
 }
-function w$() {
+function $$() {
   an == null || an.disconnect(), an = null, zn().querySelectorAll(`.${dd}`).forEach((e) => e.remove());
 }
-function hh() {
+function yh() {
   const e = !Kn || !di;
-  Kn = !0, g$(), y$(), m$().then(() => {
+  Kn = !0, b$(), x$(), y$().then(() => {
     if (e && Kn)
       return Rs();
   });
 }
-function bh() {
-  const e = S(), t = zn(), n = q();
-  Kn = !1, w$(), as && (e(t).off(Nr), n.removeEventListener("resize", st), as = !1), st(), e(Mo).remove(), Rs();
+function wh() {
+  const e = k(), t = zn(), n = q();
+  Kn = !1, $$(), as && (e(t).off(Nr), n.removeEventListener("resize", st), as = !1), st(), e(Mo).remove(), Rs();
 }
-const v$ = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
+const S$ = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
   __proto__: null,
   closeEntryMoreMenu: st,
-  destroyNativeEntryMoreBtns: bh,
-  initNativeEntryMoreBtns: hh
+  destroyNativeEntryMoreBtns: wh,
+  initNativeEntryMoreBtns: yh
 }, Symbol.toStringTag, { value: "Module" }));
-function x$(e, t, n) {
-  const r = S();
+function k$(e, t, n) {
+  const r = k();
   if (e.find(".pt-entry-group-toggle-all-btn").length)
     return;
   const o = r(`
@@ -13517,8 +13555,8 @@ function x$(e, t, n) {
   const s = e.find(".pt-entry-group-more-btn, .pt-entry-group-edit-btn").first();
   return s.length ? s.before(o) : e.append(o), i(), o;
 }
-async function $$(e, t) {
-  const n = S();
+async function _$(e, t) {
+  const n = k();
   if (!t || t.length === 0) return;
   const r = [];
   for (const o of t) {
@@ -13527,14 +13565,14 @@ async function $$(e, t) {
     const a = String(i.attr("data-pm-identifier") ?? "").trim();
     a && r.push(a);
   }
-  if (!(r.length > 0 && await S$(e, r)))
+  if (!(r.length > 0 && await C$(e, r)))
     for (const o of t) {
       const s = n(o).find(".prompt-manager-toggle-action");
       if (!s.length) continue;
       (!s.hasClass("disabled") && !s.hasClass("fa-toggle-off")) !== e && s.trigger("click");
     }
 }
-async function S$(e, t) {
+async function C$(e, t) {
   var n, r, o, i;
   if (!Array.isArray(t) || t.length === 0) return !1;
   try {
@@ -13557,7 +13595,7 @@ const at = "pt-entry-group-select-btn", Ds = "pt-entry-grouping-input-dialog";
 let Ce = !1, ke = [], wn = null, Yn = null, Cl = null, qr = null, ot = null, Tt = null, pr = !1, fo = null, wt = null, pi = null, _a = null, Ho = 0;
 const Il = /* @__PURE__ */ new Map();
 let ui = null, fi = null, gi = null, mi = !1, $p = !1, ft = !0, qn = null, jr = null, hi = [], Lr = null;
-function k$(e, t, n) {
+function I$(e, t, n) {
   const r = t.join(""), o = n.map((i) => [
     (i == null ? void 0 : i.id) ?? "",
     (i == null ? void 0 : i.name) ?? "",
@@ -13569,23 +13607,23 @@ function k$(e, t, n) {
   ].join("")).join("");
   return `${e}${r}${o}`;
 }
-function _$(e, t, n) {
+function A$(e, t, n) {
   const r = String((t == null ? void 0 : t.id) ?? "").trim();
   return `${e}-${r || n}`;
 }
-function C$(e) {
+function P$(e) {
   return !!e.find(".pt-entry-group-header, .entry-group-header").length;
 }
-function Pl(e) {
+function Al(e) {
   e.find("li[data-pm-identifier]").removeAttr("data-pt-group-id"), e.find(".pt-entry-group-wrapper, .entry-group-wrapper").contents().unwrap(), e.find(".pt-entry-group-header, .entry-group-header").remove();
 }
-function I$(e) {
+function E$(e) {
   var i, s;
   const t = (e == null ? void 0 : e.originalEvent) ?? e, n = ((i = t == null ? void 0 : t.changedTouches) == null ? void 0 : i[0]) ?? ((s = t == null ? void 0 : t.touches) == null ? void 0 : s[0]) ?? null, r = (n == null ? void 0 : n.clientX) ?? (t == null ? void 0 : t.clientX), o = (n == null ? void 0 : n.clientY) ?? (t == null ? void 0 : t.clientY);
   return !Number.isFinite(r) || !Number.isFinite(o) ? null : { clientX: r, clientY: o };
 }
-function P$(e, t) {
-  const n = S(), r = I$(e);
+function T$(e, t) {
+  const n = k(), r = E$(e);
   if (!r || typeof document.elementsFromPoint != "function") return null;
   const o = document.elementsFromPoint(r.clientX, r.clientY) || [];
   for (const i of o) {
@@ -13620,9 +13658,9 @@ function P$(e, t) {
   }
   return null;
 }
-function A$(e, t = null) {
+function M$(e, t = null) {
   if (!(e != null && e.length)) return { targetGroupId: null, targetIdentifier: null };
-  const n = P$(t, e);
+  const n = T$(t, e);
   if (n) return n;
   const r = e.parent();
   if (r.is(".pt-entry-group-wrapper, .entry-group-wrapper")) {
@@ -13640,7 +13678,7 @@ function A$(e, t = null) {
   return { targetGroupId: null, targetIdentifier: null };
 }
 function bi() {
-  Xr(!1, { silent: !0 }), ft = !1, vh(), kh(), U$(), Sh();
+  Xr(!1, { silent: !0 }), ft = !1, $h(), Ch(), K$(), _h();
   try {
     Tt && (clearTimeout(Tt), Tt = null);
   } catch {
@@ -13651,13 +13689,13 @@ function bi() {
   }
   fo = null, pi = null, pr = !1, mi = !1, ui = null, fi = null, gi = null, Lr = null;
   try {
-    S()(`.${at}`).remove();
+    k()(`.${at}`).remove();
     const t = gt();
-    t != null && t.length && Pl(t);
+    t != null && t.length && Al(t);
   } catch {
   }
 }
-function E$() {
+function B$() {
   ft && (mi || (mi = !0, Promise.resolve().then(() => {
     mi = !1;
     const e = gt();
@@ -13670,7 +13708,7 @@ function Sp(e) {
   const t = e;
   return (n = t.classList) != null && n.contains("pt-entry-group-wrapper") || (r = t.classList) != null && r.contains("pt-entry-group-header") || (o = t.classList) != null && o.contains("entry-group-wrapper") || (i = t.classList) != null && i.contains("entry-group-header") ? !0 : typeof t.querySelector != "function" ? !1 : !!t.querySelector(".pt-entry-group-wrapper,.pt-entry-group-header,.entry-group-wrapper,.entry-group-header");
 }
-async function T$() {
+async function z$() {
   if (!$p) {
     $p = !0;
     try {
@@ -13692,7 +13730,7 @@ async function T$() {
   }
 }
 function gt() {
-  const e = S();
+  const e = k();
   let t = e("#openai_prompt_manager_list");
   return t.length || (t = e('[id$="prompt_manager_list"]').first()), t.length || (t = e('ul[id*="prompt_manager"]').first()), t;
 }
@@ -13706,7 +13744,7 @@ function fr() {
   const e = gt();
   return e.length ? e.find("li[data-pm-identifier]").toArray().map((t) => t.getAttribute("data-pm-identifier")).filter(Boolean) : [];
 }
-function yh(e, t) {
+function vh(e, t) {
   const n = It(e, t), r = /* @__PURE__ */ new Set();
   for (const o of n)
     if (!(o != null && o.unresolved) && !(!Array.isArray(o.memberIdentifiers) || o.memberIdentifiers.length === 0))
@@ -13714,7 +13752,7 @@ function yh(e, t) {
         i && r.add(i);
   return r;
 }
-function M$() {
+function O$() {
   const e = ur();
   if (!e.length) return;
   const t = Y.getVars();
@@ -13726,14 +13764,14 @@ function kp(e) {
   const t = e;
   return t.tagName === "LI" && t.hasAttribute("data-pm-identifier") || (n = t.classList) != null && n.contains("pt-entry-group-wrapper") || (r = t.classList) != null && r.contains("pt-entry-group-header") || (o = t.classList) != null && o.contains("entry-group-wrapper") || (i = t.classList) != null && i.contains("entry-group-header") ? !0 : typeof t.querySelector == "function" && !!t.querySelector("li[data-pm-identifier]");
 }
-function B$(e) {
+function N$(e) {
   var t, n;
   return e.type === "childList" ? Array.from(e.addedNodes).some(kp) || Array.from(e.removedNodes).some(kp) : e.type === "attributes" ? e.attributeName === "data-pm-identifier" && ((t = e.target) == null ? void 0 : t.nodeType) === 1 && ((n = e.target) == null ? void 0 : n.tagName) === "LI" : !1;
 }
 function we(e = 150) {
   if (ft) {
     if (Tt && clearTimeout(Tt), e <= 0) {
-      Tt = null, E$();
+      Tt = null, B$();
       return;
     }
     Tt = setTimeout(() => {
@@ -13742,16 +13780,16 @@ function we(e = 150) {
     }, e);
   }
 }
-function wh() {
+function xh() {
   hi.length && (hi.forEach((e) => clearTimeout(e)), hi = []);
 }
 function _p() {
-  ft && (wh(), we(0), [120, 420, 900, 1800].forEach((e) => {
+  ft && (xh(), we(0), [120, 420, 900, 1800].forEach((e) => {
     hi.push(setTimeout(() => we(0), e));
   }));
 }
-function vh() {
-  wh();
+function $h() {
+  xh();
   try {
     qn && (qn.disconnect(), qn = null);
   } catch {
@@ -13762,9 +13800,9 @@ function vh() {
   }
   jr = null;
 }
-function z$() {
+function j$() {
   var r;
-  vh();
+  $h();
   try {
     const o = ie(), i = o == null ? void 0 : o.eventSource, s = (r = o == null ? void 0 : o.eventTypes) == null ? void 0 : r.SETTINGS_UPDATED;
     if (i != null && i.on && s) {
@@ -13786,8 +13824,8 @@ function z$() {
     ft && (pr || o.some((i) => i.type === "attributes" && (i.attributeName === "style" || i.attributeName === "class")) && n());
   }), qn.observe(e, { attributes: !0, attributeFilter: ["style", "class"] }), qn.observe(t, { attributes: !0, attributeFilter: ["style", "class"] });
 }
-function O$() {
-  S()(document).off("click.pt-entry-grouping-toggle").on("click.pt-entry-grouping-toggle", ".prompt-manager-toggle-action", () => {
+function L$() {
+  k()(document).off("click.pt-entry-grouping-toggle").on("click.pt-entry-grouping-toggle", ".prompt-manager-toggle-action", () => {
     we(0), setTimeout(() => we(0), 200);
   });
 }
@@ -13799,17 +13837,17 @@ function Cp(e) {
   const n = t.id || "";
   return n === "openai_prompt_manager_list" || n.endsWith("prompt_manager_list") || n.includes("prompt_manager") && t.tagName === "UL" ? !0 : typeof t.querySelector != "function" ? !1 : !!t.querySelector('#openai_prompt_manager_list,[id$="prompt_manager_list"],ul[id*="prompt_manager"]');
 }
-function N$(e) {
+function G$(e) {
   return e.type !== "childList" ? !1 : Array.from(e.addedNodes).some(Cp) || Array.from(e.removedNodes).some(Cp);
 }
-function j$() {
+function R$() {
   const e = document.body;
   e && (wt && pi === e || (wt && (wt.disconnect(), wt = null, pi = null), wt = new MutationObserver((t) => {
-    pr || t.some(N$) && (we(0), setTimeout(() => we(0), 150));
+    pr || t.some(G$) && (we(0), setTimeout(() => we(0), 150));
   }), wt.observe(e, { childList: !0, subtree: !0 }), pi = e));
 }
 function yi() {
-  ft = !0, T$(), j$(), z$(), F$(), Ws(), O$(), we(600), we(1800);
+  ft = !0, z$(), R$(), j$(), V$(), Ws(), L$(), we(600), we(1800);
 }
 function Ws() {
   ot && (ot.disconnect(), ot = null, fo = null);
@@ -13819,7 +13857,7 @@ function Ws() {
     return;
   }
   ot = new MutationObserver((t) => {
-    pr || t.some(B$) && (t.some((r) => r.type !== "childList" ? !1 : Array.from(r.removedNodes).some(Sp) || Array.from(r.addedNodes).some(Sp)) ? (we(0), setTimeout(() => we(0), 150)) : we(150));
+    pr || t.some(N$) && (t.some((r) => r.type !== "childList" ? !1 : Array.from(r.removedNodes).some(Sp) || Array.from(r.addedNodes).some(Sp)) ? (we(0), setTimeout(() => we(0), 150)) : we(150));
   }), ot.observe(e[0], {
     childList: !0,
     subtree: !0,
@@ -13840,7 +13878,7 @@ function Ws() {
     var c, d, u, p;
     const r = Lr;
     Lr = null;
-    const o = String(((d = (c = n == null ? void 0 : n.item) == null ? void 0 : c.attr) == null ? void 0 : d.call(c, "data-pm-identifier")) ?? "").trim(), i = String((r == null ? void 0 : r.identifier) ?? o).trim(), s = String((r == null ? void 0 : r.presetName) ?? ((p = (u = V.API).getLoadedPresetName) == null ? void 0 : p.call(u)) ?? "").trim(), a = A$(n == null ? void 0 : n.item, t), l = fr();
+    const o = String(((d = (c = n == null ? void 0 : n.item) == null ? void 0 : c.attr) == null ? void 0 : d.call(c, "data-pm-identifier")) ?? "").trim(), i = String((r == null ? void 0 : r.identifier) ?? o).trim(), s = String((r == null ? void 0 : r.presetName) ?? ((p = (u = V.API).getLoadedPresetName) == null ? void 0 : p.call(u)) ?? "").trim(), a = M$(n == null ? void 0 : n.item, t), l = fr();
     if (!i || !s) {
       we(0);
       return;
@@ -13861,29 +13899,29 @@ function Ws() {
 function gr() {
   var r, o;
   if (!ft) return;
-  const e = S(), t = (o = (r = V.API).getLoadedPresetName) == null ? void 0 : o.call(r);
+  const e = k(), t = (o = (r = V.API).getLoadedPresetName) == null ? void 0 : o.call(r);
   if (!t) return;
   const n = gt();
   if (n.length) {
     pr = !0;
     try {
-      M$(), xh();
-      const i = C$(n), s = n.find("li[data-pm-identifier]").toArray();
+      O$(), Sh();
+      const i = P$(n), s = n.find("li[data-pm-identifier]").toArray();
       if (s.length === 0) {
         yt();
         return;
       }
-      const a = s.map((m) => m.getAttribute("data-pm-identifier")).filter(Boolean);
+      const a = s.map((b) => b.getAttribute("data-pm-identifier")).filter(Boolean);
       if (new Set(a).size !== a.length) {
         console.warn("EntryGrouping: duplicate data-pm-identifier detected; skipping grouping."), yt();
         return;
       }
-      Lu(t, a).then((m) => {
-        m.length > 0 && we(0);
+      Lu(t, a).then((b) => {
+        b.length > 0 && we(0);
       });
-      const c = It(t, a), d = k$(t, a, c);
+      const c = It(t, a), d = I$(t, a, c);
       if (c.length === 0) {
-        i && Pl(n), ui = d, fi = t, gi = n[0], yt();
+        i && Al(n), ui = d, fi = t, gi = n[0], yt();
         return;
       }
       if (i && ui === d && fi === t && gi === n[0]) {
@@ -13891,15 +13929,15 @@ function gr() {
         return;
       }
       n.find(".pt-entry-group-header, .entry-group-header").each(function() {
-        const m = e(this), w = m.data("group-index"), v = String(m.attr("data-pt-group-id") ?? "").trim(), A = m.next(".pt-entry-group-wrapper, .entry-group-wrapper").is(":visible");
-        w !== void 0 && Il.set(`${t}-${v || w}`, A);
-      }), Pl(n);
+        const b = e(this), y = b.data("group-index"), v = String(b.attr("data-pt-group-id") ?? "").trim(), P = b.next(".pt-entry-group-wrapper, .entry-group-wrapper").is(":visible");
+        y !== void 0 && Il.set(`${t}-${v || y}`, P);
+      }), Al(n);
       const u = n.find("li[data-pm-identifier]").toArray();
       if (u.length === 0) {
         yt();
         return;
       }
-      const p = u.map((m) => m.getAttribute("data-pm-identifier")).filter(Boolean);
+      const p = u.map((b) => b.getAttribute("data-pm-identifier")).filter(Boolean);
       if (new Set(p).size !== p.length) {
         console.warn("EntryGrouping: duplicate data-pm-identifier detected; skipping grouping."), yt();
         return;
@@ -13909,20 +13947,20 @@ function gr() {
         yt();
         return;
       }
-      const h = g.map((m, w) => ({ ...m, originalIndex: w })).filter((m) => !m.unresolved && Array.isArray(m.memberIdentifiers) && m.memberIdentifiers.length > 0).map((m) => {
-        const w = new Set(m.memberIdentifiers.map(String)), v = p.filter((A) => w.has(String(A)));
+      const m = g.map((b, y) => ({ ...b, originalIndex: y })).filter((b) => !b.unresolved && Array.isArray(b.memberIdentifiers) && b.memberIdentifiers.length > 0).map((b) => {
+        const y = new Set(b.memberIdentifiers.map(String)), v = p.filter((P) => y.has(String(P)));
         if (v.length === 0) return null;
         const _ = p.indexOf(v[0]);
-        return { ...m, memberIdentifiers: v, anchorIndex: _ };
-      }).filter(Boolean).sort((m, w) => (m.anchorIndex ?? Number.MAX_SAFE_INTEGER) - (w.anchorIndex ?? Number.MAX_SAFE_INTEGER));
-      if (h.length === 0) {
+        return { ...b, memberIdentifiers: v, anchorIndex: _ };
+      }).filter(Boolean).sort((b, y) => (b.anchorIndex ?? Number.MAX_SAFE_INTEGER) - (y.anchorIndex ?? Number.MAX_SAFE_INTEGER));
+      if (m.length === 0) {
         _a !== t && (_a = t, Ho = 0), Ho < 3 && (Ho += 1, setTimeout(() => we(0), 450), setTimeout(() => we(0), 1200)), yt();
         return;
       }
       _a = null, Ho = 0;
-      for (const m of h) {
-        const w = m.memberIdentifiers.map((v) => n.find(`li[data-pm-identifier="${v}"]`).first()[0]).filter(Boolean);
-        w.length !== 0 && L$(w, m, t, m.originalIndex);
+      for (const b of m) {
+        const y = b.memberIdentifiers.map((v) => n.find(`li[data-pm-identifier="${v}"]`).first()[0]).filter(Boolean);
+        y.length !== 0 && D$(y, b, t, b.originalIndex);
       }
       ui = d, fi = t, gi = n[0], yt();
     } finally {
@@ -13932,16 +13970,16 @@ function gr() {
     }
   }
 }
-function L$(e, t, n, r) {
-  const o = S(), i = o(e[0]);
+function D$(e, t, n, r) {
+  const o = k(), i = o(e[0]);
   if (!i.length) return;
-  const s = _$(n, t, r), a = Il.get(s) || !1, l = o(`
+  const s = A$(n, t, r), a = Il.get(s) || !1, l = o(`
     <div class="pt-entry-group-header${a ? " is-expanded" : ""}" data-pt-group-id="${t.id || ""}">
       <span class="pt-entry-group-toggle" aria-hidden="true"></span>
       <span class="pt-entry-group-name"></span>
       <span class="pt-entry-group-count"></span>
       <button type="button" class="menu_button pt-icon-btn pt-entry-group-more-btn" title="更多" aria-label="更多">
-        <span class="pt-entry-group-more-icon" aria-hidden="true">${Tw(14)}</span>
+        <span class="pt-entry-group-more-icon" aria-hidden="true">${Bw(14)}</span>
       </button>
     </div>
   `);
@@ -13965,25 +14003,25 @@ function L$(e, t, n, r) {
     const f = l.next(".pt-entry-group-wrapper"), g = !l.hasClass("is-expanded");
     l.toggleClass("is-expanded", g), f.toggleClass("is-expanded", g), Il.set(s, g);
   }), l.find(".pt-entry-group-more-btn").on("click", (p) => {
-    p.preventDefault(), p.stopPropagation(), G$(l, { presetName: n, groupIndex: r, grouping: t });
+    p.preventDefault(), p.stopPropagation(), W$(l, { presetName: n, groupIndex: r, grouping: t });
   }), u.length) {
     const p = u.find("li[data-pm-identifier]").toArray();
-    p.length > 0 && x$(l, p, async (f, g) => {
-      await $$(f, g);
+    p.length > 0 && k$(l, p, async (f, g) => {
+      await _$(f, g);
     });
   }
 }
 function Vo() {
-  const e = S();
+  const e = k();
   e(".pt-entry-group-more-menu").remove(), e(document).off(".pt-entry-group-more-menu");
 }
-function G$(e, { presetName: t, groupIndex: n, grouping: r }) {
-  const o = S(), i = Y.getVars(), s = e.find(".pt-entry-group-more-btn").first();
+function W$(e, { presetName: t, groupIndex: n, grouping: r }) {
+  const o = k(), i = Y.getVars(), s = e.find(".pt-entry-group-more-btn").first();
   if (!s.length) return;
   const a = o(".pt-entry-group-more-menu");
   if (a.length) {
-    const g = String(a.attr("data-pt-group-id") ?? ""), h = String((r == null ? void 0 : r.id) ?? "");
-    if (Vo(), g && g == h) return;
+    const g = String(a.attr("data-pt-group-id") ?? ""), m = String((r == null ? void 0 : r.id) ?? "");
+    if (Vo(), g && g == m) return;
   }
   const l = s[0].getBoundingClientRect(), c = o(`
     <div class="pt-entry-group-more-menu" data-pt-group-id="${(r == null ? void 0 : r.id) || ""}" style="
@@ -14028,14 +14066,14 @@ function G$(e, { presetName: t, groupIndex: n, grouping: r }) {
     });
   }, 0);
 }
-function R$(e) {
-  const t = S(), n = e != null && e.length ? e : t(document);
+function F$(e) {
+  const t = k(), n = e != null && e.length ? e : t(document);
   let r = n.find('.completion_prompt_manager_footer a.menu_button.fa-chain, [class$="prompt_manager_footer"] a.menu_button.fa-chain').first();
   return r.length || (r = n.find('a.menu_button[data-i18n="[title]Insert prompt"]').first()), r;
 }
-function xh() {
+function Sh() {
   if (!ft) return !1;
-  const e = S(), t = ur(), n = R$(t);
+  const e = k(), t = ur(), n = F$(t);
   if (!n.length) return !1;
   if (n.parent().find(`.${at}`).length)
     return !0;
@@ -14047,11 +14085,11 @@ function xh() {
 function Xr(e, { silent: t = !1 } = {}) {
   var o, i;
   const n = !!e && ft, r = Ce !== n;
-  Ce = n, ke = [], wn = ((i = (o = V.API).getLoadedPresetName) == null ? void 0 : i.call(o)) || null, Ce || S()(`#${Ds}`).remove(), ln(), r && !t && (Ce ? E.info("已进入分组选择模式：请点击条目进行选择，选中两个条目后创建分组") : E.info("已退出分组选择模式"));
+  Ce = n, ke = [], wn = ((i = (o = V.API).getLoadedPresetName) == null ? void 0 : i.call(o)) || null, Ce || k()(`#${Ds}`).remove(), ln(), r && !t && (Ce ? E.info("已进入分组选择模式：请点击条目进行选择，选中两个条目后创建分组") : E.info("已退出分组选择模式"));
 }
 function ln() {
   var d, u;
-  const e = S(), t = gt(), n = ur(), r = (u = (d = V.API).getLoadedPresetName) == null ? void 0 : u.call(d);
+  const e = k(), t = gt(), n = ur(), r = (u = (d = V.API).getLoadedPresetName) == null ? void 0 : u.call(d);
   Ce && r && wn && wn !== r && (ke = [], wn = r);
   const o = e(`.${at}`);
   if (o.toggleClass("is-active", Ce), o.attr("aria-pressed", Ce ? "true" : "false"), o.attr("title", Ce ? "退出分组选择模式" : "创建条目分组"), !t.length) return;
@@ -14062,7 +14100,7 @@ function ln() {
   }
   const i = t.find("li[data-pm-identifier]");
   if (i.removeClass("pt-entry-group-item-selected pt-entry-group-item-in-range pt-entry-group-item-disabled"), !Ce || !r) return;
-  const s = fr(), a = yh(r, s);
+  const s = fr(), a = vh(r, s);
   ke = ke.filter(
     (p) => s.includes(p) && !a.has(p)
   );
@@ -14070,9 +14108,9 @@ function ln() {
   if (ke.length >= 2) {
     const p = s.indexOf(ke[0]), f = s.indexOf(ke[1]);
     if (p !== -1 && f !== -1) {
-      const g = Math.min(p, f), h = Math.max(p, f);
-      for (let m = g; m <= h; m += 1)
-        c.add(s[m]);
+      const g = Math.min(p, f), m = Math.max(p, f);
+      for (let b = g; b <= m; b += 1)
+        c.add(s[b]);
     }
   }
   i.each(function() {
@@ -14086,7 +14124,7 @@ function ln() {
     }
   });
 }
-function $h(e) {
+function kh(e) {
   if (!ft || !Ce) return;
   const t = e.target;
   if (!(t instanceof Element) || t.closest(".pt-entry-group-header, .entry-group-header, .pt-entry-group-more-menu"))
@@ -14094,23 +14132,23 @@ function $h(e) {
   const n = t.closest("li[data-pm-identifier]");
   if (!n) return;
   e.preventDefault(), e.stopPropagation(), typeof e.stopImmediatePropagation == "function" && e.stopImmediatePropagation();
-  const r = S();
-  H$(r(n));
+  const r = k();
+  Y$(r(n));
 }
-function Sh() {
+function _h() {
   if (qr) {
     try {
-      qr.removeEventListener("click", $h, !0);
+      qr.removeEventListener("click", kh, !0);
     } catch {
     }
     qr = null;
   }
 }
-function D$() {
+function U$() {
   const t = gt()[0] || null;
-  qr !== t && (Sh(), t && (t.addEventListener("click", $h, !0), qr = t));
+  qr !== t && (_h(), t && (t.addEventListener("click", kh, !0), qr = t));
 }
-function kh() {
+function Ch() {
   if (Yn) {
     try {
       Yn.disconnect();
@@ -14120,9 +14158,9 @@ function kh() {
   }
   Cl = null;
 }
-function W$() {
-  const e = S(), t = gt(), r = (t.length ? t.closest(".drawer-content") : e("#left-nav-panel"))[0] || null;
-  r && (Yn && Cl === r || (kh(), Yn = new MutationObserver((o) => {
+function H$() {
+  const e = k(), t = gt(), r = (t.length ? t.closest(".drawer-content") : e("#left-nav-panel"))[0] || null;
+  r && (Yn && Cl === r || (Ch(), Yn = new MutationObserver((o) => {
     if (Ce) {
       for (const i of o)
         if (i.type === "attributes" && (i.attributeName === "class" || i.attributeName === "style") && (e(r).hasClass("closedDrawer") || !e(r).is(":visible"))) {
@@ -14135,8 +14173,8 @@ function W$() {
     attributeFilter: ["class", "style"]
   }), Cl = r));
 }
-function F$() {
-  const e = S();
+function V$() {
+  const e = k();
   e(document).off("click.pt-entry-group-select-btn", `.${at}`).on("click.pt-entry-group-select-btn", `.${at}`, (t) => {
     t.preventDefault(), t.stopPropagation(), Xr(!Ce);
   }).off("keydown.pt-entry-group-select-btn", `.${at}`).on("keydown.pt-entry-group-select-btn", `.${at}`, (t) => {
@@ -14145,13 +14183,13 @@ function F$() {
     t.key === "Escape" && Ce && !e(`#${Ds}`).length && Xr(!1);
   });
 }
-function U$() {
-  S()(document).off("click.pt-entry-group-select-btn", `.${at}`).off("keydown.pt-entry-group-select-btn", `.${at}`).off("keydown.pt-entry-grouping-esc");
+function K$() {
+  k()(document).off("click.pt-entry-group-select-btn", `.${at}`).off("keydown.pt-entry-group-select-btn", `.${at}`).off("keydown.pt-entry-grouping-esc");
 }
 function yt() {
-  xh(), D$(), W$(), ln();
+  Sh(), U$(), H$(), ln();
 }
-function H$(e) {
+function Y$(e) {
   var f, g;
   const t = (g = (f = V.API).getLoadedPresetName) == null ? void 0 : g.call(f);
   if (!t) return;
@@ -14163,7 +14201,7 @@ function H$(e) {
     ke.splice(r, 1), ln();
     return;
   }
-  const o = fr(), i = yh(t, o);
+  const o = fr(), i = vh(t, o);
   if (i.has(n)) {
     E.info("该条目已在分组中，不能再次分组");
     return;
@@ -14182,7 +14220,7 @@ function H$(e) {
     return;
   }
   const d = Math.min(l, c), u = Math.max(l, c);
-  if (o.slice(d, u + 1).some((h) => i.has(h))) {
+  if (o.slice(d, u + 1).some((m) => i.has(m))) {
     Gr(), E.error("选择范围包含已分组条目，请重新选择未分组的范围");
     return;
   }
@@ -14192,14 +14230,14 @@ function H$(e) {
     placeholder: "分组名称",
     defaultValue: "分组",
     container: ur(),
-    onConfirm: async (h) => {
-      const m = fr();
+    onConfirm: async (m) => {
+      const b = fr();
       await Fu(
         t,
         s,
         a,
-        h,
-        m
+        m,
+        b
       ), Gr(), gr(), we(200), E.success("分组已创建");
     },
     onCancel: () => {
@@ -14212,85 +14250,85 @@ const Fs = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
   applyGroupingToList: gr,
   destroyEntryGrouping: bi,
   initEntryGrouping: yi
-}, Symbol.toStringTag, { value: "Module" })), mr = "pt_bulk_group_regex", V$ = [
+}, Symbol.toStringTag, { value: "Module" })), mr = "pt_bulk_group_regex", q$ = [
   ["global", "#saved_regex_scripts"],
   ["scoped", "#saved_scoped_scripts"],
   ["preset", "#saved_preset_scripts"]
 ];
-function K$() {
-  return S()("#regex_container .regex_bulk_operations").first();
+function X$() {
+  return k()("#regex_container .regex_bulk_operations").first();
 }
-function _h() {
-  const e = S(), t = K$();
+function Ih() {
+  const e = k(), t = X$();
   if (!t.length) return !1;
   if (e(`#${mr}`).length) return !0;
   const n = Y.getVars(), r = e(
     `<div id="${mr}" class="menu_button menu_button_icon" title="分组" style="color: ${n.textColor};">
-      <span class="pt-icon-wrap" aria-hidden="true">${Ew()}</span>
+      <span class="pt-icon-wrap" aria-hidden="true">${Mw()}</span>
       <small>分组</small>
     </div>`
   ), o = t.find("#bulk_delete_regex").first();
   return o.length ? o.before(r) : t.append(r), !0;
 }
-function Y$() {
-  const e = S();
-  return V$.map(([t, n]) => {
+function J$() {
+  const e = k();
+  return q$.map(([t, n]) => {
     const r = e(n);
     if (!r.length) return { scope: t, ids: [] };
     const o = r.find(".regex_bulk_checkbox:checked").closest(".regex-script-label").toArray().map((i) => String((i == null ? void 0 : i.id) ?? "")).filter(Boolean);
     return { scope: t, ids: o };
   }).filter((t) => t.ids.length > 0);
 }
-function q$() {
-  const e = S(), t = e("#regex_container .regex_bulk_checkbox");
+function Q$() {
+  const e = k(), t = e("#regex_container .regex_bulk_checkbox");
   if (!t.length) return;
   t.prop("checked", !1);
   const n = e("#bulk_select_all_toggle").find("i");
   n.length && (n.toggleClass("fa-check-double", !0), n.toggleClass("fa-minus", !1));
 }
-function X$(e) {
-  const t = S(), n = q(), r = (n == null ? void 0 : n.document) ?? document;
+function Z$(e) {
+  const t = k(), n = q(), r = (n == null ? void 0 : n.document) ?? document;
   t(r).off("click.pt-regex-bulk-group", `#${mr}`).on("click.pt-regex-bulk-group", `#${mr}`, async (o) => {
     o.preventDefault(), o.stopPropagation(), typeof e == "function" && await e(o);
   });
 }
-function J$() {
-  const e = S(), t = q(), n = (t == null ? void 0 : t.document) ?? document;
+function eS() {
+  const e = k(), t = q(), n = (t == null ? void 0 : t.document) ?? document;
   e(n).off("click.pt-regex-bulk-group", `#${mr}`);
 }
-function Q$() {
-  S()(`#${mr}`).remove();
+function tS() {
+  k()(`#${mr}`).remove();
 }
-const Z = "pt-regex-group-header", Z$ = "preset_transfer_regex_group_bundle", eS = "pt-regex-group-", Kt = Object.freeze([
+const Z = "pt-regex-group-header", nS = "preset_transfer_regex_group_bundle", rS = "pt-regex-group-", Kt = Object.freeze([
   { scope: "global", label: "全局正则", selector: "#saved_regex_scripts", scriptType: na.GLOBAL },
   { scope: "scoped", label: "局部正则", selector: "#saved_scoped_scripts", scriptType: na.SCOPED },
   { scope: "preset", label: "预设正则", selector: "#saved_preset_scripts", scriptType: na.PRESET }
 ]);
-let Zt = !1, Xn = null, it = /* @__PURE__ */ new Map(), Mt = null, Ca = !1, Ia = !1, Al = /* @__PURE__ */ new Map(), wi = null, ls = !1, El = !1, Tl = !1;
-function An(e) {
+let Zt = !1, Xn = null, it = /* @__PURE__ */ new Map(), Mt = null, Ca = !1, Ia = !1, Pl = /* @__PURE__ */ new Map(), wi = null, ls = !1, El = !1, Tl = !1;
+function Pn(e) {
   var n;
   const t = String(e ?? "global").trim().toLowerCase();
   return ((n = Kt.find((r) => r.scope === t)) == null ? void 0 : n.scope) ?? "global";
 }
-function Ch(e) {
-  const t = An(e);
+function Ah(e) {
+  const t = Pn(e);
   return Kt.find((n) => n.scope === t) ?? Kt[0];
 }
 function Ze(e = "global") {
-  return S()(Ch(e).selector).first();
+  return k()(Ah(e).selector).first();
 }
-function Ih() {
+function Ph() {
   return Kt.map((e) => ({ ...e, $list: Ze(e.scope) })).filter((e) => e.$list.length);
 }
-function Ph(e) {
-  return Ch(e).scriptType;
+function Eh(e) {
+  return Ah(e).scriptType;
 }
 function pd(e) {
-  return Lb(Ph(e)) || [];
+  return Rb(Eh(e)) || [];
 }
-async function tS(e, t) {
+async function oS(e, t) {
   var n, r;
-  await Gb(t, Ph(e));
+  await Db(t, Eh(e));
   try {
     const o = ie();
     (n = o == null ? void 0 : o.saveSettingsDebounced) == null || n.call(o), ((o == null ? void 0 : o.characterId) !== void 0 || o != null && o.groupId) && ((r = o == null ? void 0 : o.reloadCurrentChat) == null || r.call(o));
@@ -14299,7 +14337,7 @@ async function tS(e, t) {
 }
 async function cs(e, t) {
   const n = pd(e), r = (typeof t == "function" ? await t(n) : n) ?? n, o = Array.isArray(r) ? r : n;
-  return await tS(e, o), o;
+  return await oS(e, o), o;
 }
 function Yt(e) {
   var t;
@@ -14309,8 +14347,8 @@ function Yt(e) {
     return String(e).replace(/[^a-zA-Z0-9_-]/g, "\\$&");
   }
 }
-function Ah() {
-  const e = S();
+function Th() {
+  const e = k();
   e("#pt-regex-grouping-styles").length || e("head").append(`
     <style id="pt-regex-grouping-styles">
       .pt-regex-grouping-root .pt-regex-in-group { box-shadow: inset 3px 0 0 var(--SmartThemeEmColor, var(--pt-accent, #3b82f6)); }
@@ -14384,17 +14422,17 @@ function Ah() {
 function St(e) {
   return e.children(".regex-script-label").toArray().map((t) => t == null ? void 0 : t.id).filter(Boolean);
 }
-function Eh(e) {
-  var t, n, r, o, i, s, a, l, c, d, u, p, f, g, h, m, w, v;
+function Mh(e) {
+  var t, n, r, o, i, s, a, l, c, d, u, p, f, g, m, b, y, v;
   e.find(`.${Z}`).remove(), e.find(".regex-script-label").each(function() {
     this.classList.remove("pt-regex-in-group"), this.removeAttribute("data-pt-group-id"), this.style.removeProperty("display");
-  }), e.removeClass("pt-regex-grouping-root"), (r = (n = (t = e[0]) == null ? void 0 : t.style) == null ? void 0 : n.removeProperty) == null || r.call(n, "--pt-accent"), (s = (i = (o = e[0]) == null ? void 0 : o.style) == null ? void 0 : i.removeProperty) == null || s.call(i, "--pt-danger"), (c = (l = (a = e[0]) == null ? void 0 : a.style) == null ? void 0 : l.removeProperty) == null || c.call(l, "--pt-border"), (p = (u = (d = e[0]) == null ? void 0 : d.style) == null ? void 0 : u.removeProperty) == null || p.call(u, "--pt-section-bg"), (h = (g = (f = e[0]) == null ? void 0 : f.style) == null ? void 0 : g.removeProperty) == null || h.call(g, "--pt-bg"), (v = (w = (m = e[0]) == null ? void 0 : m.style) == null ? void 0 : w.removeProperty) == null || v.call(w, "--pt-text");
+  }), e.removeClass("pt-regex-grouping-root"), (r = (n = (t = e[0]) == null ? void 0 : t.style) == null ? void 0 : n.removeProperty) == null || r.call(n, "--pt-accent"), (s = (i = (o = e[0]) == null ? void 0 : o.style) == null ? void 0 : i.removeProperty) == null || s.call(i, "--pt-danger"), (c = (l = (a = e[0]) == null ? void 0 : a.style) == null ? void 0 : l.removeProperty) == null || c.call(l, "--pt-border"), (p = (u = (d = e[0]) == null ? void 0 : d.style) == null ? void 0 : u.removeProperty) == null || p.call(u, "--pt-section-bg"), (m = (g = (f = e[0]) == null ? void 0 : f.style) == null ? void 0 : g.removeProperty) == null || m.call(g, "--pt-bg"), (v = (y = (b = e[0]) == null ? void 0 : b.style) == null ? void 0 : y.removeProperty) == null || v.call(y, "--pt-text");
 }
 function Ml(e) {
   const t = Y.getVars();
   e.addClass("pt-regex-grouping-root"), e[0].style.setProperty("--pt-accent", t.accentColor), e[0].style.setProperty("--pt-danger", t.dangerColor), e[0].style.setProperty("--pt-border", t.borderColor), e[0].style.setProperty("--pt-section-bg", t.sectionBg), e[0].style.setProperty("--pt-bg", t.bgColor), e[0].style.setProperty("--pt-text", t.textColor);
 }
-function nS(e, t, n, r, { anyDisabled: o = !1 } = {}) {
+function iS(e, t, n, r, { anyDisabled: o = !1 } = {}) {
   const i = (e == null ? void 0 : e.name) || "分组", s = n ? "fa-chevron-right" : "fa-chevron-down", a = o ? "checked" : "";
   return $(`
     <div class="${Z} flex-container flexnowrap" data-pt-group-id="${te(e.id)}" data-pt-group-scope="${te(r)}" style="
@@ -14421,7 +14459,7 @@ function nS(e, t, n, r, { anyDisabled: o = !1 } = {}) {
     </div>
   `);
 }
-function rS(e, t) {
+function sS(e, t) {
   const n = Array.isArray(e) ? e.join("") : "", r = Array.isArray(t) ? t.map((o) => [
     (o == null ? void 0 : o.id) ?? "",
     (o == null ? void 0 : o.name) ?? "",
@@ -14433,7 +14471,7 @@ function rS(e, t) {
 }
 function Us(e = null) {
   var n;
-  const t = e == null ? Array.from(it.entries()) : [[An(e), it.get(An(e))]];
+  const t = e == null ? Array.from(it.entries()) : [[Pn(e), it.get(Pn(e))]];
   for (const [, r] of t)
     try {
       (n = r == null ? void 0 : r.disconnect) == null || n.call(r);
@@ -14441,7 +14479,7 @@ function Us(e = null) {
     }
 }
 function Hs(e = null) {
-  const t = e == null ? Ih() : [{ scope: An(e), $list: Ze(e) }];
+  const t = e == null ? Ph() : [{ scope: Pn(e), $list: Ze(e) }];
   for (const n of t) {
     const r = it.get(n.scope);
     if (!(!r || !n.$list.length))
@@ -14473,7 +14511,7 @@ function Ip() {
     return "";
   }
 }
-function oS() {
+function aS() {
   const e = q(), n = (e && e !== window ? e.MutationObserver : null) || window.MutationObserver;
   if (typeof n != "function" || Mt) return;
   const r = e.document;
@@ -14484,8 +14522,8 @@ function oS() {
         const o = Ip();
         if (!(!o || o === wi)) {
           wi = o;
-          for (const { $list: i } of Ih())
-            Ah(), Ml(i);
+          for (const { $list: i } of Ph())
+            Th(), Ml(i);
         }
       }, 120)
     );
@@ -14503,7 +14541,7 @@ function oS() {
     }
   }
 }
-function iS() {
+function lS() {
   if (Mt) {
     try {
       Mt.disconnect();
@@ -14512,7 +14550,7 @@ function iS() {
     Mt = null, wi = null;
   }
 }
-function sS(e, t) {
+function cS(e, t) {
   const n = Wt(t, { scope: e }), r = /* @__PURE__ */ new Map(), o = /* @__PURE__ */ new Map();
   for (const i of n) {
     if (i != null && i.unresolved) continue;
@@ -14526,33 +14564,33 @@ function sS(e, t) {
   }
   return { membersByGroupId: r, idToGroupId: o };
 }
-function aS(e) {
-  const t = S(), n = e != null && e.length ? e : t();
+function dS(e) {
+  const t = k(), n = e != null && e.length ? e : t();
   if (!n.length) return { prevGroupId: null, nextGroupId: null };
   const r = n.prevAll(`.${Z}, .regex-script-label`).first(), o = n.nextAll(`.${Z}, .regex-script-label`).first(), i = r.length ? r.hasClass(Z) ? String(r.data("pt-group-id") ?? r.attr("data-pt-group-id") ?? "") || null : String(r.attr("data-pt-group-id") ?? "") || null : null, s = !o.length || o.hasClass(Z) ? null : String(o.attr("data-pt-group-id") ?? "") || null;
   return { prevGroupId: i, nextGroupId: s };
 }
-function lS(e, t, n) {
+function pS(e, t, n) {
   const r = String(n ?? "");
   if (!r) return;
   const o = t != null && t.length ? t : Ze(e);
   if (!o.length) return;
-  const i = St(o), { membersByGroupId: s, idToGroupId: a } = sS(e, i), l = a.get(r) ?? null, c = o.children(`#${Yt(r)}`).first();
+  const i = St(o), { membersByGroupId: s, idToGroupId: a } = cS(e, i), l = a.get(r) ?? null, c = o.children(`#${Yt(r)}`).first();
   if (!c.length) return;
-  const { prevGroupId: d, nextGroupId: u } = aS(c), p = d && u ? d === u ? d : null : d || u || null;
+  const { prevGroupId: d, nextGroupId: u } = dS(c), p = d && u ? d === u ? d : null : d || u || null;
   if (p === l) return;
   const f = [];
   if (l) {
     const g = new Set(s.get(l) ?? []);
-    g.delete(r), f.push({ id: l, memberIds: i.filter((h) => g.has(String(h))) });
+    g.delete(r), f.push({ id: l, memberIds: i.filter((m) => g.has(String(m))) });
   }
   if (p) {
     const g = new Set(s.get(p) ?? []);
-    g.add(r), f.push({ id: p, memberIds: i.filter((h) => g.has(String(h))) });
+    g.add(r), f.push({ id: p, memberIds: i.filter((m) => g.has(String(m))) });
   }
-  f.length !== 0 && qx(f);
+  f.length !== 0 && Qx(f);
 }
-function cS(e, t) {
+function uS(e, t) {
   try {
     if (!(t != null && t.length) || typeof t.sortable != "function") return;
     t.sortable("option", "handle", ".regex-script-label, .drag-handle"), t.sortable("option", "items", "> :visible");
@@ -14567,58 +14605,58 @@ function cS(e, t) {
         var c, d, u, p, f;
         ls = !0, El = !1, Us();
         try {
-          const g = S(), h = l == null ? void 0 : l.item, m = (c = h == null ? void 0 : h.get) == null ? void 0 : c.call(h, 0);
-          if ((u = (d = m == null ? void 0 : m.classList) == null ? void 0 : d.contains) != null && u.call(d, Z)) {
-            const w = String(h.data("pt-group-id") ?? ""), v = St(t), A = Bl(e, w, v).map((b) => t.children(`#${Yt(b)}`).first()[0]).filter(Boolean), P = g(A);
-            h.data("__ptGroupDragMembers", P);
+          const g = k(), m = l == null ? void 0 : l.item, b = (c = m == null ? void 0 : m.get) == null ? void 0 : c.call(m, 0);
+          if ((u = (d = b == null ? void 0 : b.classList) == null ? void 0 : d.contains) != null && u.call(d, Z)) {
+            const y = String(m.data("pt-group-id") ?? ""), v = St(t), P = Bl(e, y, v).map((h) => t.children(`#${Yt(h)}`).first()[0]).filter(Boolean), A = g(P);
+            m.data("__ptGroupDragMembers", A);
             try {
-              const b = /* @__PURE__ */ Object.create(null);
+              const h = /* @__PURE__ */ Object.create(null);
               t.children(".regex-script-label[data-pt-group-id]").each(function() {
                 if (this.style.display !== "none") return;
-                const y = String(g(this).data("pt-group-id") ?? "");
-                !y || y === w || (b[y] || (b[y] = [])).push(this);
+                const x = String(g(this).data("pt-group-id") ?? "");
+                !x || x === y || (h[x] || (h[x] = [])).push(this);
               });
-              const x = Object.keys(b);
-              if (x.length) {
-                for (const y of x) {
-                  const k = g(b[y]);
-                  k.detach(), b[y] = k;
+              const w = Object.keys(h);
+              if (w.length) {
+                for (const x of w) {
+                  const C = g(h[x]);
+                  C.detach(), h[x] = C;
                 }
-                h.data("__ptDetachedCollapsedMembers", b);
+                m.data("__ptDetachedCollapsedMembers", h);
               }
             } catch {
             }
-            let C = 0;
+            let S = 0;
             try {
-              const b = q(), x = b && b !== window ? b : window, y = m.getBoundingClientRect(), k = x.getComputedStyle(m), I = parseFloat(k.marginTop) || 0, M = parseFloat(k.marginBottom) || 0;
-              C = y.height + I + M;
-              const z = A.filter((O) => {
+              const h = q(), w = h && h !== window ? h : window, x = b.getBoundingClientRect(), C = w.getComputedStyle(b), I = parseFloat(C.marginTop) || 0, T = parseFloat(C.marginBottom) || 0;
+              S = x.height + I + T;
+              const B = P.filter((O) => {
                 try {
                   const W = O.getBoundingClientRect();
-                  return W.width || W.height ? x.getComputedStyle(O).display !== "none" : !1;
+                  return W.width || W.height ? w.getComputedStyle(O).display !== "none" : !1;
                 } catch {
                   return !1;
                 }
               });
-              if (z.length > 0) {
-                const O = z[z.length - 1], W = O.getBoundingClientRect(), B = x.getComputedStyle(O), T = parseFloat(B.marginBottom) || 0;
-                C = W.bottom - y.top + I + T;
+              if (B.length > 0) {
+                const O = B[B.length - 1], W = O.getBoundingClientRect(), z = w.getComputedStyle(O), M = parseFloat(z.marginBottom) || 0;
+                S = W.bottom - x.top + I + M;
               }
             } catch {
-              const b = typeof h.outerHeight == "function" ? h.outerHeight(!0) : m.getBoundingClientRect().height, x = A.reduce((y, k) => {
+              const h = typeof m.outerHeight == "function" ? m.outerHeight(!0) : b.getBoundingClientRect().height, w = P.reduce((x, C) => {
                 var I;
                 try {
-                  const M = typeof g(k).outerHeight == "function" ? g(k).outerHeight(!0) : 0;
-                  return y + Number(M ?? ((I = k == null ? void 0 : k.getBoundingClientRect) == null ? void 0 : I.call(k).height) ?? 0);
+                  const T = typeof g(C).outerHeight == "function" ? g(C).outerHeight(!0) : 0;
+                  return x + Number(T ?? ((I = C == null ? void 0 : C.getBoundingClientRect) == null ? void 0 : I.call(C).height) ?? 0);
                 } catch {
-                  return y;
+                  return x;
                 }
               }, 0);
-              C = Math.max(0, Number(b ?? 0) + Number(x ?? 0));
+              S = Math.max(0, Number(h ?? 0) + Number(w ?? 0));
             }
-            P.detach();
+            A.detach();
             try {
-              (f = (p = l == null ? void 0 : l.placeholder) == null ? void 0 : p.height) == null || f.call(p, Math.max(0, Number(C ?? 0)));
+              (f = (p = l == null ? void 0 : l.placeholder) == null ? void 0 : p.height) == null || f.call(p, Math.max(0, Number(S ?? 0)));
             } catch {
             }
           }
@@ -14632,41 +14670,41 @@ function cS(e, t) {
     const i = t.sortable("option", "stop");
     if (!(i != null && i.__ptRegexGroupingStopWrapped)) {
       const s = function(a, l) {
-        var d, u, p, f, g, h, m;
+        var d, u, p, f, g, m, b;
         const c = () => {
           ls = !1, Hs(), El = !1, Ee();
         };
         try {
-          const w = S(), v = l == null ? void 0 : l.item, _ = (d = v == null ? void 0 : v.get) == null ? void 0 : d.call(v, 0);
+          const y = k(), v = l == null ? void 0 : l.item, _ = (d = v == null ? void 0 : v.get) == null ? void 0 : d.call(v, 0);
           if ((p = (u = _ == null ? void 0 : _.classList) == null ? void 0 : u.contains) != null && p.call(u, Z)) {
             try {
-              const P = v.data("__ptDetachedCollapsedMembers");
-              if (P && typeof P == "object") {
+              const A = v.data("__ptDetachedCollapsedMembers");
+              if (A && typeof A == "object") {
                 t.children(`.${Z}`).each(function() {
-                  const C = String(w(this).data("pt-group-id") ?? ""), b = P[C];
-                  b != null && b.length && (w(this).after(b), delete P[C]);
+                  const S = String(y(this).data("pt-group-id") ?? ""), h = A[S];
+                  h != null && h.length && (y(this).after(h), delete A[S]);
                 });
-                for (const C in P) {
-                  const b = P[C];
-                  b != null && b.length && t.append(b);
+                for (const S in A) {
+                  const h = A[S];
+                  h != null && h.length && t.append(h);
                 }
               }
               (f = v == null ? void 0 : v.removeData) == null || f.call(v, "__ptDetachedCollapsedMembers");
             } catch {
             }
-            const A = v.data("__ptGroupDragMembers");
-            A != null && A.length && v.after(A), (g = v == null ? void 0 : v.removeData) == null || g.call(v, "__ptGroupDragMembers");
-          } else if ((m = (h = _ == null ? void 0 : _.classList) == null ? void 0 : h.contains) != null && m.call(h, "regex-script-label")) {
-            const A = String(v.attr("id") ?? "");
-            lS(e, t, A);
+            const P = v.data("__ptGroupDragMembers");
+            P != null && P.length && v.after(P), (g = v == null ? void 0 : v.removeData) == null || g.call(v, "__ptGroupDragMembers");
+          } else if ((b = (m = _ == null ? void 0 : _.classList) == null ? void 0 : m.contains) != null && b.call(m, "regex-script-label")) {
+            const P = String(v.attr("id") ?? "");
+            pS(e, t, P);
           }
         } catch {
         }
         if (typeof i == "function")
           try {
-            const w = i.call(this, a, l);
-            if (w && typeof w.finally == "function")
-              return w.finally(c), w;
+            const y = i.call(this, a, l);
+            if (y && typeof y.finally == "function")
+              return y.finally(c), y;
           } catch {
           }
         c();
@@ -14676,29 +14714,29 @@ function cS(e, t) {
   } catch {
   }
 }
-function dS(e) {
+function fS(e) {
   if (!Zt || ls) return;
-  const t = An(e), n = Ze(t);
+  const t = Pn(e), n = Ze(t);
   if (!n.length) return;
-  const r = St(n), o = Wt(r, { scope: t }), i = rS(r, o);
-  Ah(), Ml(n), cS(t, n);
+  const r = St(n), o = Wt(r, { scope: t }), i = sS(r, o);
+  Th(), Ml(n), uS(t, n);
   const s = o.filter((l) => !l.unresolved && Array.isArray(l.memberIds) && l.memberIds.length > 0).length, a = n.children(`.${Z}`).length;
-  if (i === Al.get(t) && (s === 0 || a >= s)) {
-    pS(t, n, o);
+  if (i === Pl.get(t) && (s === 0 || a >= s)) {
+    gS(t, n, o);
     return;
   }
   Us(t);
   try {
-    Eh(n), Ml(n);
+    Mh(n), Ml(n);
     const l = o.filter((c) => !c.unresolved && Array.isArray(c.memberIds) && c.memberIds.length > 0).sort((c, d) => (c.anchorIndex ?? 1e9) - (d.anchorIndex ?? 1e9));
     for (const c of l) {
       const d = c.memberIds.map(String).filter(Boolean), u = d[0], p = n.children(`#${Yt(u)}`).first();
       if (!p.length) continue;
-      const f = !!c.collapsed, g = nS(c, String(d.length), f, t);
+      const f = !!c.collapsed, g = iS(c, String(d.length), f, t);
       p.before(g);
-      let h = 0, m = !1;
-      for (const w of d) {
-        const v = n.children(`#${Yt(w)}`).first();
+      let m = 0, b = !1;
+      for (const y of d) {
+        const v = n.children(`#${Yt(y)}`).first();
         if (!v.length) continue;
         v.attr("data-pt-group-id", c.id), v.addClass("pt-regex-in-group");
         let _ = !1;
@@ -14706,20 +14744,20 @@ function dS(e) {
           _ = !!v.find("input.disable_regex").first().prop("checked");
         } catch {
         }
-        _ || (h += 1), !m && _ && (m = !0, g.find(".pt-regex-group-disable").prop("checked", !0)), f && (v[0].style.display = "none");
+        _ || (m += 1), !b && _ && (b = !0, g.find(".pt-regex-group-disable").prop("checked", !0)), f && (v[0].style.display = "none");
       }
       try {
-        g.find(".pt-regex-group-count").text(`(${h}/${d.length})`);
+        g.find(".pt-regex-group-count").text(`(${m}/${d.length})`);
       } catch {
       }
     }
-    Al.set(t, i);
+    Pl.set(t, i);
   } finally {
     Hs(t);
   }
 }
-function pS(e, t, n) {
-  const r = S(), o = t != null && t.length ? t : Ze(e);
+function gS(e, t, n) {
+  const r = k(), o = t != null && t.length ? t : Ze(e);
   if (!o.length) return;
   const i = /* @__PURE__ */ new Map();
   if (o.children(`.${Z}`).each(function() {
@@ -14738,12 +14776,12 @@ function pS(e, t, n) {
     for (const f of d) {
       const g = o.children(`#${Yt(f)}`).first();
       if (!g.length) continue;
-      let h = !1;
+      let m = !1;
       try {
-        h = !!g.find("input.disable_regex").first().prop("checked");
+        m = !!g.find("input.disable_regex").first().prop("checked");
       } catch {
       }
-      h ? p = !0 : u += 1;
+      m ? p = !0 : u += 1;
     }
     try {
       c.find(".pt-regex-group-count").text(`(${u}/${d.length})`);
@@ -14762,27 +14800,27 @@ function Ee() {
       return;
     }
     Ca || (Ca = !0, Promise.resolve().then(() => {
-      Ca = !1, Th(), Bh();
+      Ca = !1, Bh(), Oh();
     }));
   }
 }
-function Th() {
+function Bh() {
   if (Zt && !Ia) {
     Ia = !0;
     try {
       for (const e of Kt)
-        dS(e.scope);
+        fS(e.scope);
     } finally {
       Ia = !1;
     }
   }
 }
-function Mh(e, t, n) {
+function zh(e, t, n) {
   var o;
   const r = (o = globalThis.prompt) == null ? void 0 : o.call(globalThis, e, String(t ?? ""));
   r != null && n(String(r));
 }
-function uS(e, t, n, r = {}) {
+function mS(e, t, n, r = {}) {
   var i;
   const o = ((i = globalThis.confirm) == null ? void 0 : i.call(globalThis, `${e}
 
@@ -14795,12 +14833,12 @@ function Bl(e, t, n) {
   const i = Wt(n, { scope: e }).find((s) => (s == null ? void 0 : s.id) === r && !(s != null && s.unresolved));
   return i ? Array.isArray(i.memberIds) && i.memberIds.length ? i.memberIds.map(String).filter(Boolean) : [] : [];
 }
-function fS() {
+function hS() {
   var n;
   const e = q(), t = (e == null ? void 0 : e.document) ?? document;
   return ((n = t == null ? void 0 : t.querySelector) == null ? void 0 : n.call(t, "#import_regex_file")) ?? null;
 }
-function gS(e) {
+function bS(e) {
   return new Promise((t, n) => {
     try {
       const r = new FileReader();
@@ -14813,7 +14851,7 @@ function gS(e) {
     }
   });
 }
-function mS() {
+function yS() {
   var e;
   try {
     if ((e = globalThis.crypto) != null && e.randomUUID) return globalThis.crypto.randomUUID();
@@ -14824,23 +14862,23 @@ function mS() {
     return (t === "x" ? n : n & 3 | 8).toString(16);
   });
 }
-async function hS(e) {
-  var p, f, g, h, m, w;
+async function wS(e) {
+  var p, f, g, m, b, y;
   if (!String((e == null ? void 0 : e.name) ?? "")) return !1;
   let n = null;
   try {
-    n = JSON.parse(await gS(e));
+    n = JSON.parse(await bS(e));
   } catch (v) {
     return console.warn("[RegexGrouping] invalid JSON:", v), E.error("正则组文件解析失败（JSON 无效）"), !1;
   }
-  if (!n || typeof n != "object" || n.type !== Z$)
+  if (!n || typeof n != "object" || n.type !== nS)
     return E.error("不是有效的 Preset Transfer 正则组文件"), !1;
   const r = Array.isArray(n.regexes) ? n.regexes : [];
   if (r.length === 0)
     return E.warning("正则组文件为空"), !1;
-  const o = An(((p = n == null ? void 0 : n.group) == null ? void 0 : p.scope) ?? ((f = n == null ? void 0 : n.metadata) == null ? void 0 : f.groupScope) ?? "global"), s = String(((g = n == null ? void 0 : n.group) == null ? void 0 : g.name) ?? ((h = n == null ? void 0 : n.metadata) == null ? void 0 : h.groupName) ?? "分组").trim() || "分组", a = !!((m = n == null ? void 0 : n.group) != null && m.collapsed), l = Array.isArray((w = n == null ? void 0 : n.grouping) == null ? void 0 : w.memberIds) ? n.grouping.memberIds.map(String).filter(Boolean) : r.map((v) => String((v == null ? void 0 : v.id) ?? "")).filter(Boolean), c = /* @__PURE__ */ new Map(), d = r.map((v) => {
-    const _ = String((v == null ? void 0 : v.id) ?? ""), A = mS();
-    return _ && c.set(_, A), { ...v, id: A };
+  const o = Pn(((p = n == null ? void 0 : n.group) == null ? void 0 : p.scope) ?? ((f = n == null ? void 0 : n.metadata) == null ? void 0 : f.groupScope) ?? "global"), s = String(((g = n == null ? void 0 : n.group) == null ? void 0 : g.name) ?? ((m = n == null ? void 0 : n.metadata) == null ? void 0 : m.groupName) ?? "分组").trim() || "分组", a = !!((b = n == null ? void 0 : n.group) != null && b.collapsed), l = Array.isArray((y = n == null ? void 0 : n.grouping) == null ? void 0 : y.memberIds) ? n.grouping.memberIds.map(String).filter(Boolean) : r.map((v) => String((v == null ? void 0 : v.id) ?? "")).filter(Boolean), c = /* @__PURE__ */ new Map(), d = r.map((v) => {
+    const _ = String((v == null ? void 0 : v.id) ?? ""), P = yS();
+    return _ && c.set(_, P), { ...v, id: P };
   });
   try {
     await cs(o, (v) => [...Array.isArray(v) ? v : [], ...d]);
@@ -14848,19 +14886,19 @@ async function hS(e) {
     return console.warn("[RegexGrouping] import regexes failed:", v), E.error("导入正则失败"), !1;
   }
   const u = l.length > 0 ? l.map((v) => c.get(String(v)) || "").filter(Boolean) : d.map((v) => String((v == null ? void 0 : v.id) ?? "")).filter(Boolean);
-  return u.length > 0 && !await km(u, s, { collapsed: a, scope: o }) ? (E.warning("正则已导入，但创建分组失败（可能与已有分组冲突）"), !0) : (Ee(), E.success("正则组已导入"), !0);
+  return u.length > 0 && !await Cm(u, s, { collapsed: a, scope: o }) ? (E.warning("正则已导入，但创建分组失败（可能与已有分组冲突）"), !0) : (Ee(), E.success("正则组已导入"), !0);
 }
-function Bh() {
-  const e = fS();
+function Oh() {
+  const e = hS();
   !e || e.__ptRegexGroupImportBound || (e.__ptRegexGroupImportBound = !0, e.addEventListener(
     "change",
     (t) => {
       const n = Array.from(e.files || []);
       n.length === 0 || !n.every(
-        (o) => String((o == null ? void 0 : o.name) ?? "").toLowerCase().startsWith(eS)
+        (o) => String((o == null ? void 0 : o.name) ?? "").toLowerCase().startsWith(rS)
       ) || (t.preventDefault(), t.stopImmediatePropagation(), t.stopPropagation(), (async () => {
         for (const o of n)
-          await hS(o);
+          await wS(o);
         try {
           e.value = "";
         } catch {
@@ -14870,11 +14908,11 @@ function Bh() {
     !0
   ));
 }
-function bS(e, t) {
+function vS(e, t) {
   const n = e.map((r) => t.indexOf(String(r))).filter((r) => r >= 0).sort((r, o) => r - o);
   return n.length !== e.length ? null : n.length <= 1 ? !0 : n[n.length - 1] - n[0] + 1 === n.length;
 }
-function yS(e, t) {
+function xS(e, t) {
   const n = Ze(e);
   if (!(!n.length || !Array.isArray(t) || t.length === 0)) {
     Us(e);
@@ -14886,7 +14924,7 @@ function yS(e, t) {
     }
   }
 }
-async function wS(e, t) {
+async function $S(e, t) {
   const n = new Set(t.map(String));
   if (n.size === 0) return;
   const r = [];
@@ -14902,10 +14940,10 @@ async function wS(e, t) {
     if (s.length === 0) return i;
     const c = l < 0 ? 0 : Math.min(l, a.length), d = [...a.slice(0, c), ...s, ...a.slice(c)];
     return r.push(...d.map((u) => String((u == null ? void 0 : u.id) ?? "")).filter(Boolean)), d;
-  }), r.length > 0 && yS(e, r);
+  }), r.length > 0 && xS(e, r);
 }
-async function vS() {
-  const e = Y$();
+async function SS() {
+  const e = J$();
   if (e.length === 0) {
     E.warning("请先在 Bulk Edit 中勾选要分组的正则");
     return;
@@ -14916,18 +14954,18 @@ async function vS() {
   }
   const { scope: t, ids: n } = e[0], r = Ze(t);
   if (!r.length) return;
-  const o = St(r), i = Yx(o, { scope: t });
+  const o = St(r), i = Jx(o, { scope: t });
   if (n.some((a) => i.has(String(a)))) {
     E.warning("选中的正则包含已分组项，请先取消分组后再创建新分组");
     return;
   }
-  Mh("创建分组", "分组", async (a) => {
+  zh("创建分组", "分组", async (a) => {
     const l = String(a ?? "").trim();
     if (!l) {
       E.warning("分组名称不能为空");
       return;
     }
-    const c = async () => await km(n, l, { collapsed: !0, scope: t }) ? (E.success("分组已创建"), Ee(), q$(), !0) : (E.error("创建分组失败：所选正则可能与已有分组冲突"), !1), d = bS(n, o);
+    const c = async () => await Cm(n, l, { collapsed: !0, scope: t }) ? (E.success("分组已创建"), Ee(), Q$(), !0) : (E.error("创建分组失败：所选正则可能与已有分组冲突"), !1), d = vS(n, o);
     if (d === null) {
       E.error("无法定位所选正则，请刷新后重试");
       return;
@@ -14937,7 +14975,7 @@ async function vS() {
       return;
     }
     try {
-      await wS(t, n);
+      await $S(t, n);
     } catch (u) {
       console.warn("[RegexGrouping] move selected scripts failed:", u), E.error("移动所选正则失败");
       return;
@@ -14945,9 +14983,9 @@ async function vS() {
     await c();
   });
 }
-async function xS(e, t) {
+async function kS(e, t) {
   var v;
-  const n = An(e), r = Ze(n);
+  const n = Pn(e), r = Ze(n);
   if (!r.length) return;
   const o = St(r), s = Wt(o, { scope: n }).find((_) => (_ == null ? void 0 : _.id) === t && !(_ != null && _.unresolved) && Array.isArray(_ == null ? void 0 : _.memberIds));
   if (!((v = s == null ? void 0 : s.memberIds) != null && v.length)) return;
@@ -14976,11 +15014,11 @@ async function xS(e, t) {
     download(g, p, "application/json");
     return;
   }
-  const h = new Blob([g], { type: "application/json" }), m = URL.createObjectURL(h), w = document.createElement("a");
-  w.href = m, w.download = p, document.body.appendChild(w), w.click(), document.body.removeChild(w), URL.revokeObjectURL(m);
+  const m = new Blob([g], { type: "application/json" }), b = URL.createObjectURL(m), y = document.createElement("a");
+  y.href = b, y.download = p, document.body.appendChild(y), y.click(), document.body.removeChild(y), URL.revokeObjectURL(b);
 }
-function zh() {
-  const e = S(), t = async (n, r, o, i) => {
+function Nh() {
+  const e = k(), t = async (n, r, o, i) => {
     const s = St(r), a = Bl(n, o, s);
     if (a.length === 0) return;
     const l = new Set(a.map(String));
@@ -15053,7 +15091,7 @@ function zh() {
       const i = e(this).closest(`.${Z}`), s = String(i.data("pt-group-id") ?? "");
       if (!s) return;
       const a = St(r), c = Wt(a, { scope: n.scope }).find((d) => (d == null ? void 0 : d.id) === s);
-      Mh("重命名分组", (c == null ? void 0 : c.name) || "分组", async (d) => {
+      zh("重命名分组", (c == null ? void 0 : c.name) || "分组", async (d) => {
         const u = String(d ?? "").trim();
         u && (await up(s, { name: u }), Ee());
       });
@@ -15062,7 +15100,7 @@ function zh() {
       const i = e(this).closest(`.${Z}`), s = String(i.data("pt-group-id") ?? "");
       if (!s) return;
       const a = String(i.find(".pt-regex-group-name").text() ?? "分组");
-      uS("删除分组", `确定要删除分组“${a}”并删除组内所有正则吗？`, async (l) => {
+      mS("删除分组", `确定要删除分组“${a}”并删除组内所有正则吗？`, async (l) => {
         if (!l) return;
         const c = St(r), d = Bl(n.scope, s, c), u = new Set(d.map(String));
         try {
@@ -15086,11 +15124,11 @@ function zh() {
     }), r.on("click.pt-regex-group-header", `.${Z} .pt-regex-group-export`, async function(o) {
       o.preventDefault(), o.stopPropagation();
       const i = e(this).closest(`.${Z}`), s = String(i.data("pt-group-id") ?? "");
-      s && await xS(n.scope, s);
+      s && await kS(n.scope, s);
     }));
   }
 }
-function Oh() {
+function jh() {
   var i, s;
   const e = q(), n = (e && e !== window ? e.MutationObserver : null) || window.MutationObserver;
   if (typeof n != "function") return;
@@ -15130,11 +15168,11 @@ function Oh() {
       it.delete(a);
     }
 }
-function $S() {
+function _S() {
   if (!Tl) {
     Tl = !0;
     try {
-      const e = S(), t = q(), n = (t == null ? void 0 : t.document) ?? document;
+      const e = k(), t = q(), n = (t == null ? void 0 : t.document) ?? document;
       e(n).off("click.pt-regex-grouping-toggle").on("click.pt-regex-grouping-toggle", "#regex_container .regex-toggle-on, #regex_container .regex-toggle-off", () => {
         Ee(), setTimeout(Ee, 120);
       });
@@ -15142,35 +15180,35 @@ function $S() {
     }
   }
 }
-function SS() {
+function CS() {
   const e = q(), n = (e && e !== window ? e.MutationObserver : null) || window.MutationObserver;
   if (typeof n != "function" || Xn) return;
   const r = e.document.getElementById("regex_container") || e.document.getElementById("extensions_settings") || e.document.getElementById("extensions_settings2");
   r && (Xn = new n(
     Ve(() => {
-      Zt && (Oh(), _h(), zh(), Ee());
+      Zt && (jh(), Ih(), Nh(), Ee());
     }, 200)
   ), Xn.observe(r, { childList: !0, subtree: !0 }));
 }
-function Pa() {
-  Zt = !0, SS(), oS(), $S(), X$(vS), _h(), Oh(), zh(), Th(), Bh();
-}
 function Aa() {
+  Zt = !0, CS(), aS(), _S(), Z$(SS), Ih(), jh(), Nh(), Bh(), Oh();
+}
+function Pa() {
   var e;
-  Zt = !1, iS(), Tl = !1;
+  Zt = !1, lS(), Tl = !1;
   try {
-    J$(), Q$();
+    eS(), tS();
   } catch {
   }
   try {
-    const t = S(), n = q(), r = (n == null ? void 0 : n.document) ?? document;
+    const t = k(), n = q(), r = (n == null ? void 0 : n.document) ?? document;
     t(r).off("click.pt-regex-grouping-toggle");
   } catch {
   }
   try {
     for (const t of Kt) {
       const n = Ze(t.scope);
-      n.length && (n.off("click.pt-regex-group-header"), Eh(n));
+      n.length && (n.off("click.pt-regex-group-header"), Mh(n));
     }
   } catch {
   }
@@ -15184,7 +15222,7 @@ function Aa() {
     Xn && Xn.disconnect();
   } catch {
   }
-  Xn = null, Al = /* @__PURE__ */ new Map();
+  Xn = null, Pl = /* @__PURE__ */ new Map();
 }
 const ud = "分组", kt = "inclusive";
 function _t() {
@@ -15195,24 +15233,24 @@ function _t() {
   }
   return `pt-wi-eg-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 10)}`;
 }
-function Nh(e) {
+function Lh(e) {
   return e ? Array.isArray(e) ? e : [e] : [];
 }
-function jh(e) {
+function Gh(e) {
   return !!e && typeof e == "object" && !Array.isArray(e);
 }
 function cn(e) {
   return (e == null ? void 0 : e.name) || (e == null ? void 0 : e.groupName) || ud;
 }
-function Lh(e) {
+function Rh(e) {
   return typeof (e == null ? void 0 : e.startIndex) == "number" && typeof (e == null ? void 0 : e.endIndex) == "number";
 }
-function Gh(e) {
+function Dh(e) {
   return typeof (e == null ? void 0 : e.startUid) == "string" || typeof (e == null ? void 0 : e.endUid) == "string" || typeof (e == null ? void 0 : e.startUid) == "number" || typeof (e == null ? void 0 : e.endUid) == "number";
 }
-function kS(e, t) {
-  if (!jh(e)) return null;
-  if (Lh(e)) {
+function IS(e, t) {
+  if (!Gh(e)) return null;
+  if (Rh(e)) {
     const n = Array.isArray(t) ? t[e.startIndex] : null, r = Array.isArray(t) ? t[e.endIndex] : null;
     return typeof n == "string" && typeof r == "string" ? {
       id: typeof e.id == "string" ? e.id : _t(),
@@ -15229,7 +15267,7 @@ function kS(e, t) {
       legacyEndIndex: e.endIndex
     };
   }
-  if (Gh(e)) {
+  if (Dh(e)) {
     const n = e.startUid != null ? String(e.startUid).trim() : null, r = e.endUid != null ? String(e.endUid).trim() : null;
     return n && r ? {
       id: typeof e.id == "string" ? e.id : _t(),
@@ -15248,9 +15286,9 @@ function kS(e, t) {
   }
   return null;
 }
-function _S(e, t) {
-  if (!jh(e)) return null;
-  if (Gh(e)) {
+function AS(e, t) {
+  if (!Gh(e)) return null;
+  if (Dh(e)) {
     const n = {
       id: typeof e.id == "string" ? e.id : _t(),
       name: cn(e),
@@ -15258,7 +15296,7 @@ function _S(e, t) {
     };
     return e.startUid != null && (n.startUid = String(e.startUid).trim()), e.endUid != null && (n.endUid = String(e.endUid).trim()), e.unresolved && (n.unresolved = !0), typeof e.legacyStartIndex == "number" && (n.legacyStartIndex = e.legacyStartIndex), typeof e.legacyEndIndex == "number" && (n.legacyEndIndex = e.legacyEndIndex), n;
   }
-  if (Lh(e)) {
+  if (Rh(e)) {
     const n = Array.isArray(t) ? t[e.startIndex] : null, r = Array.isArray(t) ? t[e.endIndex] : null;
     return typeof n == "string" && typeof r == "string" ? {
       id: typeof e.id == "string" ? e.id : _t(),
@@ -15278,9 +15316,9 @@ function _S(e, t) {
   return null;
 }
 function fd(e, t) {
-  return Nh(e).map((n) => _S(n, t)).filter(Boolean);
+  return Lh(e).map((n) => AS(n, t)).filter(Boolean);
 }
-function CS(e) {
+function PS(e) {
   return !e || typeof e != "object" ? null : ((!e.extensions || typeof e.extensions != "object") && (e.extensions = {}), (!e.extensions.presetTransfer || typeof e.extensions.presetTransfer != "object") && (e.extensions.presetTransfer = {}), e.extensions.presetTransfer);
 }
 function Vs(e) {
@@ -15288,21 +15326,21 @@ function Vs(e) {
   return (n = (t = e == null ? void 0 : e.extensions) == null ? void 0 : t.presetTransfer) == null ? void 0 : n.worldbookEntryGrouping;
 }
 function gd(e, t) {
-  const n = CS(e);
+  const n = PS(e);
   return n ? (n.worldbookEntryGrouping = t, !0) : !1;
 }
-async function IS(e, t) {
+async function ES(e, t) {
   try {
     const n = await Ne();
     if (typeof n.loadWorldInfo != "function")
       throw new Error("World Info module missing loadWorldInfo");
     const r = await n.loadWorldInfo(e), o = Vs(r);
-    return Nh(o).map((i) => kS(i, t)).filter(Boolean);
+    return Lh(o).map((i) => IS(i, t)).filter(Boolean);
   } catch (n) {
     return console.error("读取世界书条目分组失败:", n), [];
   }
 }
-async function PS(e, t, n, r, o) {
+async function TS(e, t, n, r, o) {
   try {
     const i = await Ne();
     if (typeof i.loadWorldInfo != "function" || typeof i.saveWorldInfo != "function")
@@ -15319,7 +15357,7 @@ async function PS(e, t, n, r, o) {
     return console.error("添加世界书条目分组失败:", i), !1;
   }
 }
-async function AS(e, t, n, r, o, i) {
+async function MS(e, t, n, r, o, i) {
   try {
     const s = await Ne();
     if (typeof s.loadWorldInfo != "function" || typeof s.saveWorldInfo != "function")
@@ -15339,7 +15377,7 @@ async function AS(e, t, n, r, o, i) {
     return console.error("更新世界书条目分组失败:", s), !1;
   }
 }
-async function ES(e, t, n) {
+async function BS(e, t, n) {
   try {
     const r = await Ne();
     if (typeof r.loadWorldInfo != "function" || typeof r.saveWorldInfo != "function")
@@ -15354,22 +15392,22 @@ async function ES(e, t, n) {
 }
 const We = { start: null, end: null };
 let vn = !1, vi = null, dn = null, Jn = null, xi = !1, $i = !1, zl = null, Ol = null;
-const Pp = /* @__PURE__ */ new Map();
-function Rh() {
+const Ap = /* @__PURE__ */ new Map();
+function Wh() {
   var i;
-  const t = S()("#world_editor_select");
+  const t = k()("#world_editor_select");
   if (!t.length || !String(t.val() ?? "").trim()) return null;
   const r = t.find("option:selected");
   return String(((i = r == null ? void 0 : r.text) == null ? void 0 : i.call(r)) ?? "").trim() || null;
 }
 function en() {
-  return S()("#world_popup_entries_list");
+  return k()("#world_popup_entries_list");
 }
-function Dh() {
-  const e = S(), n = en().closest("#world_popup");
+function Fh() {
+  const e = k(), n = en().closest("#world_popup");
   return n.length ? n : e("body");
 }
-function TS(e) {
+function zS(e) {
   if (!(e != null && e.length)) return;
   Y.getVars(), e.addClass("pt-entry-grouping-root");
   const t = e[0];
@@ -15379,7 +15417,7 @@ function Dn() {
   We.start = null, We.end = null;
 }
 function Ks(e) {
-  const n = S()(e), r = n.data("uid");
+  const n = k()(e), r = n.data("uid");
   if (r != null && String(r).trim()) return String(r).trim();
   const o = n.attr("uid");
   if (o != null && String(o).trim()) return String(o).trim();
@@ -15395,7 +15433,7 @@ function Si() {
     !r || n.has(r) || (n.add(r), t.push(r));
   }), t;
 }
-function MS(e, t, n) {
+function OS(e, t, n) {
   const r = t.join(""), o = (Array.isArray(n) ? n : []).map((i) => [
     (i == null ? void 0 : i.id) ?? "",
     (i == null ? void 0 : i.name) ?? "",
@@ -15413,12 +15451,12 @@ function ki(e) {
     this.style.removeProperty("display"), this.removeAttribute("data-pt-wi-group");
   }));
 }
-function Ap(e, t, n) {
+function Pp(e, t, n) {
   e != null && e.length && e.find(`.world_entry[data-pt-wi-group="${t}"]`).each(function() {
     this.style.display = n ? "" : "none";
   });
 }
-function BS(e) {
+function NS(e) {
   const t = /* @__PURE__ */ new Set();
   return e != null && e.length && e.find(".world_entry[data-pt-wi-group]").each(function() {
     const n = Ks(this);
@@ -15427,14 +15465,14 @@ function BS(e) {
 }
 function xn() {
   vn && (xi || (xi = !0, Promise.resolve().then(() => {
-    xi = !1, zS();
+    xi = !1, jS();
   })));
 }
-async function zS() {
+async function jS() {
   if (!vn || $i) return;
-  const e = S(), t = en();
+  const e = k(), t = en();
   if (!t.length) return;
-  const n = Rh();
+  const n = Wh();
   if (!n) {
     ki(t);
     return;
@@ -15446,8 +15484,8 @@ async function zS() {
   }
   $i = !0;
   try {
-    TS(t);
-    const o = await IS(n, r), i = MS(n, r, o);
+    zS(t);
+    const o = await ES(n, r), i = OS(n, r, o);
     if (i === zl && Ol === t[0]) return;
     zl = i, Ol = t[0], ki(t);
     const s = /* @__PURE__ */ new Map();
@@ -15460,16 +15498,16 @@ async function zS() {
       if (!d || !u) continue;
       const p = r.indexOf(d), f = r.indexOf(u);
       if (p === -1 || f === -1) continue;
-      const g = Math.min(p, f), h = Math.max(p, f), m = r.slice(g, h + 1);
-      if (!m.length) continue;
-      const w = m[0], v = s.get(w);
+      const g = Math.min(p, f), m = Math.max(p, f), b = r.slice(g, m + 1);
+      if (!b.length) continue;
+      const y = b[0], v = s.get(y);
       if (!v) continue;
-      for (const C of m) {
-        const b = s.get(C);
-        b && b.setAttribute("data-pt-wi-group", c);
+      for (const S of b) {
+        const h = s.get(S);
+        h && h.setAttribute("data-pt-wi-group", c);
       }
-      const _ = `${n}::${c}`, A = Pp.get(_) === !0, P = e(`
-        <div class="pt-entry-group-header pt-wi-entry-group-header${A ? " is-expanded" : ""}">
+      const _ = `${n}::${c}`, P = Ap.get(_) === !0, A = e(`
+        <div class="pt-entry-group-header pt-wi-entry-group-header${P ? " is-expanded" : ""}">
           <span class="pt-entry-group-toggle" aria-hidden="true"></span>
           <span class="pt-entry-group-name"></span>
           <span class="pt-entry-group-count"></span>
@@ -15481,33 +15519,33 @@ async function zS() {
           </button>
         </div>
       `);
-      P.find(".pt-entry-group-name").text((l == null ? void 0 : l.name) || "分组"), P.find(".pt-entry-group-count").text(String(m.length)), P.data("group-index", a).attr("data-pt-wi-group", c), e(v).before(P), Ap(t, c, A), P.on("click", (C) => {
-        if (e(C.target).closest("button, input, select, label, .menu_button, .pt-entry-group-edit-btn, .pt-entry-group-clear-btn, .pt-entry-group-toggle-all-btn").length)
+      A.find(".pt-entry-group-name").text((l == null ? void 0 : l.name) || "分组"), A.find(".pt-entry-group-count").text(String(b.length)), A.data("group-index", a).attr("data-pt-wi-group", c), e(v).before(A), Pp(t, c, P), A.on("click", (S) => {
+        if (e(S.target).closest("button, input, select, label, .menu_button, .pt-entry-group-edit-btn, .pt-entry-group-clear-btn, .pt-entry-group-toggle-all-btn").length)
           return;
-        const b = !P.hasClass("is-expanded");
-        P.toggleClass("is-expanded", b), Ap(t, c, b), Pp.set(_, b);
-      }), P.find(".pt-entry-group-edit-btn").on("click", (C) => {
-        C.stopPropagation(), Wh("请输入分组名称", (l == null ? void 0 : l.name) || "分组", async (b) => {
-          String(b ?? "") !== String((l == null ? void 0 : l.name) ?? "") && (await AS(
+        const h = !A.hasClass("is-expanded");
+        A.toggleClass("is-expanded", h), Pp(t, c, h), Ap.set(_, h);
+      }), A.find(".pt-entry-group-edit-btn").on("click", (S) => {
+        S.stopPropagation(), Uh("请输入分组名称", (l == null ? void 0 : l.name) || "分组", async (h) => {
+          String(h ?? "") !== String((l == null ? void 0 : l.name) ?? "") && (await MS(
             n,
             a,
             l == null ? void 0 : l.startUid,
             l == null ? void 0 : l.endUid,
-            b,
+            h,
             Si()
           ), setTimeout(() => xn(), 200), E.success("分组名称已更新"));
         });
-      }), P.find(".pt-entry-group-clear-btn").on("click", async (C) => {
-        C.stopPropagation(), confirm("确定要取消这个分组吗？") && (await ES(n, a, Si()), Dn(), setTimeout(() => xn(), 200), E.success("分组已取消"));
+      }), A.find(".pt-entry-group-clear-btn").on("click", async (S) => {
+        S.stopPropagation(), confirm("确定要取消这个分组吗？") && (await BS(n, a, Si()), Dn(), setTimeout(() => xn(), 200), E.success("分组已取消"));
       });
     }
-    OS();
+    LS();
   } finally {
     $i = !1;
   }
 }
-function OS() {
-  const e = S(), t = en();
+function LS() {
+  const e = k(), t = en();
   if (!t.length) return;
   t.find(".world_entry").off("click.pt-wi-entry-grouping");
   const n = t.find(".world_entry");
@@ -15522,7 +15560,7 @@ function OS() {
       if (!(d.is("input,textarea,select,button,a") || d.closest("input,textarea,select,button,a").length || d.closest(".drag-handle,.inline-drawer-toggle,.inline-drawer-icon,.menu_button,.delete_world_info_entry,.duplicate_world_info_entry").length)) {
         if (o && clearTimeout(o), i === a) {
           if (r++, r >= 3) {
-            s(), c.preventDefault(), c.stopPropagation(), NS(l, c.clientX, c.clientY);
+            s(), c.preventDefault(), c.stopPropagation(), GS(l, c.clientX, c.clientY);
             return;
           }
         } else
@@ -15532,8 +15570,8 @@ function OS() {
     });
   });
 }
-function Wh(e, t, n) {
-  const r = S(), o = Y.getVars();
+function Uh(e, t, n) {
+  const r = k(), o = Y.getVars();
   xe();
   const i = r(`
     <div class="entry-grouping-input-dialog" style="
@@ -15555,7 +15593,7 @@ function Wh(e, t, n) {
         </div>
       </div>
     </div>
-  `), s = Dh();
+  `), s = Fh();
   (s.length ? s : r("body")).append(i), i.on("pointerdown mousedown click", (l) => l.stopPropagation()), i.children().first().on("pointerdown mousedown click", (l) => l.stopPropagation()), i.find(".dialog-input").focus().select();
   const a = (l) => {
     const c = String(i.find(".dialog-input").val() ?? "").trim();
@@ -15565,8 +15603,8 @@ function Wh(e, t, n) {
     l.key === "Enter" && a(!0);
   });
 }
-function NS(e, t, n) {
-  const r = S(), o = Rh();
+function GS(e, t, n) {
+  const r = k(), o = Wh();
   if (!o) return;
   const i = Ks(e[0]);
   if (!i) return;
@@ -15581,7 +15619,7 @@ function NS(e, t, n) {
       <div class="menu-item set-end" style="padding: 8px 12px; cursor: pointer; border-radius: 4px; font-size: 14px;">设为分组结束</div>
       ${a ? '<div class="menu-item clear-marks" style="padding: 8px 12px; cursor: pointer; border-radius: 4px; font-size: 14px; color: #ef4444;">清除标记</div>' : ""}
     </div>
-  `), c = Dh();
+  `), c = Fh();
   (c.length ? c : r("body")).append(l), l.on("pointerdown mousedown click", (g) => g.stopPropagation());
   const d = l[0].getBoundingClientRect();
   d.right > window.innerWidth && l.css("left", t - d.width + "px"), d.bottom > window.innerHeight && l.css("top", n - d.height + "px"), l.find(".menu-item").hover(
@@ -15592,24 +15630,24 @@ function NS(e, t, n) {
       r(this).css("background", "transparent");
     }
   );
-  const u = en(), p = BS(u), f = async (g) => {
-    (g ? We.end : We.start) !== null ? Wh("请输入分组名称", "分组", async (m) => {
-      const w = Si(), v = w.indexOf(We.start), _ = w.indexOf(We.end);
+  const u = en(), p = NS(u), f = async (g) => {
+    (g ? We.end : We.start) !== null ? Uh("请输入分组名称", "分组", async (b) => {
+      const y = Si(), v = y.indexOf(We.start), _ = y.indexOf(We.end);
       if (v === -1 || _ === -1) {
         Dn(), E.error("分组锚点无法解析，请重试");
         return;
       }
-      const A = Math.min(v, _), P = Math.max(v, _);
-      if (w.slice(A, P + 1).some((b) => p.has(b))) {
+      const P = Math.min(v, _), A = Math.max(v, _);
+      if (y.slice(P, A + 1).some((h) => p.has(h))) {
         Dn(), E.error("选择范围包含已分组条目，请重新选择未分组的范围");
         return;
       }
-      await PS(
+      await TS(
         o,
         We.start,
         We.end,
-        m,
-        w
+        b,
+        y
       ), Dn(), setTimeout(() => xn(), 200), E.success("分组已创建");
     }) : E.info(`已标记分组${g ? "开始" : "结束"}，请继续标记分组${g ? "结束" : "开始"}`);
   };
@@ -15633,7 +15671,7 @@ function NS(e, t, n) {
     });
   }, 100);
 }
-function jS() {
+function RS() {
   const e = en();
   if (!e.length) return;
   if (dn) {
@@ -15652,15 +15690,15 @@ function jS() {
     setTimeout(() => xn(), 0);
   });
 }
-async function LS() {
-  const e = S();
-  return !(e != null && e.fn) || !en().length ? !1 : (jS(), setTimeout(() => xn(), 0), !0);
+async function DS() {
+  const e = k();
+  return !(e != null && e.fn) || !en().length ? !1 : (RS(), setTimeout(() => xn(), 0), !0);
 }
 function Ea() {
   if (vn) return;
   vn = !0;
   const e = async () => {
-    !vn || await LS() || (vi = setTimeout(e, 1e3));
+    !vn || await DS() || (vi = setTimeout(e, 1e3));
   };
   e();
 }
@@ -15673,7 +15711,7 @@ function Ta() {
     dn = null;
   }
   try {
-    const e = S();
+    const e = k();
     e("#world_editor_select").off("change.pt-wi-entry-grouping");
     const t = en();
     t != null && t.length && (t.off("sortstop.pt-wi-entry-grouping"), t.find(".world_entry").off("click.pt-wi-entry-grouping"), ki(t), t.removeClass("pt-entry-grouping-root")), e(".entry-grouping-menu").remove(), e(".entry-grouping-input-dialog").remove();
@@ -15681,12 +15719,12 @@ function Ta() {
   }
   xi = !1, $i = !1, zl = null, Ol = null, Dn();
 }
-const Fh = "preset-transfer-worldbook-batch-groups-v1", Uh = "worldbookGroupingState", Ep = "__ungrouped__", Nl = "g:", jl = "w:";
+const Hh = "preset-transfer-worldbook-batch-groups-v1", Vh = "worldbookGroupingState", Ep = "__ungrouped__", Nl = "g:", jl = "w:";
 function qt(e) {
   const t = String(e ?? "").trim();
   return t ? `${Nl}${t}` : "";
 }
-function Hh(e) {
+function Kh(e) {
   const t = String(e ?? "").trim();
   return t ? `${jl}${t}` : "";
 }
@@ -15745,7 +15783,7 @@ function Ma(e) {
       if (d.type === "item") {
         const u = String(d.value ?? "").trim();
         if (!u || l.has(u)) continue;
-        l.add(u), s.push(Hh(u));
+        l.add(u), s.push(Kh(u));
       }
     }
   }
@@ -15775,38 +15813,38 @@ function he(e) {
     flat: Ma(t.flat)
   };
 }
-function GS(e) {
+function WS(e) {
   try {
     return localStorage.getItem(e) || "";
   } catch {
     return "";
   }
 }
-function RS(e, t) {
+function FS(e, t) {
   try {
     localStorage.setItem(e, t);
   } catch {
   }
 }
-function DS() {
+function US() {
   try {
     const { node: e } = Oe();
-    return e ? e[Uh] ?? null : null;
+    return e ? e[Vh] ?? null : null;
   } catch {
     return null;
   }
 }
-function Vh(e) {
+function Yh(e) {
   try {
     const { context: t, node: n } = Oe({ create: !0 });
-    return n ? (n[Uh] = e, Gt(t), !0) : !1;
+    return n ? (n[Vh] = e, Gt(t), !0) : !1;
   } catch {
     return !1;
   }
 }
-function Kh() {
+function qh() {
   try {
-    const e = DS();
+    const e = US();
     if (e) {
       const t = typeof e == "string" ? JSON.parse(e) : e && typeof e == "object" ? e : null;
       if (t) return he(t);
@@ -15814,17 +15852,17 @@ function Kh() {
   } catch {
   }
   try {
-    const e = GS(Fh);
+    const e = WS(Hh);
     if (!e) return Ll();
     const t = JSON.parse(e), n = he(t);
-    return Vh(n), n;
+    return Yh(n), n;
   } catch {
     return Ll();
   }
 }
 function et(e) {
-  const t = he(e), n = Vh(t);
-  return RS(Fh, JSON.stringify(t)), n;
+  const t = he(e), n = Yh(t);
+  return FS(Hh, JSON.stringify(t)), n;
 }
 function Tp(e, t) {
   const n = he(e), r = (o) => {
@@ -15849,7 +15887,7 @@ function Tp(e, t) {
         if (u.type === "item") {
           const p = String(u.value ?? "").trim();
           if (!p || c.has(p) || !t.has(p) || s.has(p)) continue;
-          c.add(p), a.push(Hh(p));
+          c.add(p), a.push(Kh(p));
         }
       }
     }
@@ -15859,7 +15897,7 @@ function Tp(e, t) {
   };
   return n.binding.bound = r(n.binding.bound), n.binding.unbound = r(n.binding.unbound), n.flat = r(n.flat), n;
 }
-function Yh(e, t) {
+function Xh(e, t) {
   const n = he(e), r = new Set(
     (Array.isArray(t) ? t : []).map((i) => String(i ?? "").trim()).filter(Boolean)
   );
@@ -15885,13 +15923,13 @@ function Yh(e, t) {
   };
   return o(n.binding.bound), o(n.binding.unbound), o(n.flat), he(n);
 }
-function WS(e, { worldbookNames: t, groupName: n, boundSet: r }) {
+function HS(e, { worldbookNames: t, groupName: n, boundSet: r }) {
   const o = String(n ?? "").trim();
   if (!o) return he(e);
   let i = he(e);
   const s = (Array.isArray(t) ? t : []).map((p) => String(p ?? "").trim()).filter(Boolean);
   if (!s.length) return i;
-  i = Yh(i, s);
+  i = Xh(i, s);
   const a = i.flat;
   (!a.groups || typeof a.groups != "object") && (a.groups = {}), Array.isArray(a.order) || (a.order = []), Array.isArray(a.groups[o]) || (a.groups[o] = []);
   const l = qt(o);
@@ -15919,7 +15957,7 @@ function WS(e, { worldbookNames: t, groupName: n, boundSet: r }) {
     return !0;
   }), he(i);
 }
-function FS(e, t, n) {
+function VS(e, t, n) {
   const r = String(n ?? "").trim();
   if (!r) return he(e);
   const o = he(e), i = t === "bound" ? o.binding.bound : t === "unbound" ? o.binding.unbound : t === "flat" ? o.flat : null;
@@ -15936,7 +15974,7 @@ function FS(e, t, n) {
     return !0;
   }), s && (i.order = i.order.filter((a) => a !== s)), he(o);
 }
-function US(e, t, n, r) {
+function KS(e, t, n, r) {
   const o = String(n ?? "").trim(), i = String(r ?? "").trim();
   if (!o || !i || o === i) return he(e);
   const s = he(e), a = t === "bound" ? s.binding.bound : t === "unbound" ? s.binding.unbound : t === "flat" ? s.flat : null;
@@ -15962,7 +16000,7 @@ function US(e, t, n, r) {
     (!f || !f.length) && delete a.groups[p];
   return he(s);
 }
-const pn = /* @__PURE__ */ new WeakMap(), Mp = /* @__PURE__ */ new WeakMap(), Ba = /* @__PURE__ */ new WeakMap(), ds = /* @__PURE__ */ new WeakMap(), Gl = "pt-worldbook-grouping-ui-styles", HS = "470px", ps = "pt-world-editor-dropdown";
+const pn = /* @__PURE__ */ new WeakMap(), Mp = /* @__PURE__ */ new WeakMap(), Ba = /* @__PURE__ */ new WeakMap(), ds = /* @__PURE__ */ new WeakMap(), Gl = "pt-worldbook-grouping-ui-styles", YS = "470px", ps = "pt-world-editor-dropdown";
 function Jr(e) {
   Jr._map || (Jr._map = /* @__PURE__ */ new WeakMap());
   const t = Jr._map;
@@ -15981,14 +16019,14 @@ function hr(e) {
   var t, n;
   return !!((t = e == null ? void 0 : e.data) != null && t.call(e, "select2")) || ((n = e == null ? void 0 : e.hasClass) == null ? void 0 : n.call(e, "select2-hidden-accessible"));
 }
-function VS() {
+function qS() {
   var n;
   const e = ((n = q()) == null ? void 0 : n.document) ?? document;
   if (!(e != null && e.head) || e.getElementById(Gl)) return;
   const t = e.createElement("style");
   t.id = Gl, t.textContent = `
     .select2-dropdown.${ps} {
-      width: ${HS} !important;
+      width: ${YS} !important;
       max-width: calc(100vw - 20px) !important;
       box-sizing: border-box;
     }
@@ -16055,14 +16093,14 @@ function VS() {
     }
   `, e.head.appendChild(t);
 }
-function KS() {
+function XS() {
   var t, n, r, o;
   const e = ((t = q()) == null ? void 0 : t.document) ?? document;
   (o = (r = (n = e == null ? void 0 : e.getElementById) == null ? void 0 : n.call(e, Gl)) == null ? void 0 : r.remove) == null || o.call(r);
 }
-function YS(e) {
+function JS(e) {
   var o;
-  if (typeof ((o = S().fn) == null ? void 0 : o.select2) != "function") return !1;
+  if (typeof ((o = k().fn) == null ? void 0 : o.select2) != "function") return !1;
   if (hr(e)) return !0;
   const n = e.find('option[value=""]').text() || void 0, r = e.closest("body");
   return e.select2({
@@ -16073,9 +16111,9 @@ function YS(e) {
     dropdownParent: r
   }), e.data("ptWorldbookGroupingSelect2Injected", !0), !0;
 }
-function qS(e) {
+function QS(e) {
   var r;
-  if (typeof ((r = S().fn) == null ? void 0 : r.select2) != "function") return !1;
+  if (typeof ((r = k().fn) == null ? void 0 : r.select2) != "function") return !1;
   if (hr(e)) return !0;
   const n = e.closest("body");
   return e.select2({
@@ -16086,20 +16124,20 @@ function qS(e) {
     dropdownParent: n
   }), e.data("ptWorldbookGroupingSelect2Injected", !0), !0;
 }
-function XS(e) {
+function ZS(e) {
   e.find(".pt-wb-group").remove(), e.off("click.pt-wb-grouping");
 }
 function us(e) {
-  const t = S(), r = t(e).data("select2"), o = r != null && r.$dropdown ? t(r.$dropdown) : t(".select2-container--open .select2-dropdown").first();
+  const t = k(), r = t(e).data("select2"), o = r != null && r.$dropdown ? t(r.$dropdown) : t(".select2-container--open .select2-dropdown").first();
   return o != null && o.length ? o.find(".select2-results__options").first() : null;
 }
 function md(e) {
-  const t = S(), r = t(e).data("select2"), o = r == null ? void 0 : r.$dropdown;
+  const t = k(), r = t(e).data("select2"), o = r == null ? void 0 : r.$dropdown;
   if (!o) return null;
   const i = t(o);
   return i.length ? i.hasClass("select2-dropdown") ? i[0] : i.find(".select2-dropdown").first()[0] || null : null;
 }
-function JS(e) {
+function ek(e) {
   var o, i;
   if (!e || e.id !== "world_editor_select") return;
   const t = md(e);
@@ -16108,12 +16146,12 @@ function JS(e) {
   const n = q();
   ((n == null ? void 0 : n.innerWidth) ?? window.innerWidth) <= 540 && (t.style.setProperty("position", "fixed", "important"), t.style.setProperty("left", "10px", "important"), t.style.setProperty("right", "10px", "important"), t.style.setProperty("width", "auto", "important"), t.style.setProperty("max-width", "calc(100vw - 20px)", "important"), t.style.setProperty("transform", "none", "important"));
 }
-function QS(e) {
+function tk(e) {
   if (!e || e.id !== "world_editor_select") return;
   const t = md(e);
   t && (t.style.removeProperty("position"), t.style.removeProperty("left"), t.style.removeProperty("right"), t.style.removeProperty("width"), t.style.removeProperty("max-width"), t.style.removeProperty("transform"));
 }
-function ZS() {
+function nk() {
   var t;
   const e = q();
   try {
@@ -16123,28 +16161,28 @@ function ZS() {
   }
   return !!((t = e == null ? void 0 : e.navigator) != null && t.maxTouchPoints) || ((e == null ? void 0 : e.innerWidth) ?? window.innerWidth) <= 768;
 }
-function ek(e) {
-  if (!e || e.id !== "world_editor_select" || !ZS()) return;
-  const t = S(), n = md(e);
+function rk(e) {
+  if (!e || e.id !== "world_editor_select" || !nk()) return;
+  const t = k(), n = md(e);
   if (!n) return;
   const r = ds.get(e);
   if ((r == null ? void 0 : r.dropdownEl) === n) return;
   const o = "touchstart.pt-wb-shield pointerdown.pt-wb-shield mousedown.pt-wb-shield click.pt-wb-shield", i = (a) => a.stopPropagation(), s = t(n);
   s.off(o).on(o, i), s.find(".select2-search").off(o).on(o, i), s.find(".select2-search__field").off(o).on(o, i), s.find(".select2-results").off(o).on(o, i), ds.set(e, { dropdownEl: n, events: o });
 }
-function qh(e) {
+function Jh(e) {
   const t = ds.get(e);
   if (!(t != null && t.dropdownEl)) return;
-  const r = S()(t.dropdownEl);
+  const r = k()(t.dropdownEl);
   r.off(t.events), r.find(".select2-search").off(t.events), r.find(".select2-search__field").off(t.events), r.find(".select2-results").off(t.events), ds.delete(e);
 }
 function Bp() {
-  const t = S()(".select2-container--open .select2-search__field").first();
+  const t = k()(".select2-container--open .select2-search__field").first();
   return String(t.val() ?? "").trim();
 }
-async function Xh(e) {
+async function Qh(e) {
   var d, u;
-  const t = S(), n = us(e);
+  const t = k(), n = us(e);
   if (!(n != null && n.length)) return;
   const r = Date.now(), o = Mp.get(e) ?? 0;
   if (r - o < 40) return;
@@ -16152,12 +16190,12 @@ async function Xh(e) {
   const i = await Ri(), s = Jr(e), l = Bp().length > 0;
   try {
     const p = ie();
-    if ((Array.isArray(p == null ? void 0 : p.characters) ? p.characters : []).some((h) => h == null ? void 0 : h.shallow)) {
-      const h = Ba.get(e) ?? { inFlight: !1, done: !1 };
-      !h.inFlight && !h.done && (h.inFlight = !0, Ba.set(e, h), Ri({ unshallow: !0 }).catch(() => null).then(() => {
-        h.inFlight = !1, h.done = !0, Ba.set(e, h);
-        const m = us(e);
-        m != null && m.length && Xh(e);
+    if ((Array.isArray(p == null ? void 0 : p.characters) ? p.characters : []).some((m) => m == null ? void 0 : m.shallow)) {
+      const m = Ba.get(e) ?? { inFlight: !1, done: !1 };
+      !m.inFlight && !m.done && (m.inFlight = !0, Ba.set(e, m), Ri({ unshallow: !0 }).catch(() => null).then(() => {
+        m.inFlight = !1, m.done = !0, Ba.set(e, m);
+        const b = us(e);
+        b != null && b.length && Qh(e);
       }));
     }
   } catch {
@@ -16170,8 +16208,8 @@ async function Xh(e) {
     ), f = n.find(
       'li.select2-results__option[aria-selected], li.select2-results__option[role="treeitem"], li.select2-results__option[role="option"]'
     ).detach().toArray();
-    if (XS(n), !f.length) return;
-    const g = [], h = /* @__PURE__ */ new Map(), m = [];
+    if (ZS(n), !f.length) return;
+    const g = [], m = /* @__PURE__ */ new Map(), b = [];
     for (const Q of f) {
       const J = String(t(Q).text() ?? "").trim();
       if (J) {
@@ -16179,73 +16217,73 @@ async function Xh(e) {
           g.push(Q);
           continue;
         }
-        h.set(J, Q), m.push(J);
+        m.set(J, Q), b.push(J);
       }
     }
-    let w = he(Kh());
+    let y = he(qh());
     const v = ({ groupKey: Q, title: J, count: ne, children: se, expanded: fe }) => {
       const ye = document.createElement("li");
       ye.className = "select2-results__option select2-results__option--group pt-wb-group pt-wb-subgroup", ye.setAttribute("role", "group"), ye.setAttribute("aria-label", J), ye.setAttribute("data-pt-level", "group"), ye.setAttribute("data-pt-group", Q), ye.setAttribute("data-pt-collapsible", "1");
       const _e = document.createElement("strong");
       _e.className = "select2-results__group";
-      const Ae = document.createElement("span");
-      Ae.className = "pt-wb-group-title", Ae.textContent = J;
+      const Pe = document.createElement("span");
+      Pe.className = "pt-wb-group-title", Pe.textContent = J;
       const ta = document.createElement("span");
-      ta.className = "pt-wb-group-count", ta.textContent = `(${ne})`, _e.appendChild(Ae), _e.appendChild(ta);
+      ta.className = "pt-wb-group-count", ta.textContent = `(${ne})`, _e.appendChild(Pe), _e.appendChild(ta);
       const kr = document.createElement("ul");
       kr.className = "select2-results__options select2-results__options--nested", kr.setAttribute("role", "none"), ye.classList.toggle("is-expanded", fe), kr.style.display = fe ? "" : "none";
-      for (const jb of se) kr.appendChild(jb);
+      for (const Gb of se) kr.appendChild(Gb);
       return ye.appendChild(_e), ye.appendChild(kr), ye;
-    }, _ = "g:", A = "w:", P = (Q) => {
+    }, _ = "g:", P = "w:", A = (Q) => {
       const J = String(Q ?? "").trim();
-      return J ? J.startsWith(_) ? { type: "group", value: J.slice(_.length).trim() } : J.startsWith(A) ? { type: "item", value: J.slice(A.length).trim() } : { type: "unknown", value: J } : { type: "empty", value: "" };
-    }, C = w.flat && typeof w.flat == "object" ? w.flat : { order: [], groups: {} }, b = C.groups && typeof C.groups == "object" ? C.groups : {}, x = ((d = w == null ? void 0 : w.prefs) == null ? void 0 : d.titles) ?? {}, y = ((u = w == null ? void 0 : w.prefs) == null ? void 0 : u.enabled) ?? {}, k = "已绑定角色", I = "未绑定角色", M = String((x == null ? void 0 : x.bound) ?? "").trim() || k, z = String((x == null ? void 0 : x.unbound) ?? "").trim() || I, O = (y == null ? void 0 : y.bound) !== !1, W = (y == null ? void 0 : y.unbound) !== !1, B = new Set([M, z, k, I].filter(Boolean)), T = new Set([M, k].filter(Boolean)), N = new Set([z, I].filter(Boolean)), L = (Q) => {
+      return J ? J.startsWith(_) ? { type: "group", value: J.slice(_.length).trim() } : J.startsWith(P) ? { type: "item", value: J.slice(P.length).trim() } : { type: "unknown", value: J } : { type: "empty", value: "" };
+    }, S = y.flat && typeof y.flat == "object" ? y.flat : { order: [], groups: {} }, h = S.groups && typeof S.groups == "object" ? S.groups : {}, w = ((d = y == null ? void 0 : y.prefs) == null ? void 0 : d.titles) ?? {}, x = ((u = y == null ? void 0 : y.prefs) == null ? void 0 : u.enabled) ?? {}, C = "已绑定角色", I = "未绑定角色", T = String((w == null ? void 0 : w.bound) ?? "").trim() || C, B = String((w == null ? void 0 : w.unbound) ?? "").trim() || I, O = (x == null ? void 0 : x.bound) !== !1, W = (x == null ? void 0 : x.unbound) !== !1, z = new Set([T, B, C, I].filter(Boolean)), M = new Set([T, C].filter(Boolean)), N = new Set([B, I].filter(Boolean)), R = (Q) => {
       const J = String(Q ?? "").trim();
-      return J ? B.has(J) ? T.has(J) ? M : N.has(J) ? z : J : J : "";
-    }, R = {}, j = /* @__PURE__ */ new Set();
-    for (const [Q, J] of Object.entries(b)) {
+      return J ? z.has(J) ? M.has(J) ? T : N.has(J) ? B : J : J : "";
+    }, D = {}, j = /* @__PURE__ */ new Set();
+    for (const [Q, J] of Object.entries(h)) {
       const ne = String(Q ?? "").trim();
-      if (!ne || B.has(ne)) continue;
-      const se = (Array.isArray(J) ? J : []).map((fe) => String(fe ?? "").trim()).filter((fe) => h.has(fe));
+      if (!ne || z.has(ne)) continue;
+      const se = (Array.isArray(J) ? J : []).map((fe) => String(fe ?? "").trim()).filter((fe) => m.has(fe));
       if (se.length) {
-        R[ne] = se;
+        D[ne] = se;
         for (const fe of se) j.add(fe);
       }
     }
     const U = ({ groupNames: Q, shouldKeep: J }) => {
       const ne = [], se = /* @__PURE__ */ new Set();
       for (const fe of Q) {
-        const ye = b[fe];
+        const ye = h[fe];
         if (Array.isArray(ye))
           for (const _e of ye) {
-            const Ae = String(_e ?? "").trim();
-            !Ae || se.has(Ae) || !h.has(Ae) || j.has(Ae) || J(Ae) && (se.add(Ae), ne.push(Ae));
+            const Pe = String(_e ?? "").trim();
+            !Pe || se.has(Pe) || !m.has(Pe) || j.has(Pe) || J(Pe) && (se.add(Pe), ne.push(Pe));
           }
       }
       return { merged: ne, seen: se };
     }, H = ({ isBound: Q, enabled: J }) => {
       var ye;
       if (!J) return [];
-      const ne = Q ? [M, k, I, z] : [z, I, k, M], { merged: se, seen: fe } = U({
+      const ne = Q ? [T, C, I, B] : [B, I, C, T], { merged: se, seen: fe } = U({
         groupNames: ne,
         shouldKeep: (_e) => {
-          var Ae;
-          return !!((Ae = i == null ? void 0 : i.has) != null && Ae.call(i, _e)) === Q;
+          var Pe;
+          return !!((Pe = i == null ? void 0 : i.has) != null && Pe.call(i, _e)) === Q;
         }
       });
-      for (const _e of m)
+      for (const _e of b)
         !_e || fe.has(_e) || j.has(_e) || !!((ye = i == null ? void 0 : i.has) != null && ye.call(i, _e)) !== Q || (fe.add(_e), se.push(_e));
       return se;
     }, F = H({ isBound: !1, enabled: W }), X = H({ isBound: !0, enabled: O });
-    F.length && (R[z] = F), X.length && (R[M] = X);
-    const ce = new Set([z, M, I, k].filter(Boolean)), be = /* @__PURE__ */ new Set();
-    for (const Q of Object.values(R))
+    F.length && (D[B] = F), X.length && (D[T] = X);
+    const ce = new Set([B, T, I, C].filter(Boolean)), be = /* @__PURE__ */ new Set();
+    for (const Q of Object.values(D))
       for (const J of Q) be.add(J);
-    const ue = m.filter((Q) => !be.has(Q)), qe = /* @__PURE__ */ new Set(), mt = /* @__PURE__ */ new Set(), De = [], Nb = Array.isArray(C.order) ? C.order : [];
-    for (const Q of Nb) {
-      const J = P(Q);
+    const ue = b.filter((Q) => !be.has(Q)), qe = /* @__PURE__ */ new Set(), mt = /* @__PURE__ */ new Set(), De = [], Lb = Array.isArray(S.order) ? S.order : [];
+    for (const Q of Lb) {
+      const J = A(Q);
       if (J.type === "group") {
-        const ne = L(J.value), se = R[ne];
+        const ne = R(J.value), se = D[ne];
         if (!ne || !se || !se.length || qe.has(ne)) continue;
         qe.add(ne);
         const fe = encodeURIComponent(ne), ye = l || (s.groupExpanded.has(fe) ? s.groupExpanded.get(fe) : !1);
@@ -16254,7 +16292,7 @@ async function Xh(e) {
             groupKey: fe,
             title: ne,
             count: se.length,
-            children: se.map((_e) => h.get(_e)).filter(Boolean),
+            children: se.map((_e) => m.get(_e)).filter(Boolean),
             expanded: ye
           })
         );
@@ -16263,12 +16301,12 @@ async function Xh(e) {
       if (J.type === "item") {
         const ne = String(J.value ?? "").trim();
         if (!ne || mt.has(ne) || be.has(ne)) continue;
-        const se = h.get(ne);
+        const se = m.get(ne);
         if (!se) continue;
         mt.add(ne), De.push(se);
       }
     }
-    for (const Q of Object.keys(R)) {
+    for (const Q of Object.keys(D)) {
       if (qe.has(Q)) continue;
       qe.add(Q);
       const J = encodeURIComponent(Q), ne = l || (s.groupExpanded.has(J) ? s.groupExpanded.get(J) : !1);
@@ -16276,15 +16314,15 @@ async function Xh(e) {
         v({
           groupKey: J,
           title: Q,
-          count: R[Q].length,
-          children: R[Q].map((se) => h.get(se)).filter(Boolean),
+          count: D[Q].length,
+          children: D[Q].map((se) => m.get(se)).filter(Boolean),
           expanded: ne
         })
       );
     }
     for (const Q of ue) {
       if (mt.has(Q)) continue;
-      const J = h.get(Q);
+      const J = m.get(Q);
       J && (mt.add(Q), De.push(J));
     }
     const ea = document.createDocumentFragment();
@@ -16304,7 +16342,7 @@ async function Xh(e) {
   }
 }
 function zp(e) {
-  const t = S(), n = t(e);
+  const t = k(), n = t(e);
   if (n.data("ptWorldbookGroupingBound")) return;
   n.data("ptWorldbookGroupingBound", !0);
   let r = null;
@@ -16327,7 +16365,7 @@ function zp(e) {
   };
   n.data("ptWorldbookGroupingCloseMonitorStop", o);
   const a = Ve(() => {
-    Xh(e);
+    Qh(e);
   }, 0), l = () => {
     if (pn.get(e)) return;
     const u = us(e);
@@ -16339,7 +16377,7 @@ function zp(e) {
     d && d.disconnect(), pn.delete(e);
   };
   n.off("select2:open.pt-wb-grouping").on("select2:open.pt-wb-grouping", () => {
-    JS(e), ek(e), s(), a(), setTimeout(l, 0);
+    ek(e), rk(e), s(), a(), setTimeout(l, 0);
     const d = n.closest("#world_popup");
     if (d.length) {
       const p = () => {
@@ -16358,49 +16396,49 @@ function zp(e) {
     }
   }).off("select2:close.pt-wb-grouping").on("select2:close.pt-wb-grouping", () => {
     var u;
-    o(), qh(e);
+    o(), Jh(e);
     const d = us(e);
-    (u = d == null ? void 0 : d.off) == null || u.call(d, "click.pt-wb-grouping"), c(), QS(e), n.closest("#world_popup").off("scroll.pt-wb-grouping"), n.closest("#WIMultiSelector").off("scroll.pt-wb-grouping");
+    (u = d == null ? void 0 : d.off) == null || u.call(d, "click.pt-wb-grouping"), c(), tk(e), n.closest("#world_popup").off("scroll.pt-wb-grouping"), n.closest("#WIMultiSelector").off("scroll.pt-wb-grouping");
   });
 }
 function Op(e) {
-  const n = S()(e), r = n.data("ptWorldbookGroupingCloseMonitorStop");
-  typeof r == "function" && r(), n.removeData("ptWorldbookGroupingCloseMonitorStop"), n.removeData("ptWorldbookGroupingBound"), n.off(".pt-wb-grouping"), qh(e);
+  const n = k()(e), r = n.data("ptWorldbookGroupingCloseMonitorStop");
+  typeof r == "function" && r(), n.removeData("ptWorldbookGroupingCloseMonitorStop"), n.removeData("ptWorldbookGroupingBound"), n.off(".pt-wb-grouping"), Jh(e);
   const o = pn.get(e);
   o && o.disconnect(), pn.delete(e);
 }
-function Jh() {
-  const e = S();
+function Zh() {
+  const e = k();
   return {
     $globalWorldSelect: e("#world_info"),
     $worldEditorSelect: e("#world_editor_select")
   };
 }
 let _i = !1, Ci = null;
-async function tk() {
-  const e = S();
+async function ok() {
+  const e = k();
   if (!(e != null && e.fn)) return !1;
   try {
-    const { $globalWorldSelect: t, $worldEditorSelect: n } = Jh();
+    const { $globalWorldSelect: t, $worldEditorSelect: n } = Zh();
     if (!t.length || !n.length) return !1;
-    VS(), Rl(t[0]), Rl(n[0]);
-    const r = qS(t), o = YS(n);
+    qS(), Rl(t[0]), Rl(n[0]);
+    const r = QS(t), o = JS(n);
     return !r || !o ? !1 : (zp(t[0]), zp(n[0]), oo("world_popup"), oo("WIMultiSelector"), !0);
   } catch {
     return !1;
   }
 }
-function nk() {
+function ik() {
   if (_i) return;
   _i = !0;
   const e = async () => {
-    !_i || await tk() || (Ci = setTimeout(e, 1e3));
+    !_i || await ok() || (Ci = setTimeout(e, 1e3));
   };
   e();
 }
-function rk() {
-  _i = !1, Ci && (clearTimeout(Ci), Ci = null), KS();
-  const { $globalWorldSelect: e, $worldEditorSelect: t } = Jh();
+function sk() {
+  _i = !1, Ci && (clearTimeout(Ci), Ci = null), XS();
+  const { $globalWorldSelect: e, $worldEditorSelect: t } = Zh();
   if (e != null && e.length) {
     if (Op(e[0]), !!e.data("ptWorldbookGroupingSelect2Injected") && hr(e) && typeof e.select2 == "function")
       try {
@@ -16419,12 +16457,12 @@ function rk() {
   }
 }
 function za() {
-  nk();
+  ik();
 }
 function Oa() {
-  rk();
+  sk();
 }
-const Dl = "pt-theme-grouping-state", Qh = "themeGroupingState", un = /* @__PURE__ */ new WeakMap(), Np = /* @__PURE__ */ new WeakMap(), Wl = /* @__PURE__ */ new WeakMap();
+const Dl = "pt-theme-grouping-state", eb = "themeGroupingState", un = /* @__PURE__ */ new WeakMap(), Np = /* @__PURE__ */ new WeakMap(), Wl = /* @__PURE__ */ new WeakMap();
 function Fl(e) {
   let t = Wl.get(e);
   return t || (t = /* @__PURE__ */ new Set(), Wl.set(e, t)), t;
@@ -16434,37 +16472,37 @@ function fs(e) {
   if (!(!t || t.size === 0)) {
     t.clear();
     try {
-      const n = S(), r = gs(e);
+      const n = k(), r = gs(e);
       r != null && r.length && (r.find(".pt-theme-batch-toggle").attr("aria-checked", "false"), r.find("li.pt-theme-batch-selected").removeClass("pt-theme-batch-selected"));
     } catch {
     }
   }
 }
-function ok(e) {
+function ak(e) {
   try {
     return localStorage.getItem(e) || "";
   } catch {
     return "";
   }
 }
-function Zh(e, t) {
+function tb(e, t) {
   try {
     localStorage.setItem(e, t);
   } catch {
   }
 }
-function ik() {
+function lk() {
   try {
     const { node: e } = Oe();
-    return e ? e[Qh] ?? null : null;
+    return e ? e[eb] ?? null : null;
   } catch {
     return null;
   }
 }
-function eb(e) {
+function nb(e) {
   try {
     const { context: t, node: n } = Oe({ create: !0 });
-    return n ? (n[Qh] = e, Gt(t), !0) : !1;
+    return n ? (n[eb] = e, Gt(t), !0) : !1;
   } catch {
     return !1;
   }
@@ -16488,7 +16526,7 @@ function Ul(e) {
   }
   return { groups: n, order: o, collapsed: i };
 }
-function sk(e) {
+function ck(e) {
   if (!e) return null;
   if (typeof e == "string") {
     const t = e.trim();
@@ -16504,14 +16542,14 @@ function sk(e) {
 function br(e) {
   return String(e ?? "").replace(/[?⋮]/g, "").trim();
 }
-function tb(e) {
-  const t = S(), n = t(e), r = /* @__PURE__ */ new Map(), o = /* @__PURE__ */ new Map();
+function rb(e) {
+  const t = k(), n = t(e), r = /* @__PURE__ */ new Map(), o = /* @__PURE__ */ new Map();
   return n.find("option").each((i, s) => {
     const a = String(t(s).val() ?? "").trim(), l = String(t(s).text() ?? "").trim();
     !a || !l || (r.set(a, l), o.has(l) || o.set(l, a));
   }), { valueToText: r, textToValue: o };
 }
-function nb(e) {
+function ob(e) {
   var t, n, r;
   if (!e) return "";
   try {
@@ -16521,14 +16559,14 @@ function nb(e) {
     return br(e.textContent);
   }
 }
-function ak(e, t, n) {
-  const o = S()(e), i = String(o.attr("data-pt-theme") ?? "").trim();
+function dk(e, t, n) {
+  const o = k()(e), i = String(o.attr("data-pt-theme") ?? "").trim();
   if (i) return i;
   const s = String(o.attr("aria-label") ?? "").trim();
   if (s && n.valueToText.has(s)) return s;
   const a = String(o.attr("data-select2-id") ?? "").trim();
   if (a && n.valueToText.has(a)) return a;
-  const l = nb(e), c = n.textToValue.get(l);
+  const l = ob(e), c = n.textToValue.get(l);
   return c || l || br(o.text());
 }
 function jp(e, { maps: t, aliases: n }) {
@@ -16542,7 +16580,7 @@ function jp(e, { maps: t, aliases: n }) {
   const i = ((u = (d = t == null ? void 0 : t.textToValue) == null ? void 0 : d.get) == null ? void 0 : u.call(d, r)) ?? ((f = (p = t == null ? void 0 : t.textToValue) == null ? void 0 : p.get) == null ? void 0 : f.call(p, o));
   return i || o || r;
 }
-function lk(e, { maps: t, aliases: n }) {
+function pk(e, { maps: t, aliases: n }) {
   const r = {
     groups: e != null && e.groups && typeof e.groups == "object" ? e.groups : {},
     order: Array.isArray(e == null ? void 0 : e.order) ? e.order : [],
@@ -16596,42 +16634,42 @@ function Ii(e) {
 }
 function dt() {
   try {
-    const e = ik(), t = sk(e);
+    const e = lk(), t = ck(e);
     if (t) {
       const n = Ul(t);
-      return Zh(Dl, JSON.stringify(n)), n;
+      return tb(Dl, JSON.stringify(n)), n;
     }
   } catch {
   }
   try {
-    const e = ok(Dl);
+    const e = ak(Dl);
     if (!e) return { groups: {}, order: [], collapsed: {} };
     const t = JSON.parse(e), n = Ul(t);
-    return eb(n), n;
+    return nb(n), n;
   } catch {
     return { groups: {}, order: [], collapsed: {} };
   }
 }
 function pt(e) {
   const t = Ul(e);
-  eb(t), Zh(Dl, JSON.stringify(t));
+  nb(t), tb(Dl, JSON.stringify(t));
 }
-function ck(e) {
+function uk(e) {
   const t = dt();
   if (!e || t.groups[e]) return !1;
   t.groups[e] = [], t.collapsed[e] = !1;
   const n = `g:${e}`;
   return t.order = Array.isArray(t.order) ? t.order.filter((r) => r !== n) : [], t.order.unshift(n), pt(t), !0;
 }
-function dk(e) {
+function fk(e) {
   const t = dt();
   return t.groups[e] ? (delete t.groups[e], delete t.collapsed[e], t.order = t.order.filter((n) => n !== `g:${e}`), pt(t), !0) : !1;
 }
-function pk(e, t) {
+function gk(e, t) {
   const n = dt();
   return !t || e === t || !n.groups[e] || n.groups[t] ? !1 : (n.groups[t] = n.groups[e], n.collapsed[t] = n.collapsed[e], delete n.groups[e], delete n.collapsed[e], n.order = n.order.map((r) => r === `g:${e}` ? `g:${t}` : r), pt(n), !0);
 }
-function rb(e, t) {
+function ib(e, t) {
   const n = dt();
   if (!n.groups[t]) return !1;
   for (const r of Object.values(n.groups)) {
@@ -16640,7 +16678,7 @@ function rb(e, t) {
   }
   return n.groups[t].includes(e) || n.groups[t].push(e), n.order = n.order.filter((r) => r !== `t:${e}`), pt(n), !0;
 }
-function uk(e) {
+function mk(e) {
   const t = dt();
   for (const n of Object.values(t.groups)) {
     const r = n.indexOf(e);
@@ -16653,23 +16691,23 @@ function hd(e) {
   const t = Y.getVars();
   e.style.setProperty("--pt-section-bg", t.sectionBg), e.style.setProperty("--pt-border", t.borderColor), e.style.setProperty("--pt-text", t.textColor), e.style.setProperty("--pt-tip", t.tipColor);
 }
-function Pi(e) {
+function Ai(e) {
   var t, n;
   return !!((t = e == null ? void 0 : e.data) != null && t.call(e, "select2")) || ((n = e == null ? void 0 : e.hasClass) == null ? void 0 : n.call(e, "select2-hidden-accessible"));
 }
 function gs(e) {
-  const t = S(), r = t(e).data("select2"), o = r != null && r.$dropdown ? t(r.$dropdown) : t(".select2-container--open .select2-dropdown").first();
+  const t = k(), r = t(e).data("select2"), o = r != null && r.$dropdown ? t(r.$dropdown) : t(".select2-container--open .select2-dropdown").first();
   return o != null && o.length ? o.find(".select2-results__options").first() : null;
 }
-function fk(e) {
+function hk(e) {
   e.find(".pt-theme-group").remove(), e.off(".pt-theme-grouping");
 }
 function Lp() {
-  const t = S()(".select2-container--open .select2-search__field").first();
+  const t = k()(".select2-container--open .select2-search__field").first();
   return String(t.val() ?? "").trim();
 }
 async function Rt(e) {
-  const t = S(), n = gs(e);
+  const t = k(), n = gs(e);
   if (!(n != null && n.length)) return;
   const r = Date.now(), o = Np.get(e) ?? 0;
   if (r - o < 40) return;
@@ -16677,139 +16715,139 @@ async function Rt(e) {
   const s = Lp().length > 0, a = un.get(e);
   a && a.disconnect();
   try {
-    const l = tb(e), c = n.find('li.select2-results__option[aria-selected], li.select2-results__option[role="treeitem"], li.select2-results__option[role="option"]').detach().toArray();
-    if (fk(n), !c.length) return;
+    const l = rb(e), c = n.find('li.select2-results__option[aria-selected], li.select2-results__option[role="treeitem"], li.select2-results__option[role="option"]').detach().toArray();
+    if (hk(n), !c.length) return;
     const d = /* @__PURE__ */ new Map();
-    for (const y of c) {
-      const k = nb(y), I = l.textToValue.get(k);
-      I && d.set(k, I);
+    for (const x of c) {
+      const C = ob(x), I = l.textToValue.get(C);
+      I && d.set(C, I);
     }
     const u = /* @__PURE__ */ new Map(), p = [];
-    for (const y of c) {
-      const k = t(y);
-      k.find(".pt-theme-menu, .pt-theme-batch-toggle").remove(), k.removeClass("pt-theme-batch-selected"), k.removeAttr("data-pt-theme data-pt-theme-text");
-      const I = ak(y, e, l);
-      I && (u.set(I, y), p.push(I));
+    for (const x of c) {
+      const C = t(x);
+      C.find(".pt-theme-menu, .pt-theme-batch-toggle").remove(), C.removeClass("pt-theme-batch-selected"), C.removeAttr("data-pt-theme data-pt-theme-text");
+      const I = dk(x, e, l);
+      I && (u.set(I, x), p.push(I));
     }
     let f = dt();
-    const g = lk(f, { maps: l, aliases: d });
+    const g = pk(f, { maps: l, aliases: d });
     g.changed ? (f = g.state, pt(f)) : f = g.state;
-    const h = f.groups || {}, m = f.collapsed || {}, w = Fl(e), v = ({ groupKey: y, title: k, count: I, children: M, expanded: z }) => {
+    const m = f.groups || {}, b = f.collapsed || {}, y = Fl(e), v = ({ groupKey: x, title: C, count: I, children: T, expanded: B }) => {
       const O = document.createElement("li");
-      O.className = "select2-results__option select2-results__option--group pt-theme-group", O.setAttribute("role", "group"), O.setAttribute("data-pt-group", y);
+      O.className = "select2-results__option select2-results__option--group pt-theme-group", O.setAttribute("role", "group"), O.setAttribute("data-pt-group", x);
       const W = document.createElement("strong");
       W.className = "select2-results__group";
-      const B = document.createElement("span");
-      B.className = "pt-theme-group-title", B.textContent = k;
-      const T = document.createElement("span");
-      T.className = "pt-theme-group-count", T.textContent = `(${I})`;
+      const z = document.createElement("span");
+      z.className = "pt-theme-group-title", z.textContent = C;
+      const M = document.createElement("span");
+      M.className = "pt-theme-group-count", M.textContent = `(${I})`;
       const N = document.createElement("span");
-      N.className = "pt-theme-group-menu", N.textContent = "⋮", N.setAttribute("data-group-name", k), W.appendChild(B), W.appendChild(T), W.appendChild(N);
-      const L = document.createElement("ul");
-      L.className = "select2-results__options select2-results__options--nested", L.setAttribute("role", "none"), O.classList.toggle("is-expanded", z), L.style.display = z ? "" : "none";
-      for (const R of M) L.appendChild(R);
-      return O.appendChild(W), O.appendChild(L), O;
+      N.className = "pt-theme-group-menu", N.textContent = "⋮", N.setAttribute("data-group-name", C), W.appendChild(z), W.appendChild(M), W.appendChild(N);
+      const R = document.createElement("ul");
+      R.className = "select2-results__options select2-results__options--nested", R.setAttribute("role", "none"), O.classList.toggle("is-expanded", B), R.style.display = B ? "" : "none";
+      for (const D of T) R.appendChild(D);
+      return O.appendChild(W), O.appendChild(R), O;
     }, _ = /* @__PURE__ */ new Set();
-    for (const y of Object.values(h))
-      for (const k of y) _.add(k);
-    const A = p.filter((y) => !_.has(y)), P = [], C = /* @__PURE__ */ new Map(), b = f.order || [];
-    for (const [y, k] of Object.entries(h)) {
-      const I = encodeURIComponent(y), M = m[y] || !1, z = s || !M, O = k.map((B) => {
-        const T = u.get(B);
-        if (!T) return null;
-        const N = t(T);
-        N.attr("data-pt-theme", B), l.valueToText.has(B) && N.attr("data-pt-theme-text", l.valueToText.get(B));
-        const L = w.has(B);
-        N.toggleClass("pt-theme-batch-selected", L);
-        const R = document.createElement("span");
-        R.className = "pt-theme-batch-toggle", R.setAttribute("role", "checkbox"), R.setAttribute("aria-checked", L ? "true" : "false"), N.append(R);
+    for (const x of Object.values(m))
+      for (const C of x) _.add(C);
+    const P = p.filter((x) => !_.has(x)), A = [], S = /* @__PURE__ */ new Map(), h = f.order || [];
+    for (const [x, C] of Object.entries(m)) {
+      const I = encodeURIComponent(x), T = b[x] || !1, B = s || !T, O = C.map((z) => {
+        const M = u.get(z);
+        if (!M) return null;
+        const N = t(M);
+        N.attr("data-pt-theme", z), l.valueToText.has(z) && N.attr("data-pt-theme-text", l.valueToText.get(z));
+        const R = y.has(z);
+        N.toggleClass("pt-theme-batch-selected", R);
+        const D = document.createElement("span");
+        D.className = "pt-theme-batch-toggle", D.setAttribute("role", "checkbox"), D.setAttribute("aria-checked", R ? "true" : "false"), N.append(D);
         const j = document.createElement("span");
-        return j.className = "pt-theme-menu", j.textContent = "⋮", j.setAttribute("data-theme-name", B), j.setAttribute("data-current-group", y), N.append(j), T;
+        return j.className = "pt-theme-menu", j.textContent = "⋮", j.setAttribute("data-theme-name", z), j.setAttribute("data-current-group", x), N.append(j), M;
       }).filter(Boolean), W = v({
         groupKey: I,
-        title: y,
+        title: x,
         count: O.length,
         children: O,
-        expanded: z
+        expanded: B
       });
-      C.set(y, W);
+      S.set(x, W);
     }
-    for (const y of b)
-      if (y.startsWith("g:")) {
-        const k = y.substring(2), I = C.get(k);
-        I && (P.push(I), C.delete(k));
-      } else if (y.startsWith("t:")) {
-        const k = y.substring(2);
-        if (!_.has(k)) {
-          const I = u.get(k);
+    for (const x of h)
+      if (x.startsWith("g:")) {
+        const C = x.substring(2), I = S.get(C);
+        I && (A.push(I), S.delete(C));
+      } else if (x.startsWith("t:")) {
+        const C = x.substring(2);
+        if (!_.has(C)) {
+          const I = u.get(C);
           if (I) {
-            const M = t(I);
-            M.attr("data-pt-theme", k), l.valueToText.has(k) && M.attr("data-pt-theme-text", l.valueToText.get(k));
-            const z = w.has(k);
-            M.toggleClass("pt-theme-batch-selected", z);
+            const T = t(I);
+            T.attr("data-pt-theme", C), l.valueToText.has(C) && T.attr("data-pt-theme-text", l.valueToText.get(C));
+            const B = y.has(C);
+            T.toggleClass("pt-theme-batch-selected", B);
             const O = document.createElement("span");
-            O.className = "pt-theme-batch-toggle", O.setAttribute("role", "checkbox"), O.setAttribute("aria-checked", z ? "true" : "false"), M.append(O);
+            O.className = "pt-theme-batch-toggle", O.setAttribute("role", "checkbox"), O.setAttribute("aria-checked", B ? "true" : "false"), T.append(O);
             const W = document.createElement("span");
-            W.className = "pt-theme-menu", W.textContent = "⋮", W.setAttribute("data-theme-name", k), M.append(W), P.push(I);
+            W.className = "pt-theme-menu", W.textContent = "⋮", W.setAttribute("data-theme-name", C), T.append(W), A.push(I);
           }
         }
       }
-    for (const [y, k] of C)
-      P.push(k);
-    for (const y of A)
-      if (!b.includes(`t:${y}`)) {
-        const k = u.get(y);
-        if (!k) continue;
-        const I = t(k);
-        I.attr("data-pt-theme", y), l.valueToText.has(y) && I.attr("data-pt-theme-text", l.valueToText.get(y));
-        const M = w.has(y);
-        I.toggleClass("pt-theme-batch-selected", M);
-        const z = document.createElement("span");
-        z.className = "pt-theme-batch-toggle", z.setAttribute("role", "checkbox"), z.setAttribute("aria-checked", M ? "true" : "false"), I.append(z);
+    for (const [x, C] of S)
+      A.push(C);
+    for (const x of P)
+      if (!h.includes(`t:${x}`)) {
+        const C = u.get(x);
+        if (!C) continue;
+        const I = t(C);
+        I.attr("data-pt-theme", x), l.valueToText.has(x) && I.attr("data-pt-theme-text", l.valueToText.get(x));
+        const T = y.has(x);
+        I.toggleClass("pt-theme-batch-selected", T);
+        const B = document.createElement("span");
+        B.className = "pt-theme-batch-toggle", B.setAttribute("role", "checkbox"), B.setAttribute("aria-checked", T ? "true" : "false"), I.append(B);
         const O = document.createElement("span");
-        O.className = "pt-theme-menu", O.textContent = "⋮", O.setAttribute("data-theme-name", y), I.append(O), P.push(k);
+        O.className = "pt-theme-menu", O.textContent = "⋮", O.setAttribute("data-theme-name", x), I.append(O), A.push(C);
       }
-    const x = document.createDocumentFragment();
-    for (const y of P) x.appendChild(y);
-    n.empty().append(x), n.on("mousedown.pt-theme-grouping mouseup.pt-theme-grouping touchstart.pt-theme-grouping touchend.pt-theme-grouping pointerdown.pt-theme-grouping pointerup.pt-theme-grouping", ".pt-theme-batch-toggle", function(y) {
-      return y.preventDefault(), y.stopPropagation(), y.stopImmediatePropagation(), !1;
-    }), n.on("click.pt-theme-grouping", ".pt-theme-batch-toggle", function(y) {
-      y.preventDefault(), y.stopPropagation(), y.stopImmediatePropagation();
-      const k = t(this).closest("li.select2-results__option"), I = String(k.attr("data-pt-theme") ?? "").trim();
+    const w = document.createDocumentFragment();
+    for (const x of A) w.appendChild(x);
+    n.empty().append(w), n.on("mousedown.pt-theme-grouping mouseup.pt-theme-grouping touchstart.pt-theme-grouping touchend.pt-theme-grouping pointerdown.pt-theme-grouping pointerup.pt-theme-grouping", ".pt-theme-batch-toggle", function(x) {
+      return x.preventDefault(), x.stopPropagation(), x.stopImmediatePropagation(), !1;
+    }), n.on("click.pt-theme-grouping", ".pt-theme-batch-toggle", function(x) {
+      x.preventDefault(), x.stopPropagation(), x.stopImmediatePropagation();
+      const C = t(this).closest("li.select2-results__option"), I = String(C.attr("data-pt-theme") ?? "").trim();
       if (!I) return !1;
-      const M = Fl(e);
-      M.has(I) ? M.delete(I) : M.add(I);
-      const z = M.has(I);
-      return t(this).attr("aria-checked", z ? "true" : "false"), k.toggleClass("pt-theme-batch-selected", z), !1;
-    }), n.on("click.pt-theme-grouping", ".pt-theme-group > .select2-results__group", function(y) {
-      y.preventDefault(), y.stopPropagation();
-      const k = t(this).closest(".pt-theme-group"), I = String(k.attr("data-pt-group") ?? "");
+      const T = Fl(e);
+      T.has(I) ? T.delete(I) : T.add(I);
+      const B = T.has(I);
+      return t(this).attr("aria-checked", B ? "true" : "false"), C.toggleClass("pt-theme-batch-selected", B), !1;
+    }), n.on("click.pt-theme-grouping", ".pt-theme-group > .select2-results__group", function(x) {
+      x.preventDefault(), x.stopPropagation();
+      const C = t(this).closest(".pt-theme-group"), I = String(C.attr("data-pt-group") ?? "");
       if (!I || Lp()) return;
-      const M = !k.hasClass("is-expanded");
-      k.toggleClass("is-expanded", M), k.children("ul.select2-results__options--nested").first().css("display", M ? "" : "none");
-      const z = decodeURIComponent(I), O = dt();
-      O.collapsed = O.collapsed || {}, O.collapsed[z] = !M, pt(O);
-    }), n.on("mousedown.pt-theme-grouping touchstart.pt-theme-grouping", ".pt-theme-group-menu, .pt-theme-menu", function(y) {
-      y.preventDefault(), y.stopPropagation(), y.stopImmediatePropagation();
-      const k = t(this), I = k.attr("data-group-name"), M = k.attr("data-theme-name"), z = k.attr("data-current-group");
-      return I ? mk(k, I, e) : M && gk(k, M, z, e), !1;
-    }), n.on("click.pt-theme-grouping mouseup.pt-theme-grouping", ".pt-theme-group-menu, .pt-theme-menu", function(y) {
-      return y.preventDefault(), y.stopPropagation(), y.stopImmediatePropagation(), !1;
+      const T = !C.hasClass("is-expanded");
+      C.toggleClass("is-expanded", T), C.children("ul.select2-results__options--nested").first().css("display", T ? "" : "none");
+      const B = decodeURIComponent(I), O = dt();
+      O.collapsed = O.collapsed || {}, O.collapsed[B] = !T, pt(O);
+    }), n.on("mousedown.pt-theme-grouping touchstart.pt-theme-grouping", ".pt-theme-group-menu, .pt-theme-menu", function(x) {
+      x.preventDefault(), x.stopPropagation(), x.stopImmediatePropagation();
+      const C = t(this), I = C.attr("data-group-name"), T = C.attr("data-theme-name"), B = C.attr("data-current-group");
+      return I ? yk(C, I, e) : T && bk(C, T, B, e), !1;
+    }), n.on("click.pt-theme-grouping mouseup.pt-theme-grouping", ".pt-theme-group-menu, .pt-theme-menu", function(x) {
+      return x.preventDefault(), x.stopPropagation(), x.stopImmediatePropagation(), !1;
     });
   } finally {
     a && a.observe(n[0], { childList: !0, subtree: !0 });
   }
 }
-function gk(e, t, n, r) {
-  const o = S();
+function bk(e, t, n, r) {
+  const o = k();
   o(".pt-theme-context-menu").remove();
   const i = o("<div>").addClass("pt-theme-context-menu"), s = dt(), a = Fl(r), l = a.size > 0 && a.has(t), c = l ? Array.from(a) : [t], d = o("<div>").addClass("pt-menu-item pt-submenu").text("移动到..."), u = o("<div>").addClass("pt-submenu-list");
   for (const f of Object.keys(s.groups))
     if (l || f !== n) {
-      const g = o("<div>").addClass("pt-menu-item").text(f).on("click", (h) => {
-        h.stopPropagation();
-        for (const m of c)
-          rb(m, f);
+      const g = o("<div>").addClass("pt-menu-item").text(f).on("click", (m) => {
+        m.stopPropagation();
+        for (const b of c)
+          ib(b, f);
         l && fs(r), o(".pt-theme-context-menu").remove(), Rt(r);
       });
       u.append(g);
@@ -16819,7 +16857,7 @@ function gk(e, t, n, r) {
   }), i.append(d), n) {
     const f = o("<div>").addClass("pt-menu-item").text("移出分组").on("click", () => {
       for (const g of c)
-        uk(g);
+        mk(g);
       l && fs(r), o(".pt-theme-context-menu").remove(), Rt(r);
     });
     i.append(f);
@@ -16837,14 +16875,14 @@ function gk(e, t, n, r) {
     o(document).one("click", () => o(".pt-theme-context-menu").remove());
   }, 0);
 }
-function mk(e, t, n) {
-  const r = S();
+function yk(e, t, n) {
+  const r = k();
   r(".pt-theme-context-menu").remove();
   const o = r("<div>").addClass("pt-theme-context-menu"), i = r("<div>").addClass("pt-menu-item").text("重命名").on("click", () => {
     const l = prompt("输入新的分组名称:", t);
-    l && pk(t, l) && (r(".pt-theme-context-menu").remove(), Rt(n));
+    l && gk(t, l) && (r(".pt-theme-context-menu").remove(), Rt(n));
   }), s = r("<div>").addClass("pt-menu-item").text("删除分组").on("click", () => {
-    confirm(`确定要删除分组"${t}"吗?主题将移至未分组。`) && (dk(t), r(".pt-theme-context-menu").remove(), Rt(n));
+    confirm(`确定要删除分组"${t}"吗?主题将移至未分组。`) && (fk(t), r(".pt-theme-context-menu").remove(), Rt(n));
   });
   o.append(i).append(s);
   const a = e.offset();
@@ -16860,8 +16898,8 @@ function mk(e, t, n) {
     r(document).one("click", () => r(".pt-theme-context-menu").remove());
   }, 0);
 }
-function hk(e) {
-  const t = S(), n = t(e);
+function wk(e) {
+  const t = k(), n = t(e);
   if (n.data("ptThemeGroupingBound")) return;
   n.data("ptThemeGroupingBound", !0);
   const r = Ve(() => {
@@ -16883,10 +16921,10 @@ function hk(e) {
     }
     fs(e);
     try {
-      Pi(n) && ((d = (c = n.data("select2")) == null ? void 0 : c.isOpen) != null && d.call(c)) && n.select2("close");
+      Ai(n) && ((d = (c = n.data("select2")) == null ? void 0 : c.isOpen) != null && d.call(c)) && n.select2("close");
     } catch {
     }
-    i(), sb(), Xs();
+    i(), lb(), Xs();
     try {
       hd(e);
     } catch {
@@ -16895,7 +16933,7 @@ function hk(e) {
     c.stopPropagation();
   }, l = () => {
     var c, d;
-    Pi(n) && ((d = (c = n.data("select2")) == null ? void 0 : c.isOpen) != null && d.call(c)) && n.select2("close");
+    Ai(n) && ((d = (c = n.data("select2")) == null ? void 0 : c.isOpen) != null && d.call(c)) && n.select2("close");
   };
   n.off("select2:open.pt-theme-grouping").on("select2:open.pt-theme-grouping", () => {
     r(), setTimeout(o, 0), setTimeout(() => {
@@ -16922,7 +16960,7 @@ function hk(e) {
     if (u.length) {
       const p = () => {
         var f, g;
-        Pi(n) && ((g = (f = n.data("select2")) == null ? void 0 : f.isOpen) != null && g.call(f)) && n.select2("close");
+        Ai(n) && ((g = (f = n.data("select2")) == null ? void 0 : f.isOpen) != null && g.call(f)) && n.select2("close");
       };
       u.off("scroll.pt-theme-grouping").on("scroll.pt-theme-grouping", p);
     }
@@ -16935,55 +16973,55 @@ function hk(e) {
     setTimeout(() => s(), 0), setTimeout(() => s(), 120);
   });
 }
-function bk(e) {
-  const n = S()(e);
+function vk(e) {
+  const n = k()(e);
   n.removeData("ptThemeGroupingBound"), n.off(".pt-theme-grouping");
   const r = un.get(e);
   r && r.disconnect(), un.delete(e);
   const o = n.data("ptDrawerObserver");
   o && (o.disconnect(), n.removeData("ptDrawerObserver")), n.closest(".drawer-content").off(".pt-theme-grouping");
 }
-let Ai = !1, Qr = null;
-function yk(e) {
-  const t = S();
+let Pi = !1, Qr = null;
+function xk(e) {
+  const t = k();
   let n = t("#pt-create-theme-group-btn");
   n.length || (n = t("<div>").attr("id", "pt-create-theme-group-btn").attr("title", "新建主题分组").addClass("menu_button margin0").html('<i class="fa-solid fa-folder-plus"></i>').on("click", () => {
     const r = prompt("输入分组名称:");
     if (!r || !r.trim()) return;
     const o = r.trim();
-    ck(o) ? E.success(`分组"${o}"已创建`, "创建成功") : E.error("该分组已存在或创建失败", "创建失败");
+    uk(o) ? E.success(`分组"${o}"已创建`, "创建成功") : E.error("该分组已存在或创建失败", "创建失败");
   }), t("#ui-preset-save-button").after(n)), t("#pt-theme-group-filter-btn"), t("#pt-theme-group-filter-btn").remove();
 }
-async function wk() {
+async function $k() {
   var t;
-  const e = S();
+  const e = k();
   if (!((t = e == null ? void 0 : e.fn) != null && t.select2))
     return console.log("[ThemeGrouping] Select2 not available"), !1;
   try {
     const n = e("#themes");
-    return n.length ? (Pi(n) || (console.log("[ThemeGrouping] Initializing Select2 on #themes"), n.select2({
+    return n.length ? (Ai(n) || (console.log("[ThemeGrouping] Initializing Select2 on #themes"), n.select2({
       width: "100%",
       minimumResultsForSearch: 5
-    })), hd(n[0]), hk(n[0]), Sk(n[0]), yk(n[0]), oo("dialogue_popup"), console.log("[ThemeGrouping] Initialized successfully"), !0) : (console.log("[ThemeGrouping] #themes element not found"), !1);
+    })), hd(n[0]), wk(n[0]), Ck(n[0]), xk(n[0]), oo("dialogue_popup"), console.log("[ThemeGrouping] Initialized successfully"), !0) : (console.log("[ThemeGrouping] #themes element not found"), !1);
   } catch (n) {
     return console.error("[ThemeGrouping] Initialization error:", n), !1;
   }
 }
 function Na() {
-  if (Ai) return;
-  Ai = !0, console.log("[ThemeGrouping] Starting initialization");
+  if (Pi) return;
+  Pi = !0, console.log("[ThemeGrouping] Starting initialization");
   const e = async () => {
-    if (!Ai) return;
-    await wk() ? Qr = null : Qr = setTimeout(e, 1e3);
+    if (!Pi) return;
+    await $k() ? Qr = null : Qr = setTimeout(e, 1e3);
   };
   e();
 }
 function ja() {
-  console.log("[ThemeGrouping] Destroying"), Ai = !1, Qr && (clearTimeout(Qr), Qr = null);
-  const t = S()("#themes");
-  t != null && t.length && (bk(t[0]), t.off(".theme-drag"));
+  console.log("[ThemeGrouping] Destroying"), Pi = !1, Qr && (clearTimeout(Qr), Qr = null);
+  const t = k()("#themes");
+  t != null && t.length && (vk(t[0]), t.off(".theme-drag"));
 }
-let G = {
+let L = {
   isDragging: !1,
   wasDragging: !1,
   pointerType: null,
@@ -17007,12 +17045,12 @@ let G = {
 function qs(e = 1e3) {
   bd = Date.now() + e;
 }
-function ob(e) {
+function sb(e) {
   var n;
   const t = ((n = e == null ? void 0 : e.originalEvent) == null ? void 0 : n.sourceCapabilities) || (e == null ? void 0 : e.sourceCapabilities);
   return !!(t != null && t.firesTouchEvents);
 }
-function vk(e, t) {
+function Sk(e, t) {
   if (Ei = { x: e, y: t }, typeof requestAnimationFrame != "function") {
     Dp(e, t);
     return;
@@ -17020,58 +17058,58 @@ function vk(e, t) {
   Qn === null && (Qn = requestAnimationFrame(() => {
     Qn = null;
     const n = Ei;
-    Ei = null, !(!n || !G.isDragging) && Dp(n.x, n.y);
+    Ei = null, !(!n || !L.isDragging) && Dp(n.x, n.y);
   }));
 }
 function yd(e) {
   e && (typeof e.preventDefault == "function" && e.preventDefault(), typeof e.stopImmediatePropagation == "function" && e.stopImmediatePropagation(), typeof e.stopPropagation == "function" && e.stopPropagation());
 }
-function xk(e) {
+function kk(e) {
   var n, r;
   if (!e) return { x: 0, y: 0 };
   const t = ((n = e.changedTouches) == null ? void 0 : n[0]) || ((r = e.touches) == null ? void 0 : r[0]);
   return t ? { x: t.clientX, y: t.clientY } : { x: e.clientX, y: e.clientY };
 }
 function Zn(e) {
-  if (!G.isDragging) return;
+  if (!L.isDragging) return;
   yd(e);
-  const { x: t, y: n } = xk(e);
-  ab(t, n), G.wasDragging = !0, setTimeout(() => {
-    G.wasDragging = !1;
+  const { x: t, y: n } = kk(e);
+  cb(t, n), L.wasDragging = !0, setTimeout(() => {
+    L.wasDragging = !1;
   }, 150), setTimeout(() => {
-    S()(".select2-results__option--highlighted").removeClass("select2-results__option--highlighted");
+    k()(".select2-results__option--highlighted").removeClass("select2-results__option--highlighted");
   }, 0), Xs({ preserveWasDragging: !0 });
 }
-function ib(e) {
-  !G.isDragging && !G.wasDragging || yd(e);
+function ab(e) {
+  !L.isDragging && !L.wasDragging || yd(e);
 }
-function $k(e) {
-  G.isDragging && yd(e);
+function _k(e) {
+  L.isDragging && yd(e);
 }
 function Hl(e) {
-  G.touchActive && (!G.touchArmed && !G.isDragging || (qs(), e != null && e.cancelable && typeof e.preventDefault == "function" && e.preventDefault()));
+  L.touchActive && (!L.touchArmed && !L.isDragging || (qs(), e != null && e.cancelable && typeof e.preventDefault == "function" && e.preventDefault()));
 }
-function Sk(e) {
-  const t = S(), n = t(e);
+function Ck(e) {
+  const t = k(), n = t(e);
   n.off("select2:selecting.theme-drag").on("select2:selecting.theme-drag", (r) => {
-    (G.isDragging || G.wasDragging) && r.preventDefault();
+    (L.isDragging || L.wasDragging) && r.preventDefault();
   }), n.off("select2:selecting.pt-theme-batch").on("select2:selecting.pt-theme-batch", (r) => {
     var s, a;
     const o = (a = (s = r == null ? void 0 : r.params) == null ? void 0 : s.originalEvent) == null ? void 0 : a.target;
     if (!o) return;
     const i = t(o);
     (i.hasClass("pt-theme-batch-toggle") || i.closest(".pt-theme-batch-toggle").length) && r.preventDefault();
-  }), e != null && e.addEventListener && !e.__ptThemeGroupingChangeCaptureBound && (e.__ptThemeGroupingChangeCaptureBound = !0, e.addEventListener("change", $k, !0)), n.on("select2:open.theme-drag", () => {
-    setTimeout(() => kk(), 100);
+  }), e != null && e.addEventListener && !e.__ptThemeGroupingChangeCaptureBound && (e.__ptThemeGroupingChangeCaptureBound = !0, e.addEventListener("change", _k, !0)), n.on("select2:open.theme-drag", () => {
+    setTimeout(() => Ik(), 100);
   }), n.on("select2:close.theme-drag", () => {
-    sb(), t(".pt-theme-context-menu").remove(), Xs();
+    lb(), t(".pt-theme-context-menu").remove(), Xs();
   });
 }
-function kk() {
-  const e = S(), t = e(".select2-container--open .select2-results").first();
+function Ik() {
+  const e = k(), t = e(".select2-container--open .select2-results").first();
   if (t.length) {
     if (!ms) {
-      ms = !0, document.addEventListener("mouseup", Zn, !0), document.addEventListener("touchend", Zn, !0), document.addEventListener("touchcancel", Zn, !0), document.addEventListener("click", ib, !0);
+      ms = !0, document.addEventListener("mouseup", Zn, !0), document.addEventListener("touchend", Zn, !0), document.addEventListener("touchcancel", Zn, !0), document.addEventListener("click", ab, !0);
       try {
         document.addEventListener("touchmove", Hl, { capture: !0, passive: !1 });
       } catch {
@@ -17079,35 +17117,35 @@ function kk() {
       }
     }
     t.on("mousedown.theme-drag", ".select2-results__option:not(.pt-theme-group), .pt-theme-group > .select2-results__group", Gp), t.on("touchstart.theme-drag", ".select2-results__option:not(.pt-theme-group), .pt-theme-group > .select2-results__group", Gp), t.on("click.theme-drag", ".select2-results__option", function(n) {
-      if (G.wasDragging)
-        return n.preventDefault(), n.stopPropagation(), n.stopImmediatePropagation(), G.wasDragging = !1, !1;
-    }), e(document).on("mousemove.theme-drag touchmove.theme-drag", _k), e(document).on("mouseup.theme-drag touchend.theme-drag touchcancel.theme-drag", Ck);
+      if (L.wasDragging)
+        return n.preventDefault(), n.stopPropagation(), n.stopImmediatePropagation(), L.wasDragging = !1, !1;
+    }), e(document).on("mousemove.theme-drag touchmove.theme-drag", Ak), e(document).on("mouseup.theme-drag touchend.theme-drag touchcancel.theme-drag", Pk);
   }
 }
-function sb() {
-  const e = S();
-  e(".select2-results").off(".theme-drag"), e(document).off(".theme-drag"), ms && (ms = !1, document.removeEventListener("mouseup", Zn, !0), document.removeEventListener("touchend", Zn, !0), document.removeEventListener("touchcancel", Zn, !0), document.removeEventListener("click", ib, !0), document.removeEventListener("touchmove", Hl, !0)), Vl();
+function lb() {
+  const e = k();
+  e(".select2-results").off(".theme-drag"), e(document).off(".theme-drag"), ms && (ms = !1, document.removeEventListener("mouseup", Zn, !0), document.removeEventListener("touchend", Zn, !0), document.removeEventListener("touchcancel", Zn, !0), document.removeEventListener("click", ab, !0), document.removeEventListener("touchmove", Hl, !0)), Vl();
 }
 function Gp(e) {
-  const t = S(), n = t(e.currentTarget);
+  const t = k(), n = t(e.currentTarget);
   if (t(e.target).hasClass("pt-theme-menu") || t(e.target).hasClass("pt-theme-group-menu") || t(e.target).hasClass("pt-theme-batch-toggle")) return;
   const r = e.type === "touchstart";
-  if (!r && (G.touchActive || Date.now() < bd || ob(e))) return;
-  r && qs(), G.longPressTimer && (clearTimeout(G.longPressTimer), G.longPressTimer = null);
+  if (!r && (L.touchActive || Date.now() < bd || sb(e))) return;
+  r && qs(), L.longPressTimer && (clearTimeout(L.longPressTimer), L.longPressTimer = null);
   const o = r ? e.originalEvent.touches[0].clientX : e.clientX, i = r ? e.originalEvent.touches[0].clientY : e.clientY;
-  G.pointerType = r ? "touch" : "mouse", G.touchActive = r, G.touchArmed = !1, G.startX = o, G.startY = i, G.lastX = o, G.lastY = i;
+  L.pointerType = r ? "touch" : "mouse", L.touchActive = r, L.touchArmed = !1, L.startX = o, L.startY = i, L.lastX = o, L.lastY = i;
   const s = () => {
-    r && (G.longPressTimer = setTimeout(() => {
-      if (G.longPressTimer = null, !G.touchActive || G.isDragging) return;
-      const p = Math.abs(G.lastX - G.startX), f = Math.abs(G.lastY - G.startY);
-      p > G.armTolerance || f > G.armTolerance || (G.touchArmed = !0);
-    }, G.longPressDelay));
+    r && (L.longPressTimer = setTimeout(() => {
+      if (L.longPressTimer = null, !L.touchActive || L.isDragging) return;
+      const p = Math.abs(L.lastX - L.startX), f = Math.abs(L.lastY - L.startY);
+      p > L.armTolerance || f > L.armTolerance || (L.touchArmed = !0);
+    }, L.longPressDelay));
   }, a = n.closest(".pt-theme-group");
   if (a.length && n.hasClass("select2-results__group")) {
     const p = a.attr("data-pt-group");
     if (p) {
       const f = decodeURIComponent(p);
-      G.draggedGroup = f, G.draggedThemeText = f, G.draggedElement = a[0], s();
+      L.draggedGroup = f, L.draggedThemeText = f, L.draggedElement = a[0], s();
       return;
     }
   }
@@ -17117,52 +17155,52 @@ function Gp(e) {
   u || d.find("option").each(function() {
     if (t(this).text() === l)
       return u = t(this).val(), !1;
-  }), G.draggedTheme = u || l, G.draggedThemeText = l, G.draggedElement = n[0], s();
+  }), L.draggedTheme = u || l, L.draggedThemeText = l, L.draggedElement = n[0], s();
 }
-function _k(e) {
-  const t = S();
-  if (!G.draggedTheme && !G.draggedGroup || e.type === "mousemove" && (G.touchActive || Date.now() < bd || ob(e))) return;
+function Ak(e) {
+  const t = k();
+  if (!L.draggedTheme && !L.draggedGroup || e.type === "mousemove" && (L.touchActive || Date.now() < bd || sb(e))) return;
   const n = e.type === "touchmove";
   n && qs();
   const r = n ? e.originalEvent.touches[0].clientX : e.clientX, o = n ? e.originalEvent.touches[0].clientY : e.clientY;
-  G.lastX = r, G.lastY = o;
-  const i = Math.abs(r - G.startX), s = Math.abs(o - G.startY);
-  G.longPressTimer && (i > G.threshold || s > G.threshold) && (clearTimeout(G.longPressTimer), G.longPressTimer = null), G.isDragging || (e.type === "mousemove" && (i > G.threshold || s > G.threshold) || n && G.touchArmed && (i > G.threshold || s > G.threshold)) && Rp(t(G.draggedElement), r, o), G.isDragging && (e.preventDefault(), Ik(r, o), vk(r, o));
+  L.lastX = r, L.lastY = o;
+  const i = Math.abs(r - L.startX), s = Math.abs(o - L.startY);
+  L.longPressTimer && (i > L.threshold || s > L.threshold) && (clearTimeout(L.longPressTimer), L.longPressTimer = null), L.isDragging || (e.type === "mousemove" && (i > L.threshold || s > L.threshold) || n && L.touchArmed && (i > L.threshold || s > L.threshold)) && Rp(t(L.draggedElement), r, o), L.isDragging && (e.preventDefault(), Ek(r, o), Sk(r, o));
 }
-function Ck(e) {
+function Pk(e) {
   var t, n;
-  if (G.longPressTimer && (clearTimeout(G.longPressTimer), G.longPressTimer = null), (e.type === "touchend" || e.type === "touchcancel") && qs(), G.isDragging) {
+  if (L.longPressTimer && (clearTimeout(L.longPressTimer), L.longPressTimer = null), (e.type === "touchend" || e.type === "touchcancel") && qs(), L.isDragging) {
     e.preventDefault(), e.stopPropagation(), e.stopImmediatePropagation();
-    const o = e.type === "touchend" || e.type === "touchcancel" ? ((t = e.originalEvent.changedTouches) == null ? void 0 : t[0]) || ((n = e.originalEvent.touches) == null ? void 0 : n[0]) : null, i = o ? o.clientX : e.clientX ?? G.lastX ?? G.startX ?? 0, s = o ? o.clientY : e.clientY ?? G.lastY ?? G.startY ?? 0;
-    ab(i, s), G.wasDragging = !0, setTimeout(() => {
-      G.wasDragging = !1;
+    const o = e.type === "touchend" || e.type === "touchcancel" ? ((t = e.originalEvent.changedTouches) == null ? void 0 : t[0]) || ((n = e.originalEvent.touches) == null ? void 0 : n[0]) : null, i = o ? o.clientX : e.clientX ?? L.lastX ?? L.startX ?? 0, s = o ? o.clientY : e.clientY ?? L.lastY ?? L.startY ?? 0;
+    cb(i, s), L.wasDragging = !0, setTimeout(() => {
+      L.wasDragging = !1;
     }, 100), setTimeout(() => {
-      S()(".select2-results__option--highlighted").removeClass("select2-results__option--highlighted");
+      k()(".select2-results__option--highlighted").removeClass("select2-results__option--highlighted");
     }, 0);
   }
   Xs({ preserveWasDragging: !0 });
 }
 function Rp(e, t, n) {
-  const r = S();
-  if (G.isDragging) return;
-  G.longPressTimer && (clearTimeout(G.longPressTimer), G.longPressTimer = null), G.touchArmed = !1, G.isDragging = !0, G.ghostElement && (r(G.ghostElement).remove(), G.ghostElement = null), r(".pt-theme-drag-ghost").remove();
-  const o = r("<div>").addClass("pt-theme-drag-ghost").text(G.draggedThemeText || G.draggedTheme).css({
+  const r = k();
+  if (L.isDragging) return;
+  L.longPressTimer && (clearTimeout(L.longPressTimer), L.longPressTimer = null), L.touchArmed = !1, L.isDragging = !0, L.ghostElement && (r(L.ghostElement).remove(), L.ghostElement = null), r(".pt-theme-drag-ghost").remove();
+  const o = r("<div>").addClass("pt-theme-drag-ghost").text(L.draggedThemeText || L.draggedTheme).css({
     left: t + 10 + "px",
     top: n + 10 + "px",
     padding: "8px 12px",
     borderRadius: "4px",
     opacity: 0.9
   });
-  r("body").append(o), G.ghostElement = o[0], G.pointerType !== "touch" && e.addClass("pt-theme-dragging");
+  r("body").append(o), L.ghostElement = o[0], L.pointerType !== "touch" && e.addClass("pt-theme-dragging");
 }
-function Ik(e, t) {
-  G.ghostElement && $(G.ghostElement).css({
+function Ek(e, t) {
+  L.ghostElement && $(L.ghostElement).css({
     left: e + 10 + "px",
     top: t + 10 + "px"
   });
 }
 function Dp(e, t) {
-  const n = S();
+  const n = k();
   n(".pt-theme-drop-target").removeClass("pt-theme-drop-target");
   const r = document.elementsFromPoint(e, t);
   for (const o of r) {
@@ -17174,7 +17212,7 @@ function Dp(e, t) {
   }
 }
 function Wp(e) {
-  const n = S()(e).closest(".pt-theme-group");
+  const n = k()(e).closest(".pt-theme-group");
   if (!n.length) return null;
   const r = String(n.attr("data-pt-group") ?? "").trim();
   if (!r) return null;
@@ -17184,16 +17222,16 @@ function Wp(e) {
     return r;
   }
 }
-function Pk(e) {
-  const t = S();
+function Tk(e) {
+  const t = k();
   for (const n of e) {
     const r = t(n).closest("li.select2-results__option");
-    if (!(!r.length || r.hasClass("pt-theme-group") || G.draggedElement && r[0] === G.draggedElement || r.hasClass("pt-theme-dragging") || !String(r.attr("data-pt-theme") ?? "").trim()))
+    if (!(!r.length || r.hasClass("pt-theme-group") || L.draggedElement && r[0] === L.draggedElement || r.hasClass("pt-theme-dragging") || !String(r.attr("data-pt-theme") ?? "").trim()))
       return r;
   }
   return null;
 }
-function Ak(e, t, { beforeThemeValue: n = null } = {}) {
+function Mk(e, t, { beforeThemeValue: n = null } = {}) {
   const r = dt(), o = r.groups || {}, i = o[t];
   if (!Array.isArray(i)) return !1;
   const s = String(e ?? "").trim();
@@ -17216,16 +17254,16 @@ function Ak(e, t, { beforeThemeValue: n = null } = {}) {
   }
   return a.push(s), pt(r), !0;
 }
-function ab(e, t) {
+function cb(e, t) {
   var u, p;
-  const n = S(), r = document.elementsFromPoint(e, t);
+  const n = k(), r = document.elementsFromPoint(e, t);
   if (!r.some((f) => n(f).closest(".select2-container--open").length)) {
     Vl();
     return;
   }
   let i = null, s = null;
-  const a = Pk(r), l = a ? String(a.attr("data-pt-theme") ?? "").trim() : null, c = a != null && a.length ? Wp(a[0]) : null;
-  if (G.draggedTheme && !G.draggedGroup && (i = c, !i))
+  const a = Tk(r), l = a ? String(a.attr("data-pt-theme") ?? "").trim() : null, c = a != null && a.length ? Wp(a[0]) : null;
+  if (L.draggedTheme && !L.draggedGroup && (i = c, !i))
     for (const f of r) {
       const g = Wp(f);
       if (g) {
@@ -17237,75 +17275,75 @@ function ab(e, t) {
   if (d.length && !i) {
     const f = d.children(".select2-results__option, .pt-theme-group").toArray();
     for (let g = 0; g < f.length; g++) {
-      const h = f[g], m = n(h), v = (m.hasClass("pt-theme-group") && m.children(".select2-results__group").first()[0] || h).getBoundingClientRect(), _ = v.top + v.height / 2;
+      const m = f[g], b = n(m), v = (b.hasClass("pt-theme-group") && b.children(".select2-results__group").first()[0] || m).getBoundingClientRect(), _ = v.top + v.height / 2;
       if (t < _) {
-        if (m.hasClass("pt-theme-group")) {
-          const A = m.attr("data-pt-group");
-          A && (s = `g:${decodeURIComponent(A)}`);
+        if (b.hasClass("pt-theme-group")) {
+          const P = b.attr("data-pt-group");
+          P && (s = `g:${decodeURIComponent(P)}`);
         } else {
-          const A = String(m.attr("data-pt-theme") ?? "").trim();
-          A && (s = `t:${A}`);
+          const P = String(b.attr("data-pt-theme") ?? "").trim();
+          P && (s = `t:${P}`);
         }
         break;
       }
     }
   }
-  if (i && G.draggedTheme) {
-    const f = n("#themes"), g = String(G.draggedTheme ?? "").trim(), h = String(G.draggedThemeText ?? "").trim();
-    let m = null;
+  if (i && L.draggedTheme) {
+    const f = n("#themes"), g = String(L.draggedTheme ?? "").trim(), m = String(L.draggedThemeText ?? "").trim();
+    let b = null;
     if (g && f.find("option").each(function() {
-      const w = String(n(this).val() ?? "").trim();
-      if (w && w === g)
-        return m = w, !1;
-    }), !m && h && f.find("option").each(function() {
-      const w = n(this), v = String(w.val() ?? "").trim(), _ = String(w.text() ?? "").trim();
-      if (v && _ === h)
-        return m = v, !1;
-    }), m)
-      if (l && c === i && l !== m) {
-        const w = (p = (u = a == null ? void 0 : a[0]) == null ? void 0 : u.getBoundingClientRect) == null ? void 0 : p.call(u), v = w ? t > w.top + w.height / 2 : !1;
+      const y = String(n(this).val() ?? "").trim();
+      if (y && y === g)
+        return b = y, !1;
+    }), !b && m && f.find("option").each(function() {
+      const y = n(this), v = String(y.val() ?? "").trim(), _ = String(y.text() ?? "").trim();
+      if (v && _ === m)
+        return b = v, !1;
+    }), b)
+      if (l && c === i && l !== b) {
+        const y = (p = (u = a == null ? void 0 : a[0]) == null ? void 0 : u.getBoundingClientRect) == null ? void 0 : p.call(u), v = y ? t > y.top + y.height / 2 : !1;
         let _ = l;
         if (v) {
-          const A = a.nextAll("li.select2-results__option").not(".pt-theme-group").filter((P, C) => !!String(n(C).attr("data-pt-theme") ?? "").trim()).first();
-          _ = A.length ? String(A.attr("data-pt-theme") ?? "").trim() : null;
+          const P = a.nextAll("li.select2-results__option").not(".pt-theme-group").filter((A, S) => !!String(n(S).attr("data-pt-theme") ?? "").trim()).first();
+          _ = P.length ? String(P.attr("data-pt-theme") ?? "").trim() : null;
         }
-        Ak(m, i, { beforeThemeValue: _ }) && setTimeout(() => void Rt(f[0]), 0);
+        Mk(b, i, { beforeThemeValue: _ }) && setTimeout(() => void Rt(f[0]), 0);
       } else
-        rb(m, i) && (setTimeout(() => void Rt(f[0]), 0), E.success(`已将主题添加到分组"${i}"`, "添加成功"));
-  } else if (G.draggedGroup || G.draggedTheme) {
+        ib(b, i) && (setTimeout(() => void Rt(f[0]), 0), E.success(`已将主题添加到分组"${i}"`, "添加成功"));
+  } else if (L.draggedGroup || L.draggedTheme) {
     const f = dt();
     let g;
-    G.draggedGroup ? g = `g:${G.draggedGroup}` : G.draggedTheme && (g = `t:${G.draggedTheme}`);
-    const h = n("#themes"), m = h.length ? tb(h[0]) : { textToValue: /* @__PURE__ */ new Map() }, w = [];
+    L.draggedGroup ? g = `g:${L.draggedGroup}` : L.draggedTheme && (g = `t:${L.draggedTheme}`);
+    const m = n("#themes"), b = m.length ? rb(m[0]) : { textToValue: /* @__PURE__ */ new Map() }, y = [];
     if (d.length) {
       const v = d.children(".select2-results__option, .pt-theme-group").toArray();
       for (const _ of v) {
-        const A = n(_);
-        if (A.hasClass("pt-theme-group")) {
-          const x = String(A.attr("data-pt-group") ?? "").trim();
-          x && w.push(`g:${decodeURIComponent(x)}`);
+        const P = n(_);
+        if (P.hasClass("pt-theme-group")) {
+          const w = String(P.attr("data-pt-group") ?? "").trim();
+          w && y.push(`g:${decodeURIComponent(w)}`);
           continue;
         }
-        const P = String(A.attr("data-pt-theme") ?? "").trim(), C = m.textToValue.get(br(A.text())), b = P || C;
-        b && w.push(`t:${b}`);
+        const A = String(P.attr("data-pt-theme") ?? "").trim(), S = b.textToValue.get(br(P.text())), h = A || S;
+        h && y.push(`t:${h}`);
       }
     }
     if (g) {
-      const _ = (w.length ? w : Array.isArray(f.order) ? f.order.slice() : []).filter((P) => P !== g);
-      let A = s ? _.indexOf(s) : -1;
-      A === -1 && (A = _.length), _.splice(A, 0, g), f.order = _, pt(f), h.length && setTimeout(() => void Rt(h[0]), 0);
+      const _ = (y.length ? y : Array.isArray(f.order) ? f.order.slice() : []).filter((A) => A !== g);
+      let P = s ? _.indexOf(s) : -1;
+      P === -1 && (P = _.length), _.splice(P, 0, g), f.order = _, pt(f), m.length && setTimeout(() => void Rt(m[0]), 0);
     }
   }
   Vl();
 }
 function Vl() {
-  const e = S();
-  G.ghostElement && (e(G.ghostElement).remove(), G.ghostElement = null), Qn !== null && typeof cancelAnimationFrame == "function" && (cancelAnimationFrame(Qn), Qn = null), Ei = null, e(".pt-theme-drag-ghost").remove(), e(".pt-theme-dragging").removeClass("pt-theme-dragging"), e(".pt-theme-drop-target").removeClass("pt-theme-drop-target");
+  const e = k();
+  L.ghostElement && (e(L.ghostElement).remove(), L.ghostElement = null), Qn !== null && typeof cancelAnimationFrame == "function" && (cancelAnimationFrame(Qn), Qn = null), Ei = null, e(".pt-theme-drag-ghost").remove(), e(".pt-theme-dragging").removeClass("pt-theme-dragging"), e(".pt-theme-drop-target").removeClass("pt-theme-drop-target");
 }
 function Xs({ preserveWasDragging: e = !1 } = {}) {
-  G.longPressTimer && clearTimeout(G.longPressTimer), G = {
+  L.longPressTimer && clearTimeout(L.longPressTimer), L = {
     isDragging: !1,
-    wasDragging: e ? !!G.wasDragging : !1,
+    wasDragging: e ? !!L.wasDragging : !1,
     pointerType: null,
     touchActive: !1,
     touchArmed: !1,
@@ -17324,7 +17362,7 @@ function Xs({ preserveWasDragging: e = !1 } = {}) {
     ghostElement: null
   };
 }
-function Ek() {
+function Bk() {
   var e, t;
   try {
     return ((t = (e = V.API).getLoadedPresetName) == null ? void 0 : t.call(e)) ?? null;
@@ -17332,7 +17370,7 @@ function Ek() {
     return null;
   }
 }
-function lb() {
+function db() {
   const e = pe();
   return {
     entryStatesPanelEnabled: !!e.entryStatesPanelEnabled,
@@ -17347,48 +17385,48 @@ function lb() {
     presetListGroupingEnabled: !!e.presetListGroupingEnabled
   };
 }
-function Tk(e) {
+function zk(e) {
   const t = pe();
   t.entryStatesPanelEnabled = !!e, ze(t);
 }
-function Mk(e) {
+function Ok(e) {
   const t = pe();
   t.entryGroupingEnabled = !!e, ze(t);
 }
-function Bk(e) {
+function Nk(e) {
   const t = pe();
   t.entryMoreBtnEnabled = !!e, ze(t);
 }
-function zk(e) {
+function jk(e) {
   const t = pe();
   t.worldbookEntryGroupingEnabled = !!e, ze(t);
 }
-function Ok(e) {
+function Lk(e) {
   const t = pe();
   t.worldbookGroupingEnabled = !!e, ze(t);
 }
-function Nk(e) {
+function Gk(e) {
   const t = pe();
   t.worldbookCommonEnabled = !!e, ze(t);
 }
-function jk(e) {
+function Rk(e) {
   const t = pe();
   t.regexScriptGroupingEnabled = !!e, ze(t);
 }
-function Lk(e) {
+function Dk(e) {
   const t = pe();
   t.themeGroupingEnabled = !!e, ze(t);
 }
-function Gk(e) {
+function Wk(e) {
   const t = pe();
   t.presetListGroupingEnabled = !!e, ze(t);
 }
-async function Rk(e) {
+async function Fk(e) {
   const t = !!e, n = xr() !== !1;
   if (t !== n) {
-    bm(t), localStorage.setItem("preset-transfer-regex-binding-enabled", String(t));
+    wm(t), localStorage.setItem("preset-transfer-regex-binding-enabled", String(t));
     try {
-      const r = Ek();
+      const r = Bk();
       if (r)
         if (t)
           await ar(null, r);
@@ -17404,16 +17442,16 @@ async function Rk(e) {
   }
 }
 function Xe() {
-  const e = lb();
-  ai == null || ai(e), e.entryStatesPanelEnabled || e.regexBindingEnabled ? Bm() : (zm(), ii == null || ii()), e.entryGroupingEnabled ? yi == null || yi() : bi == null || bi(), e.regexScriptGroupingEnabled ? Pa == null || Pa() : Aa == null || Aa(), e.worldbookEntryGroupingEnabled ? Ea == null || Ea() : Ta == null || Ta(), e.worldbookGroupingEnabled ? za == null || za() : Oa == null || Oa(), oh(!!e.worldbookCommonEnabled), e.themeGroupingEnabled ? Na == null || Na() : ja == null || ja(), e.presetListGroupingEnabled ? ha == null || ha() : ba == null || ba("#settings_preset_openai"), e.entryMoreBtnEnabled ? hh() : bh();
+  const e = db();
+  ai == null || ai(e), e.entryStatesPanelEnabled || e.regexBindingEnabled ? Om() : (Nm(), ii == null || ii()), e.entryGroupingEnabled ? yi == null || yi() : bi == null || bi(), e.regexScriptGroupingEnabled ? Aa == null || Aa() : Pa == null || Pa(), e.worldbookEntryGroupingEnabled ? Ea == null || Ea() : Ta == null || Ta(), e.worldbookGroupingEnabled ? za == null || za() : Oa == null || Oa(), sh(!!e.worldbookCommonEnabled), e.themeGroupingEnabled ? Na == null || Na() : ja == null || ja(), e.presetListGroupingEnabled ? ha == null || ha() : ba == null || ba("#settings_preset_openai"), e.entryMoreBtnEnabled ? yh() : wh();
 }
 const Ti = "pt-entry-beautify-modal", wd = /* @__PURE__ */ new Map();
-let Dk = 0;
+let Uk = 0;
 function fn(e, t) {
   var n;
   (n = E[e]) == null || n.call(E, t);
 }
-function Wk() {
+function Hk() {
   var e, t;
   try {
     return ((t = (e = V.API).getLoadedPresetName) == null ? void 0 : t.call(e)) ?? null;
@@ -17422,7 +17460,7 @@ function Wk() {
   }
 }
 function Sr() {
-  return S()(`#${Ti}`);
+  return k()(`#${Ti}`);
 }
 function Zr(e) {
   return wd.get(String(e ?? "")) ?? null;
@@ -17432,7 +17470,7 @@ function er(e) {
     throw new Error("Missing beautify session identifier.");
   return wd.set(String(e.identifier), e), e;
 }
-function Fk({
+function Vk({
   identifier: e,
   apiInfo: t,
   entryName: n,
@@ -17475,7 +17513,7 @@ function vd(e = {}, t = {}) {
     maxDepth: r.maxDepth ?? n.maxDepth ?? null
   };
 }
-function Uk(e) {
+function Kk(e) {
   var n, r;
   if (!e) return null;
   const t = String(e.referenceIndex ?? "");
@@ -17497,13 +17535,13 @@ function La() {
   const e = Sr();
   e.length && (Wn(e), e.remove());
 }
-function Hk(e, t, n) {
+function Yk(e, t, n) {
   const r = ko(t), o = String(n ?? "");
   return !o.trim() || !String(e ?? "").trim() ? r : Sg(e, r, o);
 }
 function Kl(e = Sr()) {
   if (!(e != null && e.length)) return;
-  const t = String(e.find("#pt-beautify-find-regex").val() ?? ""), n = String(e.find("#pt-beautify-replace-string").val() ?? ""), r = String(e.find("#pt-beautify-sample-text").val() ?? ""), o = Hk(t, n, r), i = e.find("#pt-beautify-preview-render")[0];
+  const t = String(e.find("#pt-beautify-find-regex").val() ?? ""), n = String(e.find("#pt-beautify-replace-string").val() ?? ""), r = String(e.find("#pt-beautify-sample-text").val() ?? ""), o = Yk(t, n, r), i = e.find("#pt-beautify-preview-render")[0];
   i && (i.srcdoc = kg(o));
 }
 function tr(e = Sr(), t = null) {
@@ -17515,7 +17553,7 @@ function tr(e = Sr(), t = null) {
     i && r.activeGenerationMode === "create" ? "后台生成中..." : "AI 生成正则"
   ), Kl(e);
 }
-function Vk(e, t) {
+function qk(e, t) {
   var i;
   const n = q(), r = t === "revise" ? "根据修改意见更新的正则" : t === "variant" ? "重新生成的新版本正则" : "AI 生成的正则";
   E.success(`“${e.entryName}”的${r}已完成。`);
@@ -17526,19 +17564,19 @@ function Vk(e, t) {
   }
   (i = n.alert) == null || i.call(n, o), e.apiInfo && Yl(e.identifier, e.apiInfo);
 }
-async function Kk(e, t) {
+async function Xk(e, t) {
   const n = Zr(e);
   if (!n)
     throw new Error("未找到美化正则会话。");
   if (n.isGenerating)
     return;
-  const r = ++Dk;
+  const r = ++Uk;
   n.isGenerating = !0, n.activeRequestId = r, n.activeGenerationMode = t, er(n), tr();
   try {
     const o = await $g({
       entryName: n.entryName,
       entryContent: n.entryContent,
-      referenceScript: Uk(n),
+      referenceScript: Kk(n),
       userPrompt: n.userPrompt,
       existingScript: t === "create" ? null : n.result,
       revisionPrompt: t === "revise" ? n.revisionPrompt : "",
@@ -17551,7 +17589,7 @@ async function Kk(e, t) {
     s.length && s.attr("data-pt-identifier") === e ? (tr(s, i), fn(
       "success",
       t === "revise" ? "已根据修改意见更新当前正则。" : t === "variant" ? "已生成一版新的候选正则。" : "美化正则已生成。"
-    )) : Vk(i, t);
+    )) : qk(i, t);
   } catch (o) {
     const i = Zr(e);
     i && i.activeRequestId === r && (i.isGenerating = !1, er(i)), tr(), console.error("[BeautifyModal] Failed to generate regex:", o), fn("error", `生成失败：${o.message}`);
@@ -17566,36 +17604,36 @@ async function Ga(e) {
       fn("info", "请先输入修改意见，再继续修改当前结果。");
       return;
     }
-    await Kk(n.identifier, e);
+    await Xk(n.identifier, e);
   }
 }
 async function Yl(e, t) {
   var I;
-  const n = S();
+  const n = k();
   if (n(`#${Ti}`).length) return;
   xe();
   let r = null;
   try {
-    const { getPresetDataFromManager: M } = await Promise.resolve().then(() => ho), z = Wk();
-    if (z) {
-      const O = M(t, z);
+    const { getPresetDataFromManager: T } = await Promise.resolve().then(() => ho), B = Hk();
+    if (B) {
+      const O = T(t, B);
       r = ((I = O == null ? void 0 : O.prompts) == null ? void 0 : I.find((W) => (W == null ? void 0 : W.identifier) === e)) ?? null;
     }
-  } catch (M) {
-    console.warn("[BeautifyModal] Failed to load entry:", M);
+  } catch (T) {
+    console.warn("[BeautifyModal] Failed to load entry:", T);
   }
   let o = [];
   try {
     o = await vg();
-  } catch (M) {
-    console.warn("[BeautifyModal] Failed to load reference scripts:", M);
+  } catch (T) {
+    console.warn("[BeautifyModal] Failed to load reference scripts:", T);
   }
-  const i = Y.getVars(), { isMobile: s } = Le(), a = (r == null ? void 0 : r.name) ?? e, l = (r == null ? void 0 : r.content) ?? "", c = "var(--pt-font-size)", d = "calc(var(--pt-font-size) * 0.8125)", u = "calc(var(--pt-font-size) * 0.875)", p = "calc(var(--pt-font-size) * 0.75)", f = "calc(var(--pt-font-size) * 1.125)", g = "calc(var(--pt-font-size) * 2.25)", h = "calc(var(--pt-font-size) * 1.125)", m = `
+  const i = Y.getVars(), { isMobile: s } = Le(), a = (r == null ? void 0 : r.name) ?? e, l = (r == null ? void 0 : r.content) ?? "", c = "var(--pt-font-size)", d = "calc(var(--pt-font-size) * 0.8125)", u = "calc(var(--pt-font-size) * 0.875)", p = "calc(var(--pt-font-size) * 0.75)", f = "calc(var(--pt-font-size) * 1.125)", g = "calc(var(--pt-font-size) * 2.25)", m = "calc(var(--pt-font-size) * 1.125)", b = `
     ${Y.getModalBaseStyles()}
     --pt-font-size: ${i.fontSize};
     align-items: ${s ? "flex-start" : "center"};
     ${s ? "padding-top: calc(20px + env(safe-area-inset-top));" : ""}
-  `, w = `
+  `, y = `
     ${Y.getModalContentStyles({
     maxWidth: i.maxWidthLarge,
     maxHeight: s ? "90vh" : "85vh"
@@ -17605,22 +17643,22 @@ async function Yl(e, t) {
     padding-bottom: calc(${i.padding} + env(safe-area-inset-bottom));
     font-size: ${c};
     ${s ? "-webkit-overflow-scrolling: touch;" : ""}
-  `, v = "1.45", _ = Fk({
+  `, v = "1.45", _ = Vk({
     identifier: e,
     apiInfo: t,
     entryName: a,
     entryContent: l,
     allScripts: o
-  }), A = o.map((M, z) => {
+  }), P = o.map((T, B) => {
     var W;
-    const O = `[${M.typeLabel}] ${D(((W = M.script) == null ? void 0 : W.scriptName) ?? "未命名")}`;
-    return `<option value="${z}">${O}</option>`;
-  }).join(""), P = Object.entries(Vi).map(([M, z]) => {
-    const O = Number(M) === Number(_.targetType ?? Ct.PRESET) ? "selected" : "";
-    return `<option value="${M}" ${O}>${z}</option>`;
-  }).join(""), C = n(`
-    <div id="${Ti}" data-pt-identifier="${te(String(e))}" style="${m}">
-      <div style="${w}">
+    const O = `[${T.typeLabel}] ${G(((W = T.script) == null ? void 0 : W.scriptName) ?? "未命名")}`;
+    return `<option value="${B}">${O}</option>`;
+  }).join(""), A = Object.entries(Vi).map(([T, B]) => {
+    const O = Number(T) === Number(_.targetType ?? Ct.PRESET) ? "selected" : "";
+    return `<option value="${T}" ${O}>${B}</option>`;
+  }).join(""), S = n(`
+    <div id="${Ti}" data-pt-identifier="${te(String(e))}" style="${b}">
+      <div style="${y}">
         <div style="display:flex; align-items:center; gap:${i.gap}; margin-bottom:${i.margin};">
           <span style="flex:1; font-size:${i.fontSizeLarge}; font-weight:600;">制作美化正则</span>
           <button
@@ -17639,7 +17677,7 @@ async function Yl(e, t) {
               flex:0 0 auto;
             "
             title="关闭">
-            ${Mw(h)}
+            ${zw(m)}
           </button>
         </div>
 
@@ -17654,7 +17692,7 @@ async function Yl(e, t) {
                 padding:${i.paddingSmall};
                 font-size:${i.fontSizeMedium};
               ">
-              ${D(a)}
+              ${G(a)}
             </div>
           </section>
 
@@ -17672,7 +17710,7 @@ async function Yl(e, t) {
                 white-space:pre-wrap;
                 word-break:break-word;
               ">
-              ${D(l)}
+              ${G(l)}
             </div>
           </section>
 
@@ -17688,7 +17726,7 @@ async function Yl(e, t) {
                 line-height:${v};
               ">
               <option value="">不使用参考正则</option>
-              ${A}
+              ${P}
             </select>
           </section>
 
@@ -17816,7 +17854,7 @@ async function Yl(e, t) {
 
             <div style="display:flex; gap:${i.gap}; align-items:center; flex-wrap:wrap;">
               <select id="pt-beautify-target-type" class="text_pole" style="flex:1; min-width:200px; font-size:${u}; line-height:${v};">
-                ${P}
+                ${A}
               </select>
               <button
                 id="pt-beautify-save"
@@ -17831,69 +17869,69 @@ async function Yl(e, t) {
       </div>
     </div>
   `);
-  n("body").append(C);
-  const b = C.children().first();
-  C.data("apiInfo", t), C.find("#pt-beautify-close").prev("span").css({
+  n("body").append(S);
+  const h = S.children().first();
+  S.data("apiInfo", t), S.find("#pt-beautify-close").prev("span").css({
     fontSize: f,
     lineHeight: "1.25"
   });
-  const x = C.find("section").eq(0), y = C.find("section").eq(1);
-  x.children("div").first().css({
+  const w = S.find("section").eq(0), x = S.find("section").eq(1);
+  w.children("div").first().css({
+    fontSize: d,
+    lineHeight: "1.4"
+  }), w.children("div").eq(1).css({
+    fontSize: u,
+    lineHeight: v
+  }), x.children("div").first().css({
     fontSize: d,
     lineHeight: "1.4"
   }), x.children("div").eq(1).css({
     fontSize: u,
     lineHeight: v
-  }), y.children("div").first().css({
+  }), S.find('label[for^="pt-beautify-"]').css({
     fontSize: d,
     lineHeight: "1.4"
-  }), y.children("div").eq(1).css({
-    fontSize: u,
-    lineHeight: v
-  }), C.find('label[for^="pt-beautify-"]').css({
-    fontSize: d,
-    lineHeight: "1.4"
-  }), C.find("#pt-beautify-preview-render").prev("div").css({
+  }), S.find("#pt-beautify-preview-render").prev("div").css({
     fontSize: d,
     lineHeight: "1.4"
   });
-  const k = (M) => M.stopPropagation();
-  C.on("pointerdown mousedown click", k), b.on("pointerdown mousedown click", k), C.find("#pt-beautify-close").on("click", La), C.on("click", (M) => {
-    n(M.target).is(`#${Ti}`) && La();
-  }), C.on(
+  const C = (T) => T.stopPropagation();
+  S.on("pointerdown mousedown click", C), h.on("pointerdown mousedown click", C), S.find("#pt-beautify-close").on("click", La), S.on("click", (T) => {
+    n(T.target).is(`#${Ti}`) && La();
+  }), S.on(
     "input",
     "#pt-beautify-find-regex, #pt-beautify-replace-string, #pt-beautify-sample-text",
     () => {
-      Wn(C), Kl(C);
+      Wn(S), Kl(S);
     }
-  ), C.on("input", "#pt-beautify-script-name, #pt-beautify-ref-select, #pt-beautify-user-prompt, #pt-beautify-revision-prompt", () => {
-    Wn(C), tr(C);
-  }), C.on("change", "#pt-beautify-ref-select, #pt-beautify-target-type", () => {
-    Wn(C), tr(C);
-  }), C.find("#pt-beautify-generate").on("click", async () => {
+  ), S.on("input", "#pt-beautify-script-name, #pt-beautify-ref-select, #pt-beautify-user-prompt, #pt-beautify-revision-prompt", () => {
+    Wn(S), tr(S);
+  }), S.on("change", "#pt-beautify-ref-select, #pt-beautify-target-type", () => {
+    Wn(S), tr(S);
+  }), S.find("#pt-beautify-generate").on("click", async () => {
     await Ga("create");
-  }), C.find("#pt-beautify-revise").on("click", async () => {
+  }), S.find("#pt-beautify-revise").on("click", async () => {
     await Ga("revise");
-  }), C.find("#pt-beautify-regenerate").on("click", async () => {
+  }), S.find("#pt-beautify-regenerate").on("click", async () => {
     await Ga("variant");
-  }), C.find("#pt-beautify-save").on("click", async () => {
-    const M = Wn(C);
-    if (!(M != null && M.result)) {
+  }), S.find("#pt-beautify-save").on("click", async () => {
+    const T = Wn(S);
+    if (!(T != null && T.result)) {
       fn("error", "当前还没有可保存的正则结果。");
       return;
     }
-    const z = String(M.result.scriptName ?? "").trim(), O = String(M.result.findRegex ?? "").trim(), W = ko(M.result.replaceString ?? ""), B = Number(M.targetType ?? Ct.PRESET);
-    if (!z || !O) {
+    const B = String(T.result.scriptName ?? "").trim(), O = String(T.result.findRegex ?? "").trim(), W = ko(T.result.replaceString ?? ""), z = Number(T.targetType ?? Ct.PRESET);
+    if (!B || !O) {
       fn("error", "脚本名称和查找正则不能为空。");
       return;
     }
-    M.result = vd(M.result, { scriptName: z, findRegex: O, replaceString: W }), er(M), C.find("#pt-beautify-replace-string").val(W), Kl(C);
-    const T = C.find("#pt-beautify-save");
-    T.prop("disabled", !0).text("保存中...");
+    T.result = vd(T.result, { scriptName: B, findRegex: O, replaceString: W }), er(T), S.find("#pt-beautify-replace-string").val(W), Kl(S);
+    const M = S.find("#pt-beautify-save");
+    M.prop("disabled", !0).text("保存中...");
     try {
-      const { generateUUID: N } = await Promise.resolve().then(() => rc), L = {
+      const { generateUUID: N } = await Promise.resolve().then(() => rc), R = {
         id: N(),
-        scriptName: z,
+        scriptName: B,
         findRegex: O,
         replaceString: W,
         trimStrings: [],
@@ -17906,39 +17944,39 @@ async function Yl(e, t) {
         minDepth: null,
         maxDepth: null
       };
-      await xg(L, B);
-      const R = Vi[B] ?? "正则脚本";
-      fn("success", `已保存到${R}：${z}`), La();
+      await xg(R, z);
+      const D = Vi[z] ?? "正则脚本";
+      fn("success", `已保存到${D}：${B}`), La();
     } catch (N) {
       console.error("[BeautifyModal] Failed to save regex:", N), fn("error", `保存失败：${N.message}`);
     } finally {
-      T.prop("disabled", !1).text("保存正则脚本");
+      M.prop("disabled", !1).text("保存正则脚本");
     }
-  }), tr(C, _);
+  }), tr(S, _);
 }
 const xd = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
   __proto__: null,
   openBeautifyModal: Yl
 }, Symbol.toStringTag, { value: "Module" })), Ko = 80;
 let Ln = 0;
-function Yk() {
+function Jk() {
   return new Promise((e) => setTimeout(e, 0));
 }
-function qk(e) {
+function Qk(e) {
   return String(e || "").toLowerCase().trim();
 }
-function cb(e) {
-  const t = S();
+function pb(e) {
+  const t = k();
   let n = e.find(".pt-global-search-panel");
   return n.length || (n = t('<div class="pt-global-search-panel" style="display:none;"></div>'), e.append(n)), n;
 }
 function Ra(e, t) {
   const { title: n, subtitle: r, results: o, targetLabel: i } = t, s = (o || []).map((a) => {
-    const l = a.disabled ? "disabled" : "", c = "转移条目", d = a.sub ? `<div class="pt-global-search-sub">${Ar(a.sub)}</div>` : "";
+    const l = a.disabled ? "disabled" : "", c = "转移条目", d = a.sub ? `<div class="pt-global-search-sub">${Pr(a.sub)}</div>` : "";
     return `
-        <div class="pt-global-search-item" data-pt-result-id="${Ar(a.id)}">
+        <div class="pt-global-search-item" data-pt-result-id="${Pr(a.id)}">
           <div class="pt-global-search-meta">
-            <div class="pt-global-search-name">${Ar(a.name || "")}</div>
+            <div class="pt-global-search-name">${Pr(a.name || "")}</div>
             ${d}
           </div>
           <div class="pt-global-search-actions">
@@ -17950,18 +17988,18 @@ function Ra(e, t) {
   e.html(`
     <div class="pt-global-search-header">
       <div>
-        <div class="pt-global-search-title">${Ar(n || "全局搜索")}</div>
-        <div>${Ar(r || "")}</div>
+        <div class="pt-global-search-title">${Pr(n || "全局搜索")}</div>
+        <div>${Pr(r || "")}</div>
       </div>
     </div>
     ${s || '<div class="pt-global-search-item"><div class="pt-global-search-meta"><div class="pt-global-search-sub">没有匹配结果</div></div></div>'}
   `);
 }
-function Ar(e) {
+function Pr(e) {
   return String(e ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
 }
-function Xk(e) {
-  const t = S();
+function Zk(e) {
+  const t = k();
   if (e === "left") return t("#left-preset").val();
   if (e === "right") return t("#right-preset").val();
   if (e === "main") {
@@ -17970,33 +18008,33 @@ function Xk(e) {
   }
   return "";
 }
-function Jk() {
-  const e = S();
+function e1() {
+  const e = k();
   return {
     left: e("#left-preset").val(),
     right: e("#right-preset").val()
   };
 }
 function Fp(e) {
-  const t = S();
+  const t = k();
   return e === "left" ? t("#left-display-mode").val() || "default" : e === "right" ? t("#right-display-mode").val() || "default" : e === "main" && t("#single-display-mode").val() || "default";
 }
-function Qk() {
-  return S()("#auto-enable-entry").is(":checked");
+function t1() {
+  return k()("#auto-enable-entry").is(":checked");
 }
 function Da() {
-  S()(".pt-global-search-panel").hide();
+  k()(".pt-global-search-panel").hide();
 }
-function Zk(e) {
-  cb(e).hide();
+function n1(e) {
+  pb(e).hide();
 }
-async function e1({ apiInfo: e, context: t, wrapperSelector: n, searchTerm: r, includeContent: o }) {
-  const i = S(), s = re(), a = ut(), l = qk(r), c = i(n), d = cb(c);
+async function r1({ apiInfo: e, context: t, wrapperSelector: n, searchTerm: r, includeContent: o }) {
+  const i = k(), s = re(), a = ut(), l = Qk(r), c = i(n), d = pb(c);
   if (!l) {
-    Zk(c);
+    n1(c);
     return;
   }
-  const u = Xk(t);
+  const u = Zk(t);
   if (!u) {
     d.show(), Ra(d, {
       title: "全局搜索",
@@ -18006,99 +18044,99 @@ async function e1({ apiInfo: e, context: t, wrapperSelector: n, searchTerm: r, i
     });
     return;
   }
-  const p = ++Ln, f = await a.listContainers(e), g = [], h = /* @__PURE__ */ new Map();
+  const p = ++Ln, f = await a.listContainers(e), g = [], m = /* @__PURE__ */ new Map();
   d.show(), Ra(d, {
     title: "全局搜索",
     subtitle: "准备扫描...",
     results: [],
     targetLabel: s.ui.containerLabel
   });
-  for (let m = 0; m < f.length; m++) {
+  for (let b = 0; b < f.length; b++) {
     if (p !== Ln) return;
-    const w = f[m];
+    const y = f[b];
     let v = [];
     try {
-      v = await a.getEntries(e, w, "include_disabled");
+      v = await a.getEntries(e, y, "include_disabled");
     } catch {
       continue;
     }
     for (const _ of v) {
       if (p !== Ln) return;
       if (!_) continue;
-      const A = String(_.name || ""), P = A.toLowerCase(), C = o ? String(_.content || "").toLowerCase() : "";
-      if (!(o ? P.includes(l) || C.includes(l) : P.includes(l))) continue;
-      const x = `${w}::${String(_.ptKey || _.identifier || A)}`;
-      if (h.has(x)) continue;
-      const y = `${w}::${String(_.identifier || "")}::${String(g.length)}`;
-      h.set(x, { id: y, container: w, entry: _ });
-      const k = [];
-      if (k.push(`来源：${w}`), o && _.content) {
+      const P = String(_.name || ""), A = P.toLowerCase(), S = o ? String(_.content || "").toLowerCase() : "";
+      if (!(o ? A.includes(l) || S.includes(l) : A.includes(l))) continue;
+      const w = `${y}::${String(_.ptKey || _.identifier || P)}`;
+      if (m.has(w)) continue;
+      const x = `${y}::${String(_.identifier || "")}::${String(g.length)}`;
+      m.set(w, { id: x, container: y, entry: _ });
+      const C = [];
+      if (C.push(`来源：${y}`), o && _.content) {
         const I = String(_.content || "").replace(/\s+/g, " ").trim();
-        I && k.push(`片段：${I.slice(0, 60)}${I.length > 60 ? "…" : ""}`);
+        I && C.push(`片段：${I.slice(0, 60)}${I.length > 60 ? "…" : ""}`);
       }
       if (g.push({
-        id: y,
-        name: A,
-        sub: k.join("  "),
-        disabled: w === u
+        id: x,
+        name: P,
+        sub: C.join("  "),
+        disabled: y === u
       }), g.length >= Ko) break;
     }
     if (p !== Ln) return;
     if (Ra(d, {
       title: "全局搜索",
-      subtitle: `已扫描 ${m + 1}/${f.length}，匹配 ${g.length}${g.length >= Ko ? `（已达上限 ${Ko}）` : ""}`,
+      subtitle: `已扫描 ${b + 1}/${f.length}，匹配 ${g.length}${g.length >= Ko ? `（已达上限 ${Ko}）` : ""}`,
       results: g,
       targetLabel: s.ui.containerLabel
     }), g.length >= Ko) break;
-    await Yk();
+    await Jk();
   }
-  p === Ln && (d.off("click.ptGlobalSearch"), d.on("click.ptGlobalSearch", ".pt-global-search-transfer", async function(m) {
-    var x;
-    m.preventDefault(), m.stopPropagation();
+  p === Ln && (d.off("click.ptGlobalSearch"), d.on("click.ptGlobalSearch", ".pt-global-search-transfer", async function(b) {
+    var w;
+    b.preventDefault(), b.stopPropagation();
     const v = i(this).closest(".pt-global-search-item").data("pt-result-id");
-    if (!(g || []).find((y) => y.id === v)) return;
-    const A = Array.from(h.values()).find((y) => y.id === v);
-    if (!(A != null && A.entry)) return;
-    const P = A.container, C = A.entry;
-    if (!((x = s.capabilities) != null && x.supportsInsertPosition)) {
+    if (!(g || []).find((x) => x.id === v)) return;
+    const P = Array.from(m.values()).find((x) => x.id === v);
+    if (!(P != null && P.entry)) return;
+    const A = P.container, S = P.entry;
+    if (!((w = s.capabilities) != null && w.supportsInsertPosition)) {
       try {
-        const y = Qk();
-        let k = u;
+        const x = t1();
+        let C = u;
         if (s.id === "worldbook") {
-          const { left: I, right: M } = Jk(), z = !!I, O = !!M;
-          if (z && O && I !== M) {
+          const { left: I, right: T } = e1(), B = !!I, O = !!T;
+          if (B && O && I !== T) {
             window.ptWorldbookPickTarget = {
               apiInfo: e,
-              sourceContainer: P,
-              entries: [C]
+              sourceContainer: A,
+              entries: [S]
             }, d.hide(), i("#left-side, #right-side").addClass("transfer-target"), E.info("转移模式已激活！请点击左侧或右侧面板区域，选择目标世界书。");
             return;
           }
-          const B = z ? I : O ? M : "";
-          if (!B) {
+          const z = B ? I : O ? T : "";
+          if (!z) {
             E.warning("请先选择目标世界书");
             return;
           }
-          k = B, await a.transfer(e, {
-            sourceContainer: P,
-            targetContainer: B,
-            entries: [C],
+          C = z, await a.transfer(e, {
+            sourceContainer: A,
+            targetContainer: z,
+            entries: [S],
             insertPosition: null,
-            autoEnable: y,
+            autoEnable: x,
             displayMode: Fp(t)
           });
         } else
           await a.transfer(e, {
-            sourceContainer: P,
+            sourceContainer: A,
             targetContainer: u,
-            entries: [C],
+            entries: [S],
             insertPosition: null,
-            autoEnable: y,
+            autoEnable: x,
             displayMode: Fp(t)
           });
-        await ve(e), E.success(`已转移到目标${s.ui.containerLabel}: ${k}`);
-      } catch (y) {
-        console.error("全局搜索转移失败:", y), E.error("转移失败: " + y.message);
+        await ve(e), E.success(`已转移到目标${s.ui.containerLabel}: ${C}`);
+      } catch (x) {
+        console.error("全局搜索转移失败:", x), E.error("转移失败: " + x.message);
       }
       return;
     }
@@ -18106,15 +18144,15 @@ async function e1({ apiInfo: e, context: t, wrapperSelector: n, searchTerm: r, i
       apiInfo: e,
       fromSide: null,
       toSide: "any",
-      selectedEntries: [C],
-      sourceContainer: P
+      selectedEntries: [S],
+      sourceContainer: A
     }, d.hide(), i("#left-side, #right-side, #single-container .entries-side").addClass("transfer-target"), E.info("转移模式已激活！请点击任意面板中的条目来选择插入位置。");
   }));
 }
 function Up() {
   Ln += 1;
 }
-const db = "preset-transfer-search-settings";
+const ub = "preset-transfer-search-settings";
 function Hp() {
   return {
     globalSearch: !1,
@@ -18123,26 +18161,26 @@ function Hp() {
 }
 function nr() {
   try {
-    const t = localStorage.getItem(db);
+    const t = localStorage.getItem(ub);
     if (t)
       return { ...Hp(), ...JSON.parse(t) };
   } catch {
   }
   const e = Hp();
-  return pb(e), e;
+  return fb(e), e;
 }
-function pb(e) {
+function fb(e) {
   try {
-    localStorage.setItem(db, JSON.stringify(e));
+    localStorage.setItem(ub, JSON.stringify(e));
   } catch {
   }
 }
-function t1(e) {
+function o1(e) {
   const n = { ...nr(), ...e };
-  return pb(n), n;
+  return fb(n), n;
 }
 function hs(e) {
-  const t = (e || "").toLowerCase().trim(), n = S();
+  const t = (e || "").toLowerCase().trim(), n = k();
   $d();
   const r = "#left-entries-list .entry-item, #right-entries-list .entry-item, #single-entries-list .entry-item";
   if (!t) {
@@ -18173,7 +18211,7 @@ function hs(e) {
   });
 }
 function Nt(e, t) {
-  const n = (t || "").toLowerCase().trim(), r = S();
+  const n = (t || "").toLowerCase().trim(), r = k();
   $d(e);
   const o = `#${e}-entries-list .entry-item`;
   if (!n) {
@@ -18201,7 +18239,7 @@ function Nt(e, t) {
   });
 }
 function Js(e) {
-  const t = S();
+  const t = k();
   if (e.find(".jump-btn").length > 0)
     return;
   const n = t(`
@@ -18210,15 +18248,15 @@ function Js(e) {
     </button>
   `);
   n.on("click", (r) => {
-    r.stopPropagation(), ub(e);
+    r.stopPropagation(), gb(e);
   }), e.append(n), e.find(".create-here-btn").hide();
 }
 function $d(e = null) {
-  const t = S();
+  const t = k();
   e ? (t(`#${e}-entries-list .jump-btn`).remove(), t(`#${e}-entries-list .create-here-btn`).show()) : (t(".jump-btn").remove(), t(".create-here-btn").show());
 }
-function ub(e) {
-  const t = S(), n = e.attr("data-identifier");
+function gb(e) {
+  const t = k(), n = e.attr("data-identifier");
   if (!n) return;
   let r = "";
   if (e.closest("#left-entries-list").length ? r = "#left-entries-list" : e.closest("#right-entries-list").length ? r = "#right-entries-list" : e.closest("#single-entries-list").length && (r = "#single-entries-list"), !r) return;
@@ -18229,16 +18267,16 @@ function ub(e) {
     return s.attr("data-identifier") === n && !s.hasClass("position-item");
   }).first();
   i.length !== 0 && (i[0].scrollIntoView({ behavior: "smooth", block: "center" }), i.addClass("jump-highlight"), setTimeout(() => i.removeClass("jump-highlight"), 2e3), setTimeout(() => {
-    const s = fb(r);
+    const s = mb(r);
     s && s.val() && (s.val(""), r === "#left-entries-list" ? Nt("left", "") : r === "#right-entries-list" ? Nt("right", "") : hs(""));
   }, 100));
 }
-function fb(e) {
-  const t = S();
+function mb(e) {
+  const t = k();
   return e === "#left-entries-list" ? t("#left-entry-search-inline").is(":visible") ? t("#left-entry-search-inline") : t("#left-entry-search") : t(e === "#right-entries-list" ? "#right-entry-search-inline" : "#entry-search");
 }
 function ql(e, t) {
-  const n = S(), r = n("#left-preset").val(), o = n("#right-preset").val(), i = n(`#${t}-show-new`);
+  const n = k(), r = n("#left-preset").val(), o = n("#right-preset").val(), i = n(`#${t}-show-new`);
   if (!r || !o || r === o) {
     E.warning("请先选择两个不同的预设，才能查看新增条目。");
     return;
@@ -18257,64 +18295,64 @@ function ql(e, t) {
     return;
   }
   try {
-    const a = re(), l = window.leftEntries || [], c = window.rightEntries || [], d = (P) => (P == null ? void 0 : P.ptKey) || (P == null ? void 0 : P.name) || (P == null ? void 0 : P.identifier) || "", u = new Set(l.map(d)), p = new Set(c.map(d)), f = /* @__PURE__ */ new Set();
+    const a = re(), l = window.leftEntries || [], c = window.rightEntries || [], d = (A) => (A == null ? void 0 : A.ptKey) || (A == null ? void 0 : A.name) || (A == null ? void 0 : A.identifier) || "", u = new Set(l.map(d)), p = new Set(c.map(d)), f = /* @__PURE__ */ new Set();
     if (t === "left")
-      for (const P of u)
-        p.has(P) || f.add(P);
+      for (const A of u)
+        p.has(A) || f.add(A);
     else
-      for (const P of p)
-        u.has(P) || f.add(P);
+      for (const A of p)
+        u.has(A) || f.add(A);
     const g = new Set(
-      (t === "left" ? l : c).filter((P) => f.has(d(P))).map((P) => P.identifier)
-    ), h = t === "left" ? "左侧" : "右侧";
+      (t === "left" ? l : c).filter((A) => f.has(d(A))).map((A) => A.identifier)
+    ), m = t === "left" ? "左侧" : "右侧";
     if (g.size === 0) {
-      E.info(`${h}预设没有检测到新增条目。`);
+      E.info(`${m}预设没有检测到新增条目。`);
       return;
     }
     i.addClass("showing-new"), i.find(".btn-icon").text("");
-    let m = 0;
-    const w = n(`#${t}-entry-search-inline`).val(), v = (w || "").toLowerCase().trim(), _ = t === "left" ? window.leftEntries || [] : window.rightEntries || [];
+    let b = 0;
+    const y = n(`#${t}-entry-search-inline`).val(), v = (y || "").toLowerCase().trim(), _ = t === "left" ? window.leftEntries || [] : window.rightEntries || [];
     n(`#${t}-entries-list .entry-item`).each(function() {
-      const P = n(this);
-      if (P.hasClass("position-item")) return;
-      const C = P.attr("data-identifier");
-      if (!C || !g.has(C)) {
-        P.hide();
+      const A = n(this);
+      if (A.hasClass("position-item")) return;
+      const S = A.attr("data-identifier");
+      if (!S || !g.has(S)) {
+        A.hide();
         return;
       }
       if (v) {
-        const b = (P.find(".entry-name").text() || "").toLowerCase();
-        let x = "";
-        const y = _.find((I) => I && I.identifier === C);
-        if (y && y.content && (x = y.content.toLowerCase()), !(b.includes(v) || x.includes(v))) {
-          P.hide();
+        const h = (A.find(".entry-name").text() || "").toLowerCase();
+        let w = "";
+        const x = _.find((I) => I && I.identifier === S);
+        if (x && x.content && (w = x.content.toLowerCase()), !(h.includes(v) || w.includes(v))) {
+          A.hide();
           return;
         }
       }
-      P.show(), m++, v && Js(P);
+      A.show(), b++, v && Js(A);
     });
-    const A = t === "left" ? r : o;
-    n(`#${t}-preset-title`).text(`${h}预设: ${A} (新增 ${m})`), m === 0 && (v ? E.info(`在搜索 "${w}" 的结果中，${h}预设没有符合条件的新增条目。`) : E.info(`${h}预设没有检测到新增条目。`), i.removeClass("showing-new"), i.find(".btn-icon").text(""));
+    const P = t === "left" ? r : o;
+    n(`#${t}-preset-title`).text(`${m}预设: ${P} (新增 ${b})`), b === 0 && (v ? E.info(`在搜索 "${y}" 的结果中，${m}预设没有符合条件的新增条目。`) : E.info(`${m}预设没有检测到新增条目。`), i.removeClass("showing-new"), i.find(".btn-icon").text(""));
   } catch (a) {
     console.error("切换新增条目模式失败:", a), E.error("切换新增条目模式失败: " + a.message), i.removeClass("showing-new"), i.find(".btn-icon").text("");
   }
 }
-const gb = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
+const hb = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
   __proto__: null,
   addJumpButton: Js,
   clearSearchResults: $d,
   filterDualEntries: hs,
   filterSideEntries: Nt,
-  getActiveSearchInput: fb,
-  jumpToOriginalPosition: ub,
+  getActiveSearchInput: mb,
+  jumpToOriginalPosition: gb,
   toggleNewEntries: ql
 }, Symbol.toStringTag, { value: "Module" }));
 function Wa(e) {
   const t = String(e ?? "").trim();
   return !t || t === "include_disabled" ? "default" : t === "default" || t === "wb_constant" || t === "wb_keyword" ? t : "default";
 }
-function mb() {
-  const e = S(), t = pe(), n = (() => {
+function bb() {
+  const e = k(), t = pe(), n = (() => {
     try {
       return re();
     } catch {
@@ -18330,24 +18368,24 @@ function mb() {
   }
 }
 function Mi() {
-  const e = S(), t = pe();
+  const e = k(), t = pe();
   t.autoCloseModal = e("#auto-close-modal").prop("checked"), t.autoEnableEntry = e("#auto-enable-entry").prop("checked"), t.leftDisplayMode = e("#left-display-mode").val(), t.rightDisplayMode = e("#right-display-mode").val(), t.singleDisplayMode = e("#single-display-mode").val(), ze(t);
 }
-const hb = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
+const yb = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
   __proto__: null,
-  applyStoredSettings: mb,
+  applyStoredSettings: bb,
   saveCurrentSettings: Mi
 }, Symbol.toStringTag, { value: "Module" })), Vp = "preset-transfer-extension-update-btn", Gn = "pt-extension-update-modal";
-function n1(e) {
+function i1(e) {
   var n;
   const t = (n = e == null ? void 0 : e.changelog) == null ? void 0 : n.text;
   return typeof t == "string" && t.trim() ? t.trim() : "（未找到 CHANGELOG.md 或无法读取更新日志）";
 }
-function r1(e) {
+function s1(e) {
   var c, d;
-  const t = S(), n = q(), r = Y.getVars();
+  const t = k(), n = q(), r = Y.getVars();
   t(`#${Gn}`).remove();
-  const o = ((c = e == null ? void 0 : e.local) == null ? void 0 : c.version) || "?", i = ((d = e == null ? void 0 : e.remote) == null ? void 0 : d.version) || "?", s = D(n1(e)), a = `
+  const o = ((c = e == null ? void 0 : e.local) == null ? void 0 : c.version) || "?", i = ((d = e == null ? void 0 : e.remote) == null ? void 0 : d.version) || "?", s = G(i1(e)), a = `
     <div id="${Gn}" style="
       --pt-font-size: ${r.fontSize};
       ${Y.getModalBaseStyles({ maxWidth: "720px" })}
@@ -18387,7 +18425,7 @@ function r1(e) {
         </div>
         <div style="padding: 16px 18px; color: ${r.textColor};">
           <div style="opacity: 0.9; font-size: calc(var(--pt-font-size) * 0.875); margin-bottom: 10px;">
-            当前版本：<b>${D(o)}</b>　→　最新版本：<b>${D(i)}</b>
+            当前版本：<b>${G(o)}</b>　→　最新版本：<b>${G(i)}</b>
           </div>
           <div style="
             border: 1px solid ${r.borderColor};
@@ -18443,7 +18481,7 @@ function r1(e) {
     const u = t(this);
     u.prop("disabled", !0).text("更新中..."), t("#pt-extension-update-error").text("");
     try {
-      await e$(), n.location.reload();
+      await r$(), n.location.reload();
     } catch (p) {
       u.prop("disabled", !1).text("更新并刷新");
       const f = (p == null ? void 0 : p.message) || String(p);
@@ -18451,8 +18489,8 @@ function r1(e) {
     }
   });
 }
-function o1() {
-  const e = S();
+function a1() {
+  const e = k();
   if (e("#preset-transfer-extension-update-style").length) return;
   e("head").append(`<style id="preset-transfer-extension-update-style">
     #preset-transfer-modal .pt-header-mini-actions {
@@ -18508,9 +18546,9 @@ function o1() {
   </style>`);
 }
 function Kp(e) {
-  const t = S(), n = V0(), r = e.find(".font-size-wrapper");
+  const t = k(), n = q0(), r = e.find(".font-size-wrapper");
   if (!r.length || (r.find(`#${Vp}`).remove(), n.status !== "update-available")) return;
-  o1();
+  a1();
   const o = `
     <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
       <path d="M8 17l4 4 4-4"></path>
@@ -18521,11 +18559,11 @@ function Kp(e) {
     `<button id="${Vp}" class="pt-extension-update-btn has-update" type="button" title="发现新版本，点击更新" aria-label="更新扩展">${o}</button>`
   ), s = r.find(".pt-header-mini-actions");
   s.length ? s.append(i) : r.append(i), i.off("click.ptUpdate").on("click.ptUpdate", function(a) {
-    a.preventDefault(), a.stopPropagation(), r1(n);
+    a.preventDefault(), a.stopPropagation(), s1(n);
   });
 }
-function i1(e) {
-  const t = S();
+function l1(e) {
+  const t = k();
   Kp(e);
   const n = q(), r = () => Kp(e);
   n.addEventListener(xl, r), e.on("remove.ptExtensionUpdate", () => {
@@ -18538,16 +18576,16 @@ function i1(e) {
 }
 let Yp = !1, bs = null;
 function Qs(e) {
-  return S()(`.pt-favorites-panel[data-pt-fav-context="${e}"]`);
+  return k()(`.pt-favorites-panel[data-pt-fav-context="${e}"]`);
 }
-function s1(e) {
-  return S()(`.pt-favorites-btn[data-pt-fav-context="${e}"]`);
+function c1(e) {
+  return k()(`.pt-favorites-btn[data-pt-fav-context="${e}"]`);
 }
 function Sd(e) {
   return `#pt-favorites-entries-${e}`;
 }
 function kd(e) {
-  const t = S();
+  const t = k();
   if (e === "left") return String(t("#left-preset").val() ?? "").trim();
   if (e === "right") return String(t("#right-preset").val() ?? "").trim();
   const n = String(window.singlePresetName ?? "").trim();
@@ -18557,13 +18595,13 @@ function kd(e) {
 }
 function Fa(e, t, n, { isGlobal: r = !1 } = {}) {
   var p;
-  const o = S(), i = Qs(e);
+  const o = k(), i = Qs(e);
   if (!i.length) return;
   const s = re(), a = ((p = s == null ? void 0 : s.ui) == null ? void 0 : p.containerLabel) || "预设", l = r ? `全部${a}` : t ? `${a}: ${t}` : `未选择${a}`, d = o(Sd(e)).find(".entry-checkbox:checked").length, u = typeof n == "number" ? `已选 ${d}/${n}` : `已选 ${d}`;
   i.find(".pt-favorites-sub").text(`${l} · ${u}`);
 }
 function qp(e, t, { isGlobal: n = !1 } = {}) {
-  const r = S(), o = Qs(e);
+  const r = k(), o = Qs(e);
   if (!o.length) return;
   const i = String(r("#left-preset").val() ?? "").trim(), s = String(r("#right-preset").val() ?? "").trim(), a = i || s;
   o.find(".pt-favorites-transfer").prop("disabled", !a);
@@ -18571,14 +18609,14 @@ function qp(e, t, { isGlobal: n = !1 } = {}) {
 function Xp(e, t, n) {
   window.ptFavoriteEntries = e, window.ptFavoriteContainerName = t, window.ptFavoriteListSelector = n;
 }
-async function a1(e, t, n) {
+async function d1(e, t, n) {
   const r = ut(), o = await ks(t.id, n);
   return !o || o.size === 0 ? [] : (await r.getEntries(e, n, "include_disabled") || []).filter((s) => {
     const a = String((s == null ? void 0 : s.identifier) ?? "").trim();
     return a && o.has(a);
   });
 }
-async function l1(e, t) {
+async function p1(e, t) {
   const n = ut(), r = await n.listContainers(e), o = [], i = /* @__PURE__ */ new Map();
   for (const s of r) {
     let a;
@@ -18602,8 +18640,8 @@ async function l1(e, t) {
   }
   return { entries: o, favoriteIdsByContainer: i };
 }
-async function bb(e, t) {
-  const n = S(), r = Qs(t);
+async function wb(e, t) {
+  const n = k(), r = Qs(t);
   if (!r.length) return;
   bs = e;
   const o = re(), i = Sd(t), s = (o == null ? void 0 : o.id) === "preset", a = s ? "" : kd(t), l = r.find(".pt-favorites-empty");
@@ -18620,14 +18658,14 @@ async function bb(e, t) {
   let c = [], d = null;
   if (s)
     try {
-      const u = await l1(e, o);
+      const u = await p1(e, o);
       c = u.entries, d = u.favoriteIdsByContainer;
     } catch (u) {
       console.error("收藏面板加载失败:", u), E.error("收藏加载失败: " + ((u == null ? void 0 : u.message) ?? u));
     }
   else if (a)
     try {
-      c = await a1(e, o, a);
+      c = await d1(e, o, a);
     } catch (u) {
       console.error("收藏面板加载失败:", u), E.error("收藏加载失败: " + ((u == null ? void 0 : u.message) ?? u));
     }
@@ -18643,33 +18681,33 @@ async function bb(e, t) {
   });
 }
 function go() {
-  const e = S();
+  const e = k();
   e(".pt-favorites-panel").hide(), e(".pt-favorites-btn").removeClass("is-active");
 }
-async function c1(e, t) {
+async function u1(e, t) {
   const n = Qs(t);
   if (!n.length) return;
   const r = n.is(":visible");
-  go(), !r && (n.show(), s1(t).addClass("is-active"), await bb(e, t));
+  go(), !r && (n.show(), c1(t).addClass("is-active"), await wb(e, t));
 }
-function d1() {
+function f1() {
   if (Yp) return;
   Yp = !0, ((q == null ? void 0 : q()) ?? window).addEventListener("pt:favorites-changed", async (t) => {
-    const r = S()(".pt-favorites-panel:visible").first();
+    const r = k()(".pt-favorites-panel:visible").first();
     if (!r.length || !bs) return;
     const o = String(r.data("pt-fav-context") ?? "").trim();
     if (!o) return;
     const i = re(), s = (t == null ? void 0 : t.detail) ?? {}, a = String(s.adapterId ?? "").trim(), l = String(s.containerName ?? "").trim(), c = kd(o), d = (i == null ? void 0 : i.id) === "preset" && !!window.ptFavoriteIsGlobal;
-    a && (i != null && i.id) && a !== i.id || !d && l && c && l !== c || await bb(bs, o);
+    a && (i != null && i.id) && a !== i.id || !d && l && c && l !== c || await wb(bs, o);
   });
 }
-function p1(e, t, { closeSearchSettingsPopovers: n, closeGlobalSearchPanels: r } = {}) {
-  bs = e, d1();
-  const o = S();
+function g1(e, t, { closeSearchSettingsPopovers: n, closeGlobalSearchPanels: r } = {}) {
+  bs = e, f1();
+  const o = k();
   o(".pt-favorites-btn").off("click.ptFavorites").on("click.ptFavorites", async function(i) {
     i.preventDefault(), i.stopPropagation();
     const s = String(o(this).data("pt-fav-context") ?? "").trim();
-    s && (typeof n == "function" && n(), typeof r == "function" && r(), await c1(e, s));
+    s && (typeof n == "function" && n(), typeof r == "function" && r(), await u1(e, s));
   }), o(".pt-favorites-panel").off("click.ptFavoritesPanel").on("click.ptFavoritesPanel", function(i) {
     i.stopPropagation();
   }), o(".pt-favorites-transfer").off("click.ptFavoritesTransfer").on("click.ptFavoritesTransfer", function(i) {
@@ -18697,12 +18735,12 @@ const Jp = "g:", Qp = "w:";
 function Xl(e) {
   return String(e ?? "").replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 }
-function u1(e) {
+function m1(e) {
   const t = String(e ?? "").trim();
   return t ? t.startsWith(Jp) ? { type: "group", value: t.slice(Jp.length).trim() } : t.startsWith(Qp) ? { type: "item", value: t.slice(Qp.length).trim() } : { type: "unknown", value: t } : { type: "empty", value: "" };
 }
 function Jl(e, t) {
-  const n = D(String(e ?? "")), r = Xl(e);
+  const n = G(String(e ?? "")), r = Xl(e);
   return `
     <label class="preset-item pt-wb-item" data-pt-bucket="${Xl(t)}" data-pt-name="${r}">
       <span class="pt-wb-drag-handle" aria-hidden="true">&#8942;&#8942;</span>
@@ -18719,7 +18757,7 @@ function Zp({ bucketId: e, groupName: t, members: n }) {
         <span class="pt-wb-header-left">
           <span class="pt-wb-drag-handle" aria-hidden="true">&#8942;&#8942;</span>
           <span class="pt-wb-caret" aria-hidden="true"></span>
-          <span class="pt-wb-subgroup-title">${D(t)}</span>
+          <span class="pt-wb-subgroup-title">${G(t)}</span>
         </span>
         <span class="pt-wb-header-right">
           <span class="pt-wb-count">(${n.length})</span>
@@ -18732,41 +18770,41 @@ function Zp({ bucketId: e, groupName: t, members: n }) {
     </div>
   `;
 }
-function f1({ worldbookNames: e, boundSet: t, groupState: n }) {
-  var L, R;
+function h1({ worldbookNames: e, boundSet: t, groupState: n }) {
+  var R, D;
   const r = he(n), o = "flat", i = r.flat || { order: [], groups: {} }, s = Array.isArray(e) ? e : [], a = [], l = /* @__PURE__ */ new Set();
   for (const j of s) {
     const U = String(j ?? "").trim();
     !U || l.has(U) || (l.add(U), a.push(U));
   }
-  const c = new Set(a), d = ((L = r == null ? void 0 : r.prefs) == null ? void 0 : L.titles) ?? {}, u = ((R = r == null ? void 0 : r.prefs) == null ? void 0 : R.enabled) ?? {}, p = "已绑定角色", f = "未绑定角色", g = String((d == null ? void 0 : d.bound) ?? "").trim() || p, h = String((d == null ? void 0 : d.unbound) ?? "").trim() || f, m = (u == null ? void 0 : u.bound) !== !1, w = (u == null ? void 0 : u.unbound) !== !1, v = i.groups && typeof i.groups == "object" ? i.groups : {}, _ = {}, A = new Set([g, h, p, f].filter(Boolean)), P = new Set([g, p].filter(Boolean)), C = new Set([h, f].filter(Boolean)), b = (j) => {
+  const c = new Set(a), d = ((R = r == null ? void 0 : r.prefs) == null ? void 0 : R.titles) ?? {}, u = ((D = r == null ? void 0 : r.prefs) == null ? void 0 : D.enabled) ?? {}, p = "已绑定角色", f = "未绑定角色", g = String((d == null ? void 0 : d.bound) ?? "").trim() || p, m = String((d == null ? void 0 : d.unbound) ?? "").trim() || f, b = (u == null ? void 0 : u.bound) !== !1, y = (u == null ? void 0 : u.unbound) !== !1, v = i.groups && typeof i.groups == "object" ? i.groups : {}, _ = {}, P = new Set([g, m, p, f].filter(Boolean)), A = new Set([g, p].filter(Boolean)), S = new Set([m, f].filter(Boolean)), h = (j) => {
     const U = String(j ?? "").trim();
-    return U ? A.has(U) ? P.has(U) ? g : C.has(U) ? h : U : U : "";
-  }, x = /* @__PURE__ */ new Set();
+    return U ? P.has(U) ? A.has(U) ? g : S.has(U) ? m : U : U : "";
+  }, w = /* @__PURE__ */ new Set();
   for (const [j, U] of Object.entries(v)) {
     const H = String(j ?? "").trim();
-    if (!H || A.has(H)) continue;
+    if (!H || P.has(H)) continue;
     const F = (Array.isArray(U) ? U : []).map((X) => String(X ?? "").trim()).filter((X) => c.has(X));
     if (F.length) {
       _[H] = F;
-      for (const X of F) x.add(X);
+      for (const X of F) w.add(X);
     }
   }
-  const y = ({ groupNames: j, shouldKeep: U }) => {
+  const x = ({ groupNames: j, shouldKeep: U }) => {
     const H = [], F = /* @__PURE__ */ new Set();
     for (const X of j) {
       const ce = v[X];
       if (Array.isArray(ce))
         for (const be of ce) {
           const ue = String(be ?? "").trim();
-          !ue || F.has(ue) || !c.has(ue) || x.has(ue) || U(ue) && (F.add(ue), H.push(ue));
+          !ue || F.has(ue) || !c.has(ue) || w.has(ue) || U(ue) && (F.add(ue), H.push(ue));
         }
     }
     return { merged: H, seen: F };
-  }, k = ({ isBound: j, enabled: U }) => {
+  }, C = ({ isBound: j, enabled: U }) => {
     var ce;
     if (!U) return [];
-    const H = j ? [g, p, f, h] : [h, f, p, g], { merged: F, seen: X } = y({
+    const H = j ? [g, p, f, m] : [m, f, p, g], { merged: F, seen: X } = x({
       groupNames: H,
       shouldKeep: (be) => {
         var ue;
@@ -18774,42 +18812,42 @@ function f1({ worldbookNames: e, boundSet: t, groupState: n }) {
       }
     });
     for (const be of a)
-      !be || X.has(be) || x.has(be) || !!((ce = t == null ? void 0 : t.has) != null && ce.call(t, be)) !== j || (X.add(be), F.push(be));
+      !be || X.has(be) || w.has(be) || !!((ce = t == null ? void 0 : t.has) != null && ce.call(t, be)) !== j || (X.add(be), F.push(be));
     return F;
-  }, I = k({ isBound: !1, enabled: w }), M = k({ isBound: !0, enabled: m });
-  I.length && (_[h] = I), M.length && (_[g] = M);
-  const z = /* @__PURE__ */ new Set();
+  }, I = C({ isBound: !1, enabled: y }), T = C({ isBound: !0, enabled: b });
+  I.length && (_[m] = I), T.length && (_[g] = T);
+  const B = /* @__PURE__ */ new Set();
   for (const j of Object.values(_))
-    for (const U of j) z.add(U);
-  const O = a.filter((j) => !z.has(j)), W = /* @__PURE__ */ new Set(), B = /* @__PURE__ */ new Set(), T = [], N = Array.isArray(i.order) ? i.order : [];
+    for (const U of j) B.add(U);
+  const O = a.filter((j) => !B.has(j)), W = /* @__PURE__ */ new Set(), z = /* @__PURE__ */ new Set(), M = [], N = Array.isArray(i.order) ? i.order : [];
   for (const j of N) {
-    const U = u1(j);
+    const U = m1(j);
     if (U.type === "group") {
-      const H = b(U.value), F = _[H];
+      const H = h(U.value), F = _[H];
       if (!H || !F || !F.length || W.has(H)) continue;
-      W.add(H), T.push(Zp({ bucketId: o, groupName: H, members: F }));
+      W.add(H), M.push(Zp({ bucketId: o, groupName: H, members: F }));
       continue;
     }
     if (U.type === "item") {
       const H = String(U.value ?? "").trim();
-      if (!H || B.has(H) || !c.has(H) || z.has(H)) continue;
-      B.add(H), T.push(Jl(H, o));
+      if (!H || z.has(H) || !c.has(H) || B.has(H)) continue;
+      z.add(H), M.push(Jl(H, o));
     }
   }
   for (const j of Object.keys(_))
-    W.has(j) || (W.add(j), T.push(Zp({ bucketId: o, groupName: j, members: _[j] })));
+    W.has(j) || (W.add(j), M.push(Zp({ bucketId: o, groupName: j, members: _[j] })));
   for (const j of O)
-    B.has(j) || (B.add(j), T.push(Jl(j, o)));
-  return T;
+    z.has(j) || (z.add(j), M.push(Jl(j, o)));
+  return M;
 }
 const Er = "pt-worldbook-batch-group-dialog", Tr = "pt-worldbook-batch-group-actions-dialog";
-async function g1() {
-  const e = S();
+async function b1() {
+  const e = k();
   let t = !1;
-  const n = (b, x) => {
-    if (b === x) return !0;
-    if (!b || !x || b.size !== x.size) return !1;
-    for (const y of b) if (!x.has(y)) return !1;
+  const n = (h, w) => {
+    if (h === w) return !0;
+    if (!h || !w || h.size !== w.size) return !1;
+    for (const x of h) if (!w.has(x)) return !1;
     return !0;
   }, r = () => {
     t = !0;
@@ -18828,93 +18866,93 @@ async function g1() {
   );
   const i = pg(o);
   e("head").append(`<style id="batch-delete-modal-styles">${i}</style>`);
-  let s = [], a = /* @__PURE__ */ new Set(), l = he(Kh());
+  let s = [], a = /* @__PURE__ */ new Set(), l = he(qh());
   const c = /* @__PURE__ */ new Set(), d = () => !!String(e("#preset-search").val() ?? "").trim(), u = () => {
     e("#preset-list .pt-wb-subgroup").each(function() {
-      const b = String(e(this).attr("data-pt-sub") ?? "");
-      b && e(this).toggleClass("is-collapsed", !c.has(b));
+      const h = String(e(this).attr("data-pt-sub") ?? "");
+      h && e(this).toggleClass("is-collapsed", !c.has(h));
     });
   }, p = () => {
-    const b = String(e("#preset-search").val() ?? "").toLowerCase().trim(), x = !!b;
-    x ? e("#preset-list .pt-wb-subgroup").removeClass("is-collapsed") : (u(), e("#preset-list .pt-wb-subgroup").show()), e("#preset-list .pt-wb-item").each(function() {
-      const y = e(this).find(".preset-name").text().toLowerCase();
-      e(this).toggle(!x || y.includes(b));
-    }), x && e("#preset-list .pt-wb-subgroup").each(function() {
-      const y = e(this).find(".pt-wb-item:visible").length > 0;
-      e(this).toggle(y);
+    const h = String(e("#preset-search").val() ?? "").toLowerCase().trim(), w = !!h;
+    w ? e("#preset-list .pt-wb-subgroup").removeClass("is-collapsed") : (u(), e("#preset-list .pt-wb-subgroup").show()), e("#preset-list .pt-wb-item").each(function() {
+      const x = e(this).find(".preset-name").text().toLowerCase();
+      e(this).toggle(!w || x.includes(h));
+    }), w && e("#preset-list .pt-wb-subgroup").each(function() {
+      const x = e(this).find(".pt-wb-item:visible").length > 0;
+      e(this).toggle(x);
     });
   }, f = () => {
-    const b = e('#preset-list input[type="checkbox"]:checked:not(:disabled)').length;
-    e("#selected-count").text(`已选择: ${b}`), e("#execute-batch-group").prop("disabled", b === 0), e("#execute-batch-delete").prop("disabled", b === 0);
+    const h = e('#preset-list input[type="checkbox"]:checked:not(:disabled)').length;
+    e("#selected-count").text(`已选择: ${h}`), e("#execute-batch-group").prop("disabled", h === 0), e("#execute-batch-delete").prop("disabled", h === 0);
   };
   let g = 0;
-  const h = ({ preserveChecked: b = !0 } = {}) => {
-    const x = /* @__PURE__ */ new Set();
-    b && e('#preset-list input[type="checkbox"]:checked').each(function() {
-      x.add(String(e(this).val() ?? ""));
+  const m = ({ preserveChecked: h = !0 } = {}) => {
+    const w = /* @__PURE__ */ new Set();
+    h && e('#preset-list input[type="checkbox"]:checked').each(function() {
+      w.add(String(e(this).val() ?? ""));
     });
-    const y = e("#preset-list")[0];
-    if (!y) return;
+    const x = e("#preset-list")[0];
+    if (!x) return;
     g += 1;
-    const k = String(g);
-    y.dataset.ptWbListRenderToken = k, y.innerHTML = "";
-    const I = f1({ worldbookNames: s, boundSet: a, groupState: l });
+    const C = String(g);
+    x.dataset.ptWbListRenderToken = C, x.innerHTML = "";
+    const I = h1({ worldbookNames: s, boundSet: a, groupState: l });
     if (!I.length) {
-      y.innerHTML = '<div class="pt-wb-batch-empty">暂无世界书</div>', u(), p(), f();
+      x.innerHTML = '<div class="pt-wb-batch-empty">暂无世界书</div>', u(), p(), f();
       return;
     }
-    const M = 12;
-    let z = 0;
+    const T = 12;
+    let B = 0;
     const O = () => {
-      if (t || y.dataset.ptWbListRenderToken !== k) return;
-      const W = Math.min(I.length, z + M), B = I.slice(z, W).join("");
-      if (z = W, B && y.insertAdjacentHTML("beforeend", B), z < I.length) {
+      if (t || x.dataset.ptWbListRenderToken !== C) return;
+      const W = Math.min(I.length, B + T), z = I.slice(B, W).join("");
+      if (B = W, z && x.insertAdjacentHTML("beforeend", z), B < I.length) {
         requestAnimationFrame(O);
         return;
       }
-      b && x.size && e('#preset-list input[type="checkbox"]').each(function() {
-        x.has(String(e(this).val() ?? "")) && e(this).prop("checked", !0);
+      h && w.size && e('#preset-list input[type="checkbox"]').each(function() {
+        w.has(String(e(this).val() ?? "")) && e(this).prop("checked", !0);
       }), u(), p(), f();
     };
     requestAnimationFrame(O);
   };
-  let m = 0;
-  const w = async (b, x, { placeholder: y, selectedValue: k } = {}) => {
-    const I = b == null ? void 0 : b[0];
+  let b = 0;
+  const y = async (h, w, { placeholder: x, selectedValue: C } = {}) => {
+    const I = h == null ? void 0 : h[0];
     if (!I) return;
-    const M = I.ownerDocument || document, z = (Array.isArray(x) ? x : []).map((j) => String(j ?? "").trim()).filter(Boolean);
+    const T = I.ownerDocument || document, B = (Array.isArray(w) ? w : []).map((j) => String(j ?? "").trim()).filter(Boolean);
     I.innerHTML = "";
-    const O = M.createElement("option");
-    if (O.value = "", O.textContent = String(y ?? "请选择世界书"), I.appendChild(O), !z.length) {
+    const O = T.createElement("option");
+    if (O.value = "", O.textContent = String(x ?? "请选择世界书"), I.appendChild(O), !B.length) {
       I.value = "";
       return;
     }
-    const W = 60, B = 40, T = (j, U) => {
-      const H = M.createElement("option");
+    const W = 60, z = 40, M = (j, U) => {
+      const H = T.createElement("option");
       return H.value = j, H.textContent = U, H;
     }, N = () => {
-      const j = String(k ?? "").trim();
-      j && z.includes(j) ? I.value = j : I.value = "";
+      const j = String(C ?? "").trim();
+      j && B.includes(j) ? I.value = j : I.value = "";
     };
-    if (z.length <= W) {
-      const j = M.createDocumentFragment();
-      for (const U of z) j.appendChild(T(U, U));
+    if (B.length <= W) {
+      const j = T.createDocumentFragment();
+      for (const U of B) j.appendChild(M(U, U));
       I.appendChild(j), N();
       return;
     }
-    m += 1;
-    const L = String(m);
-    I.dataset.ptWbSelectRenderToken = L;
-    let R = 0;
+    b += 1;
+    const R = String(b);
+    I.dataset.ptWbSelectRenderToken = R;
+    let D = 0;
     await new Promise((j) => {
       const U = () => {
-        if (I.dataset.ptWbSelectRenderToken !== L) return j();
-        const H = M.createDocumentFragment(), F = Math.min(z.length, R + B);
-        for (; R < F; R += 1) {
-          const X = z[R];
-          H.appendChild(T(X, X));
+        if (I.dataset.ptWbSelectRenderToken !== R) return j();
+        const H = T.createDocumentFragment(), F = Math.min(B.length, D + z);
+        for (; D < F; D += 1) {
+          const X = B[D];
+          H.appendChild(M(X, X));
         }
-        if (I.appendChild(H), R < z.length) {
+        if (I.appendChild(H), D < B.length) {
           requestAnimationFrame(U);
           return;
         }
@@ -18924,47 +18962,47 @@ async function g1() {
     });
   }, v = async () => {
     try {
-      const b = ie();
-      if (!(Array.isArray(b == null ? void 0 : b.characters) ? b.characters : []).some((k) => k == null ? void 0 : k.shallow)) return;
+      const h = ie();
+      if (!(Array.isArray(h == null ? void 0 : h.characters) ? h.characters : []).some((C) => C == null ? void 0 : C.shallow)) return;
     } catch {
     }
     try {
-      const b = await Ri({ unshallow: !0 });
-      if (t || n(a, b)) return;
-      a = b, h({ preserveChecked: !0 });
+      const h = await Ri({ unshallow: !0 });
+      if (t || n(a, h)) return;
+      a = h, m({ preserveChecked: !0 });
     } catch {
     }
   }, _ = () => {
-    const b = [];
+    const h = [];
     return e('#preset-list input[type="checkbox"]:checked:not(:disabled)').each(function() {
-      b.push(String(e(this).val() ?? ""));
-    }), b;
-  }, A = (b) => b === "flat" ? l.flat : null, P = Ve(p, 300);
-  e("#preset-search").on("input", P), e("#select-all-presets").on("click", function() {
+      h.push(String(e(this).val() ?? ""));
+    }), h;
+  }, P = (h) => h === "flat" ? l.flat : null, A = Ve(p, 300);
+  e("#preset-search").on("input", A), e("#select-all-presets").on("click", function() {
     e('#preset-list input[type="checkbox"]:not(:disabled):visible').prop("checked", !0), f();
   }), e("#select-none-presets").on("click", function() {
     e('#preset-list input[type="checkbox"]:visible').prop("checked", !1), f();
-  }), e("#preset-list").on("change", 'input[type="checkbox"]', f), e("#preset-list").on("click", ".pt-wb-drag-handle", function(b) {
-    b.preventDefault(), b.stopPropagation();
+  }), e("#preset-list").on("change", 'input[type="checkbox"]', f), e("#preset-list").on("click", ".pt-wb-drag-handle", function(h) {
+    h.preventDefault(), h.stopPropagation();
   });
-  const C = (b) => {
-    const x = e(b);
-    if (x.children(".pt-wb-subgroup-header").length === 0) return;
-    const y = String(x.attr("data-pt-sub") ?? "");
-    if (!y) return;
-    const k = x.hasClass("is-collapsed");
-    x.toggleClass("is-collapsed", !k), k ? c.add(y) : c.delete(y);
+  const S = (h) => {
+    const w = e(h);
+    if (w.children(".pt-wb-subgroup-header").length === 0) return;
+    const x = String(w.attr("data-pt-sub") ?? "");
+    if (!x) return;
+    const C = w.hasClass("is-collapsed");
+    w.toggleClass("is-collapsed", !C), C ? c.add(x) : c.delete(x);
   };
-  e("#preset-list").on("click", ".pt-wb-topgroup-menu-disabled", function(b) {
-    var W, B;
-    b.preventDefault(), b.stopPropagation();
-    const x = e(this).closest(".pt-wb-top-group"), y = String(x.attr("data-pt-top") ?? "");
-    if (!y) return;
-    const k = he(l), I = ((W = k.prefs) == null ? void 0 : W.titles) ?? {}, M = ((B = k.prefs) == null ? void 0 : B.enabled) ?? { bound: !0, unbound: !0 }, z = y === "bound" ? I.bound : y === "unbound" ? I.unbound : "", O = y === "bound" ? M.bound !== !1 : y === "unbound" ? M.unbound !== !1 : !0;
-    Ev({
+  e("#preset-list").on("click", ".pt-wb-topgroup-menu-disabled", function(h) {
+    var W, z;
+    h.preventDefault(), h.stopPropagation();
+    const w = e(this).closest(".pt-wb-top-group"), x = String(w.attr("data-pt-top") ?? "");
+    if (!x) return;
+    const C = he(l), I = ((W = C.prefs) == null ? void 0 : W.titles) ?? {}, T = ((z = C.prefs) == null ? void 0 : z.enabled) ?? { bound: !0, unbound: !0 }, B = x === "bound" ? I.bound : x === "unbound" ? I.unbound : "", O = x === "bound" ? T.bound !== !1 : x === "unbound" ? T.unbound !== !1 : !0;
+    Mv({
       dialogId: Er,
       actionsDialogId: Tr,
-      title: `分组：${String(z || "").trim() || y}`,
+      title: `分组：${String(B || "").trim() || x}`,
       groupingEnabled: O,
       onRename: () => {
         mn({
@@ -18972,26 +19010,26 @@ async function g1() {
           actionsDialogId: Tr,
           title: "重命名分组标题",
           placeholder: "输入新的标题",
-          defaultValue: String(z || "").trim(),
+          defaultValue: String(B || "").trim(),
           confirmLabel: "重命名",
-          onConfirm: (T) => {
-            l = renameTopGroupTitle(l, y, T), et(l), h({ preserveChecked: !0 });
+          onConfirm: (M) => {
+            l = renameTopGroupTitle(l, x, M), et(l), m({ preserveChecked: !0 });
           }
         });
       },
       onToggleGrouping: () => {
-        l = setTopGroupEnabled(l, y, !O), et(l), h({ preserveChecked: !0 });
+        l = setTopGroupEnabled(l, x, !O), et(l), m({ preserveChecked: !0 });
       }
     });
-  }).on("click", ".pt-wb-subgroup-menu", function(b) {
-    b.preventDefault(), b.stopPropagation();
-    const x = e(this).closest(".pt-wb-subgroup"), y = String(x.attr("data-pt-bucket") ?? ""), k = String(x.attr("data-pt-sub") ?? "");
-    if (!y || !k || k === "__ungrouped__") return;
+  }).on("click", ".pt-wb-subgroup-menu", function(h) {
+    h.preventDefault(), h.stopPropagation();
+    const w = e(this).closest(".pt-wb-subgroup"), x = String(w.attr("data-pt-bucket") ?? ""), C = String(w.attr("data-pt-sub") ?? "");
+    if (!x || !C || C === "__ungrouped__") return;
     let I = "";
     try {
-      I = decodeURIComponent(k);
+      I = decodeURIComponent(C);
     } catch {
-      I = String(x.find(".pt-wb-subgroup-title").first().text() ?? "").trim();
+      I = String(w.find(".pt-wb-subgroup-title").first().text() ?? "").trim();
     }
     I && hg({
       dialogId: Er,
@@ -19003,110 +19041,110 @@ async function g1() {
           placeholder: "输入新分组名",
           defaultValue: I,
           confirmLabel: "重命名",
-          onConfirm: (M) => {
-            const z = String(M ?? "").trim();
-            if (!z) return;
-            const O = encodeURIComponent(z);
-            l = US(l, y, I, z), et(l), c.has(k) && (c.delete(k), c.add(O)), h({ preserveChecked: !0 });
+          onConfirm: (T) => {
+            const B = String(T ?? "").trim();
+            if (!B) return;
+            const O = encodeURIComponent(B);
+            l = KS(l, x, I, B), et(l), c.has(C) && (c.delete(C), c.add(O)), m({ preserveChecked: !0 });
           }
         });
       },
       onDissolve: () => {
-        l = FS(l, y, I), et(l), c.delete(k), h({ preserveChecked: !0 });
+        l = VS(l, x, I), et(l), c.delete(C), m({ preserveChecked: !0 });
       }
     });
-  }).on("click", ".pt-wb-subgroup-header", function(b) {
-    b.preventDefault(), b.stopPropagation(), !d() && C(e(this).closest(".pt-wb-subgroup")[0]);
-  }).on("keydown", ".pt-wb-subgroup-header", function(b) {
-    b.key !== "Enter" && b.key !== " " || (b.preventDefault(), b.stopPropagation(), !d() && C(e(this).closest(".pt-wb-subgroup")[0]));
+  }).on("click", ".pt-wb-subgroup-header", function(h) {
+    h.preventDefault(), h.stopPropagation(), !d() && S(e(this).closest(".pt-wb-subgroup")[0]);
+  }).on("keydown", ".pt-wb-subgroup-header", function(h) {
+    h.key !== "Enter" && h.key !== " " || (h.preventDefault(), h.stopPropagation(), !d() && S(e(this).closest(".pt-wb-subgroup")[0]));
   }), e("#execute-batch-group").on("click", function() {
-    const b = _();
-    b.length && mn({
+    const h = _();
+    h.length && mn({
       dialogId: Er,
       actionsDialogId: Tr,
-      title: `设置分组（${b.length}）`,
+      title: `设置分组（${h.length}）`,
       placeholder: "输入分组名称（新建或追加到已有）",
       defaultValue: "",
       confirmLabel: "分组",
-      onConfirm: (x) => {
-        l = WS(l, { worldbookNames: b, groupName: x, boundSet: a }), et(l), h({ preserveChecked: !1 });
+      onConfirm: (w) => {
+        l = HS(l, { worldbookNames: h, groupName: w, boundSet: a }), et(l), m({ preserveChecked: !1 });
       },
       onUngroup: () => {
-        l = Yh(l, b), et(l), h({ preserveChecked: !1 });
+        l = Xh(l, h), et(l), m({ preserveChecked: !1 });
       }
     });
   }), e("#execute-batch-delete").on("click", async function() {
-    const b = _();
-    if (!b.length) {
+    const h = _();
+    if (!h.length) {
       E.warning("请选择要删除的世界书");
       return;
     }
-    const x = `确定要删除以下 ${b.length} 个世界书吗？此操作不可撤销！
+    const w = `确定要删除以下 ${h.length} 个世界书吗？此操作不可撤销！
 
-${b.join(
+${h.join(
       `
 `
     )}`;
-    if (!confirm(x)) return;
-    const y = e(this), k = y.text();
-    y.prop("disabled", !0).text("删除中...");
+    if (!confirm(w)) return;
+    const x = e(this), C = x.text();
+    x.prop("disabled", !0).text("删除中...");
     try {
-      const { results: I, errors: M } = await aw(b);
-      if (M.length > 0) {
-        const N = I.filter((L) => !L.success).length;
+      const { results: I, errors: T } = await cw(h);
+      if (T.length > 0) {
+        const N = I.filter((R) => !R.success).length;
         E.error(`删除完成，但有 ${N} 个失败:
-${M.join(`
+${T.join(`
 `)}`);
       }
       s = await Xa();
-      const z = new Set(s.map((N) => String(N ?? "").trim()).filter(Boolean));
-      l = Tp(l, z), et(l), h({ preserveChecked: !1 });
-      const O = e("#left-preset"), W = e("#right-preset"), B = O.val(), T = W.val();
+      const B = new Set(s.map((N) => String(N ?? "").trim()).filter(Boolean));
+      l = Tp(l, B), et(l), m({ preserveChecked: !1 });
+      const O = e("#left-preset"), W = e("#right-preset"), z = O.val(), M = W.val();
       await Promise.all([
-        w(O, s, { placeholder: "请选择世界书", selectedValue: B }),
-        w(W, s, { placeholder: "请选择世界书", selectedValue: T })
+        y(O, s, { placeholder: "请选择世界书", selectedValue: z }),
+        y(W, s, { placeholder: "请选择世界书", selectedValue: M })
       ]), O.trigger("change"), W.trigger("change");
     } catch (I) {
       console.error("批量删除失败:", I), E.error("批量删除失败: " + ((I == null ? void 0 : I.message) ?? I));
     } finally {
-      y.prop("disabled", !1).text(k);
+      x.prop("disabled", !1).text(C);
     }
-  }), e("#cancel-batch-delete").on("click", r), e("#batch-delete-modal").on("click", function(b) {
-    b.target === this && r();
-  }), e(document).on("keydown.batch-delete", function(b) {
-    b.key === "Escape" && r();
+  }), e("#cancel-batch-delete").on("click", r), e("#batch-delete-modal").on("click", function(h) {
+    h.target === this && r();
+  }), e(document).on("keydown.batch-delete", function(h) {
+    h.key === "Escape" && r();
   }), lg({
     rootEl: e("#batch-delete-modal")[0],
     isSearchActive: d,
-    onBucketOrderChange: ({ bucketId: b, order: x }) => {
-      if (!b || !Array.isArray(x)) return;
+    onBucketOrderChange: ({ bucketId: h, order: w }) => {
+      if (!h || !Array.isArray(w)) return;
       l = he(l);
-      const y = A(b);
-      y && (y.order = x.slice(), et(l));
+      const x = P(h);
+      x && (x.order = w.slice(), et(l));
     },
-    onGroupItemOrderChange: ({ bucketId: b, groupName: x, itemOrder: y }) => {
-      if (!b || !x || !Array.isArray(y)) return;
+    onGroupItemOrderChange: ({ bucketId: h, groupName: w, itemOrder: x }) => {
+      if (!h || !w || !Array.isArray(x)) return;
       l = he(l);
-      const k = A(b);
-      k && ((!k.groups || typeof k.groups != "object") && (k.groups = {}), k.groups[x] = y.slice(), et(l));
+      const C = P(h);
+      C && ((!C.groups || typeof C.groups != "object") && (C.groups = {}), C.groups[w] = x.slice(), et(l));
     }
   });
   try {
-    if (await new Promise((x) => requestAnimationFrame(x)), t || (s = await Xa(), t) || (a = await Ri(), t)) return;
-    const b = new Set(s.map((x) => String(x ?? "").trim()).filter(Boolean));
-    l = Tp(l, b), et(l), h({ preserveChecked: !1 }), setTimeout(() => void v(), 0);
-  } catch (b) {
-    throw console.error("批量管理世界书加载失败:", b), r(), b;
+    if (await new Promise((w) => requestAnimationFrame(w)), t || (s = await Xa(), t) || (a = await Ri(), t)) return;
+    const h = new Set(s.map((w) => String(w ?? "").trim()).filter(Boolean));
+    l = Tp(l, h), et(l), m({ preserveChecked: !1 }), setTimeout(() => void v(), 0);
+  } catch (h) {
+    throw console.error("批量管理世界书加载失败:", h), r(), h;
   }
 }
 let ge = null, Dt = null, gn = null, Bi = 0, Bt = 0;
-function yb() {
+function vb() {
   Dt && (clearInterval(Dt), Dt = null), gn && (clearTimeout(gn), gn = null);
 }
 function Mr() {
   Dt && (clearInterval(Dt), Dt = null);
 }
-function m1(e) {
+function y1(e) {
   if (!e || !e.side) {
     Mr();
     return;
@@ -19134,16 +19172,16 @@ function m1(e) {
     }
     const s = i === -1 ? o.top + n - Bt : Bt - (o.bottom - n), a = Math.min(1, Math.max(0.1, Math.abs(s) / n)), l = 4, d = l + (20 - l) * a;
     r.scrollTop += i * d;
-    const u = Ac(Bi, Bt);
+    const u = Pc(Bi, Bt);
     Ec(u), Cs(u);
   }, 16));
 }
 function eu(e) {
-  const t = e || q().document, n = S();
-  yb(), Tc(), qi(), Ki(), n && (n("#preset-transfer-modal").removeClass("pt-dragging"), n(t).off(".presetTransferDrag")), ge = null;
+  const t = e || q().document, n = k();
+  vb(), Tc(), qi(), Ki(), n && (n("#preset-transfer-modal").removeClass("pt-dragging"), n(t).off(".presetTransferDrag")), ge = null;
 }
-function wb(e) {
-  const t = S();
+function xb(e) {
+  const t = k();
   if (!t) return;
   const r = q().document;
   ["left", "right", "single"].forEach((l) => {
@@ -19164,7 +19202,7 @@ function wb(e) {
       eu(r);
       return;
     }
-    t("#preset-transfer-modal").addClass("pt-dragging"), Pg(d, u.dragEntries.length, Bi, Bt), navigator.vibrate && navigator.vibrate(50);
+    t("#preset-transfer-modal").addClass("pt-dragging"), Ag(d, u.dragEntries.length, Bi, Bt), navigator.vibrate && navigator.vibrate(50);
   }
   function s(l) {
     if (!ge || l.pointerId != null && l.pointerId !== ge.pointerId)
@@ -19180,14 +19218,14 @@ function wb(e) {
           i();
       else
         return;
-    l.cancelable && l.preventDefault(), Pc(l.clientX, l.clientY);
-    const f = Ac(l.clientX, l.clientY);
-    Ec(f), Cs(f), m1(f);
+    l.cancelable && l.preventDefault(), Ac(l.clientX, l.clientY);
+    const f = Pc(l.clientX, l.clientY);
+    Ec(f), Cs(f), y1(f);
   }
   async function a(l) {
     if (!ge || l.pointerId != null && l.pointerId !== ge.pointerId)
       return;
-    t(r).off("pointermove.presetTransferDrag pointerup.presetTransferDrag pointercancel.presetTransferDrag"), yb();
+    t(r).off("pointermove.presetTransferDrag pointerup.presetTransferDrag pointercancel.presetTransferDrag"), vb();
     const d = ge.started, u = ge.isTouch && !ge.moved;
     if (ge = null, !d || u) {
       t("#preset-transfer-modal").removeClass("pt-dragging"), Tc(), qi(), Ki(), Yi();
@@ -19226,13 +19264,13 @@ function wb(e) {
     }, 500)), t(r).off("pointermove.presetTransferDrag pointerup.presetTransferDrag pointercancel.presetTransferDrag").on("pointermove.presetTransferDrag", s).on("pointerup.presetTransferDrag pointercancel.presetTransferDrag", a);
   });
 }
-const vb = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
+const $b = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
   __proto__: null,
-  initDragDrop: wb
+  initDragDrop: xb
 }, Symbol.toStringTag, { value: "Module" }));
-function xb(e, { label: t, dropdownParent: n } = {}) {
+function Sb(e, { label: t, dropdownParent: n } = {}) {
   var o;
-  const r = S();
+  const r = k();
   return !(e != null && e.length) || typeof ((o = r.fn) == null ? void 0 : o.select2) != "function" ? !1 : (e.select2({
     width: "100%",
     dropdownCssClass: "pt-preset-list-dropdown",
@@ -19247,7 +19285,7 @@ function xb(e, { label: t, dropdownParent: n } = {}) {
     }, 0);
   }), !0);
 }
-async function h1(e, t, n, r = () => !0) {
+async function w1(e, t, n, r = () => !0) {
   var o;
   if (typeof t == "function")
     for (let i = 0; i < e.length; i++) {
@@ -19261,8 +19299,8 @@ async function h1(e, t, n, r = () => !0) {
       Number.isFinite(s) && n(i, s);
     }
 }
-const tu = "pt-range-select-style", b1 = 500, y1 = 10;
-function w1(e) {
+const tu = "pt-range-select-style", v1 = 500, x1 = 10;
+function $1(e) {
   if (e.getElementById(tu)) return;
   const t = e.createElement("style");
   t.id = tu, t.textContent = `
@@ -19281,85 +19319,85 @@ function w1(e) {
       .pt-range-anchor.pt-range-unpick::after { content: '起点 · 点另一条取消中间'; }
     `, e.head.appendChild(t);
 }
-const v1 = (e) => e.getClientRects().length > 0;
-function $b(e, { itemSelector: t, checkboxSelector: n, ignoreSelector: r = "button", canSelect: o = () => !0 }) {
+const S1 = (e) => e.getClientRects().length > 0;
+function kb(e, { itemSelector: t, checkboxSelector: n, ignoreSelector: r = "button", canSelect: o = () => !0 }) {
   if (!e || e.ptRangeSelect) return e == null ? void 0 : e.ptRangeSelect;
-  w1(e.ownerDocument), e.classList.add("pt-range-list");
+  $1(e.ownerDocument), e.classList.add("pt-range-list");
   let i = null, s = null, a = null, l = 0;
-  const c = (x) => {
-    if (!(x instanceof Element) || x.closest(r)) return null;
-    const y = x.closest(t);
-    return y && e.contains(y) ? y : null;
-  }, d = (x) => x.querySelector(n), u = () => {
+  const c = (w) => {
+    if (!(w instanceof Element) || w.closest(r)) return null;
+    const x = w.closest(t);
+    return x && e.contains(x) ? x : null;
+  }, d = (w) => w.querySelector(n), u = () => {
     i == null || i.classList.remove("pt-range-anchor", "pt-range-unpick"), i = null;
-  }, p = (x) => {
-    var y, k;
-    u(), i = x, x.classList.add("pt-range-anchor"), x.classList.toggle("pt-range-unpick", !!((y = d(x)) != null && y.checked)), (k = navigator.vibrate) == null || k.call(navigator, 15);
-  }, f = () => e.querySelectorAll(t).forEach((x) => x.classList.add("pt-range-item")), g = (x, y, k) => {
-    const I = [...e.querySelectorAll(t)], M = I.indexOf(x), z = I.indexOf(y);
-    if (M < 0 || z < 0) return 0;
-    const O = I.slice(Math.min(M, z), Math.max(M, z) + 1).filter((B) => B === x || B === y || v1(B));
+  }, p = (w) => {
+    var x, C;
+    u(), i = w, w.classList.add("pt-range-anchor"), w.classList.toggle("pt-range-unpick", !!((x = d(w)) != null && x.checked)), (C = navigator.vibrate) == null || C.call(navigator, 15);
+  }, f = () => e.querySelectorAll(t).forEach((w) => w.classList.add("pt-range-item")), g = (w, x, C) => {
+    const I = [...e.querySelectorAll(t)], T = I.indexOf(w), B = I.indexOf(x);
+    if (T < 0 || B < 0) return 0;
+    const O = I.slice(Math.min(T, B), Math.max(T, B) + 1).filter((z) => z === w || z === x || S1(z));
     let W = 0;
-    for (const B of O) {
-      const T = d(B);
-      !T || T.checked === k || (T.checked = k, T.indeterminate = !1, T.dispatchEvent(new Event("change", { bubbles: !0 })), W += 1);
+    for (const z of O) {
+      const M = d(z);
+      !M || M.checked === C || (M.checked = C, M.indeterminate = !1, M.dispatchEvent(new Event("change", { bubbles: !0 })), W += 1);
     }
     return W;
-  }, h = (x) => {
-    x.preventDefault(), x.stopPropagation(), x.stopImmediatePropagation();
-  }, m = (x) => {
-    var k, I;
+  }, m = (w) => {
+    w.preventDefault(), w.stopPropagation(), w.stopImmediatePropagation();
+  }, b = (w) => {
+    var C, I;
     if (Date.now() < l) {
-      l = 0, h(x);
+      l = 0, m(w);
       return;
     }
-    const y = c(x.target);
-    if (y) {
-      if (!o(y)) {
+    const x = c(w.target);
+    if (x) {
+      if (!o(x)) {
         u();
         return;
       }
       if (i && !i.isConnected && u(), s && !s.isConnected && (s = null), i) {
-        h(x), y !== i && g(i, y, !((k = d(i)) != null && k.checked)), s = y, u();
+        m(w), x !== i && g(i, x, !((C = d(i)) != null && C.checked)), s = x, u();
         return;
       }
-      if (x.shiftKey && s && s !== y) {
-        h(x), g(s, y, !!((I = d(s)) != null && I.checked)), s = y;
+      if (w.shiftKey && s && s !== x) {
+        m(w), g(s, x, !!((I = d(s)) != null && I.checked)), s = x;
         return;
       }
-      s = y;
+      s = x;
     }
-  }, w = () => {
+  }, y = () => {
     a && clearTimeout(a.timer), a = null;
-  }, v = (x) => {
-    if (w(), x.button != null && x.button !== 0 && x.pointerType === "mouse") return;
-    const y = c(x.target);
-    !y || !o(y) || (f(), a = { item: y, id: x.pointerId, x: x.clientX, y: x.clientY, held: !1 }, a.timer = setTimeout(() => {
+  }, v = (w) => {
+    if (y(), w.button != null && w.button !== 0 && w.pointerType === "mouse") return;
+    const x = c(w.target);
+    !x || !o(x) || (f(), a = { item: x, id: w.pointerId, x: w.clientX, y: w.clientY, held: !1 }, a.timer = setTimeout(() => {
       a && (a.held = !0);
-    }, b1));
-  }, _ = (x) => {
-    !a || x.pointerId !== a.id || Math.hypot(x.clientX - a.x, x.clientY - a.y) > y1 && w();
-  }, A = (x) => {
-    if (!a || x.pointerId !== a.id) return;
-    const { item: y, held: k } = a;
-    w(), !(!k || !y.isConnected) && (i === y ? u() : p(y), l = Date.now() + 800);
-  }, P = (x) => {
-    (a != null && a.held || Date.now() < l) && x.preventDefault();
-  }, C = (x) => {
-    x.shiftKey && c(x.target) && x.preventDefault();
+    }, v1));
+  }, _ = (w) => {
+    !a || w.pointerId !== a.id || Math.hypot(w.clientX - a.x, w.clientY - a.y) > x1 && y();
+  }, P = (w) => {
+    if (!a || w.pointerId !== a.id) return;
+    const { item: x, held: C } = a;
+    y(), !(!C || !x.isConnected) && (i === x ? u() : p(x), l = Date.now() + 800);
+  }, A = (w) => {
+    (a != null && a.held || Date.now() < l) && w.preventDefault();
+  }, S = (w) => {
+    w.shiftKey && c(w.target) && w.preventDefault();
   };
-  e.addEventListener("click", m, !0), e.addEventListener("pointerdown", v), e.addEventListener("pointermove", _), e.addEventListener("pointerup", A), e.addEventListener("pointercancel", w), e.addEventListener("contextmenu", P), e.addEventListener("mousedown", C), f();
-  const b = {
+  e.addEventListener("click", b, !0), e.addEventListener("pointerdown", v), e.addEventListener("pointermove", _), e.addEventListener("pointerup", P), e.addEventListener("pointercancel", y), e.addEventListener("contextmenu", A), e.addEventListener("mousedown", S), f();
+  const h = {
     clearAnchor: u,
     get anchor() {
       return i;
     }
   };
-  return e.ptRangeSelect = b, b;
+  return e.ptRangeSelect = h, h;
 }
 const Fn = "pt-wb-stitch-dialog", nu = (e) => String(e).replace(/rgba\(([^,]+),([^,]+),([^,]+),[^)]*\)/, "rgb($1,$2,$3)");
-function x1(e, t) {
-  const n = Y.getVars(), r = (a) => `<option value="${D(a)}">${D(a)}</option>`, o = t.filter((a) => e.includes(a)), i = o.length ? `<optgroup label="当前角色">${o.map(r).join("")}</optgroup><optgroup label="其他世界书">${e.filter((a) => !o.includes(a)).map(r).join("")}</optgroup>` : e.map(r).join(""), s = `background:transparent;color:${n.textColor};border:1px solid ${n.borderColor};border-radius:8px;padding:6px 14px;box-shadow:none;font-size:inherit;`;
+function k1(e, t) {
+  const n = Y.getVars(), r = (a) => `<option value="${G(a)}">${G(a)}</option>`, o = t.filter((a) => e.includes(a)), i = o.length ? `<optgroup label="当前角色">${o.map(r).join("")}</optgroup><optgroup label="其他世界书">${e.filter((a) => !o.includes(a)).map(r).join("")}</optgroup>` : e.map(r).join(""), s = `background:transparent;color:${n.textColor};border:1px solid ${n.borderColor};border-radius:8px;padding:6px 14px;box-shadow:none;font-size:inherit;`;
   return `
     <div id="${Fn}" style="position:fixed;top:0;left:0;right:0;z-index:100000;display:flex;justify-content:center;padding:calc(8px + env(safe-area-inset-top)) 8px 0;box-sizing:border-box;pointer-events:none;">
       <div class="pt-wb-stitch-panel" style="pointer-events:auto;width:min(560px,100%);height:calc(var(--pt-vh, 1vh) * 50);display:flex;flex-direction:column;gap:8px;padding:12px;box-sizing:border-box;border-radius:14px;background:${nu(n.bgColor)};color:${n.textColor};border:1px solid ${n.borderColor};box-shadow:0 6px 18px rgba(0,0,0,.35);">
@@ -19393,33 +19431,33 @@ function x1(e, t) {
       </div>
     </div>`;
 }
-function $1(e, t) {
+function _1(e, t) {
   const n = Y.getVars(), r = e.name.trim() || "（无标题）", o = e.content.replace(/\s+/g, " ").trim().slice(0, 60), i = `${e.role}${e.enabled ? "" : " · 已关"}`, s = `<small class="pt-wb-stitch-done" style="display:none;color:${n.textColor};font-weight:600;"> ✓ 已缝</small>`;
   return `
       <label style="display:flex;gap:8px;align-items:flex-start;padding:8px 6px;border-bottom:1px solid ${n.borderColor};cursor:pointer;">
         <input type="checkbox" class="pt-wb-stitch-pick" data-index="${t}" style="margin-top:3px;flex:none;">
         <span style="min-width:0;flex:1;">
-          <span style="display:block;word-break:break-word;">${D(r)} <small style="color:${n.tipColor};">${D(i)}</small><small class="pt-wb-stitch-tokens" data-index="${t}" style="color:${n.tipColor};"></small>${s}</span>
-          <small style="display:block;color:${n.tipColor};word-break:break-word;">${D(o)}</small>
+          <span style="display:block;word-break:break-word;">${G(r)} <small style="color:${n.tipColor};">${G(i)}</small><small class="pt-wb-stitch-tokens" data-index="${t}" style="color:${n.tipColor};"></small>${s}</span>
+          <small style="display:block;color:${n.tipColor};word-break:break-word;">${G(o)}</small>
           <button type="button" class="pt-wb-stitch-edit" data-index="${t}" style="margin-top:4px;background:transparent;color:${n.textColor};border:1px solid ${n.borderColor};border-radius:6px;padding:2px 10px;box-shadow:none;font-size:.8em;">编辑</button>
         </span>
       </label>`;
 }
-async function S1(e) {
-  var A;
-  const t = S(), n = Yu();
+async function C1(e) {
+  var P;
+  const t = k(), n = Yu();
   let r;
   try {
     r = await n.listContainers(e);
-  } catch (P) {
-    alert("读不到世界书列表: " + P.message);
+  } catch (A) {
+    alert("读不到世界书列表: " + A.message);
     return;
   }
   if (!r.length) {
     alert("还没有世界书");
     return;
   }
-  (A = window.ptWorldbookStitchClose) == null || A.call(window), t(`#${Fn}`).remove();
+  (P = window.ptWorldbookStitchClose) == null || P.call(window), t(`#${Fn}`).remove();
   const o = t("#preset-transfer-modal");
   let i = [];
   try {
@@ -19427,25 +19465,25 @@ async function S1(e) {
   } catch {
     i = [];
   }
-  (o.length ? o : t("body")).append(x1(r, i));
+  (o.length ? o : t("body")).append(k1(r, i));
   const s = t(`#${Fn}`);
-  xb(s.find(".pt-wb-stitch-book"), { label: "世界书", dropdownParent: s.find(".pt-wb-stitch-panel") });
+  Sb(s.find(".pt-wb-stitch-book"), { label: "世界书", dropdownParent: s.find(".pt-wb-stitch-panel") });
   let a = [], l = "";
   const c = () => {
-    var C;
-    const P = a;
-    s.find(".pt-wb-stitch-list").html(P.length ? P.map($1).join("") : "这本是空的"), h1(
-      P,
-      (C = ie()) == null ? void 0 : C.getTokenCountAsync,
-      (b, x) => s.find(`.pt-wb-stitch-tokens[data-index="${b}"]`).text(` · ${x} token`),
-      () => P === a
+    var S;
+    const A = a;
+    s.find(".pt-wb-stitch-list").html(A.length ? A.map(_1).join("") : "这本是空的"), w1(
+      A,
+      (S = ie()) == null ? void 0 : S.getTokenCountAsync,
+      (h, w) => s.find(`.pt-wb-stitch-tokens[data-index="${h}"]`).text(` · ${w} token`),
+      () => A === a
     );
   }, d = () => {
-    var P;
-    ((P = window.transferMode) == null ? void 0 : P.fromSide) === "worldbook" && (window.transferMode = null), t("#left-side, #right-side, #single-container").removeClass("transfer-target");
-  }, u = () => s.find(".pt-wb-stitch-pick:checked").map((P, C) => Number(t(C).data("index"))).get(), p = () => {
-    const P = u(), C = P.map((b) => a[b]).filter(Boolean);
-    if (!C.length) {
+    var A;
+    ((A = window.transferMode) == null ? void 0 : A.fromSide) === "worldbook" && (window.transferMode = null), t("#left-side, #right-side, #single-container").removeClass("transfer-target");
+  }, u = () => s.find(".pt-wb-stitch-pick:checked").map((A, S) => Number(t(S).data("index"))).get(), p = () => {
+    const A = u(), S = A.map((h) => a[h]).filter(Boolean);
+    if (!S.length) {
       d();
       return;
     }
@@ -19453,75 +19491,75 @@ async function S1(e) {
       apiInfo: e,
       fromSide: "worldbook",
       toSide: null,
-      selectedEntries: C.map((b) => $w(b.raw)),
+      selectedEntries: S.map((h) => kw(h.raw)),
       selectedGroups: [],
       sourceContainer: "",
       worldbookName: l,
-      ptStitchIndexes: P
+      ptStitchIndexes: A
     }, t("#left-side, #right-side, #single-container").addClass("transfer-target");
   }, f = () => {
-    const P = s.find(".pt-wb-stitch-pick:checked").length;
-    s.find(".pt-wb-stitch-count").text(a.length ? `已选 ${P}/${a.length}` : ""), s.find(".pt-wb-stitch-mini").text(l ? ` · ${l} · 已选 ${P}` : ""), p();
-  }, g = (P) => {
-    var b, x;
-    const C = Array.isArray((b = P.detail) == null ? void 0 : b.indexes) ? P.detail.indexes : [];
-    if ((x = P.detail) != null && x.ok)
-      for (const y of C) {
-        const k = s.find(`.pt-wb-stitch-pick[data-index="${y}"]`);
-        k.prop("checked", !1), k.closest("label").find(".pt-wb-stitch-done").show();
+    const A = s.find(".pt-wb-stitch-pick:checked").length;
+    s.find(".pt-wb-stitch-count").text(a.length ? `已选 ${A}/${a.length}` : ""), s.find(".pt-wb-stitch-mini").text(l ? ` · ${l} · 已选 ${A}` : ""), p();
+  }, g = (A) => {
+    var h, w;
+    const S = Array.isArray((h = A.detail) == null ? void 0 : h.indexes) ? A.detail.indexes : [];
+    if ((w = A.detail) != null && w.ok)
+      for (const x of S) {
+        const C = s.find(`.pt-wb-stitch-pick[data-index="${x}"]`);
+        C.prop("checked", !1), C.closest("label").find(".pt-wb-stitch-done").show();
       }
     f();
-  }, h = (P) => {
-    window.transferMode || !t(P.target).closest("#left-side, #right-side, #single-container").length || p();
-  }, m = () => {
-    window.removeEventListener("pt-worldbook-stitched", g), document.removeEventListener("click", h, !0), d(), _ == null || _.disconnect(), o.removeClass("pt-wb-docked").css("--pt-wb-dock-h", ""), s.remove(), window.ptWorldbookStitchClose === m && (window.ptWorldbookStitchClose = null);
+  }, m = (A) => {
+    window.transferMode || !t(A.target).closest("#left-side, #right-side, #single-container").length || p();
+  }, b = () => {
+    window.removeEventListener("pt-worldbook-stitched", g), document.removeEventListener("click", m, !0), d(), _ == null || _.disconnect(), o.removeClass("pt-wb-docked").css("--pt-wb-dock-h", ""), s.remove(), window.ptWorldbookStitchClose === b && (window.ptWorldbookStitchClose = null);
   };
-  window.ptWorldbookStitchClose = m, window.addEventListener("pt-worldbook-stitched", g), document.addEventListener("click", h, !0);
-  const w = s.find(".pt-wb-stitch-panel"), v = () => o.css("--pt-wb-dock-h", `${Math.ceil(w[0].getBoundingClientRect().bottom)}px`), _ = typeof ResizeObserver == "function" ? new ResizeObserver(v) : null;
-  o.length && (o.addClass("pt-wb-docked"), v(), _ == null || _.observe(w[0])), s.find(".pt-wb-stitch-fold").on("click", function() {
-    const P = s.toggleClass("pt-wb-folded").hasClass("pt-wb-folded");
-    t(this).text(P ? "+" : "−").attr("title", P ? "展开" : "缩小"), v();
-  }), s.find(".pt-wb-stitch-cancel").on("click", m), s.find(".pt-wb-stitch-all").on("click", () => {
+  window.ptWorldbookStitchClose = b, window.addEventListener("pt-worldbook-stitched", g), document.addEventListener("click", m, !0);
+  const y = s.find(".pt-wb-stitch-panel"), v = () => o.css("--pt-wb-dock-h", `${Math.ceil(y[0].getBoundingClientRect().bottom)}px`), _ = typeof ResizeObserver == "function" ? new ResizeObserver(v) : null;
+  o.length && (o.addClass("pt-wb-docked"), v(), _ == null || _.observe(y[0])), s.find(".pt-wb-stitch-fold").on("click", function() {
+    const A = s.toggleClass("pt-wb-folded").hasClass("pt-wb-folded");
+    t(this).text(A ? "+" : "−").attr("title", A ? "展开" : "缩小"), v();
+  }), s.find(".pt-wb-stitch-cancel").on("click", b), s.find(".pt-wb-stitch-all").on("click", () => {
     s.find(".pt-wb-stitch-pick").prop("checked", !0), f();
   }), s.find(".pt-wb-stitch-none").on("click", () => {
     s.find(".pt-wb-stitch-pick").prop("checked", !1), f();
-  }), s.on("change", ".pt-wb-stitch-pick", f), $b(s.find(".pt-wb-stitch-list")[0], {
+  }), s.on("change", ".pt-wb-stitch-pick", f), kb(s.find(".pt-wb-stitch-list")[0], {
     itemSelector: "label",
     checkboxSelector: ".pt-wb-stitch-pick",
     ignoreSelector: ".pt-wb-stitch-edit, button"
-  }), s.on("click", ".pt-wb-stitch-edit", async function(P) {
-    P.preventDefault(), P.stopPropagation();
-    const C = a[Number(t(this).data("index"))];
-    if (!C) return;
-    const b = l;
-    for (s.hide(), gc(e, b, C); t("#pt-worldbook-edit-modal").length; ) await new Promise((k) => setTimeout(k, 300));
-    if (!s.closest("body").length || (s.show(), b !== l)) return;
-    const x = u(), y = s.find(".pt-wb-stitch-done").map((k, I) => t(I).css("display") !== "none" ? k : null).get();
+  }), s.on("click", ".pt-wb-stitch-edit", async function(A) {
+    A.preventDefault(), A.stopPropagation();
+    const S = a[Number(t(this).data("index"))];
+    if (!S) return;
+    const h = l;
+    for (s.hide(), gc(e, h, S); t("#pt-worldbook-edit-modal").length; ) await new Promise((C) => setTimeout(C, 300));
+    if (!s.closest("body").length || (s.show(), h !== l)) return;
+    const w = u(), x = s.find(".pt-wb-stitch-done").map((C, I) => t(I).css("display") !== "none" ? C : null).get();
     try {
-      a = await n.getEntries(e, b, "default");
+      a = await n.getEntries(e, h, "default");
     } catch {
       return;
     }
     c();
-    for (const k of x) s.find(`.pt-wb-stitch-pick[data-index="${k}"]`).prop("checked", !0);
-    for (const k of y) s.find(".pt-wb-stitch-done").eq(k).show();
+    for (const C of w) s.find(`.pt-wb-stitch-pick[data-index="${C}"]`).prop("checked", !0);
+    for (const C of x) s.find(".pt-wb-stitch-done").eq(C).show();
     f();
   }), s.find(".pt-wb-stitch-book").on("change", async function() {
     l = String(t(this).val() ?? "");
-    const P = s.find(".pt-wb-stitch-list").empty();
+    const A = s.find(".pt-wb-stitch-list").empty();
     if (a = [], f(), !!l) {
       try {
         a = await n.getEntries(e, l, "default");
-      } catch (C) {
-        P.text("读不出这本: " + C.message);
+      } catch (S) {
+        A.text("读不出这本: " + S.message);
         return;
       }
       c(), f();
     }
   });
 }
-function Sb(e, t) {
-  const n = S(), r = n("#left-preset"), o = n("#right-preset"), i = n("#load-entries");
+function _b(e, t) {
+  const n = k(), r = n("#left-preset"), o = n("#right-preset"), i = n("#load-entries");
   s(), a();
   function s() {
     if (n("#preset-transfer-font-size-style").length)
@@ -19601,58 +19639,58 @@ function Sb(e, t) {
     </style>`);
   }
   function a() {
-    const b = n("#preset-transfer-modal .modal-header"), x = b.find(".font-size-control");
-    if (!b.length || !x.length)
+    const h = n("#preset-transfer-modal .modal-header"), w = h.find(".font-size-control");
+    if (!h.length || !w.length)
       return;
-    b.find(".font-size-wrapper").length || x.wrap('<div class="font-size-wrapper"></div>');
-    const y = b.find(".font-size-wrapper");
-    let k = y.find(".pt-header-mini-actions");
-    k.length || (k = n('<div class="pt-header-mini-actions"></div>'), y.prepend(k));
+    h.find(".font-size-wrapper").length || w.wrap('<div class="font-size-wrapper"></div>');
+    const x = h.find(".font-size-wrapper");
+    let C = x.find(".pt-header-mini-actions");
+    C.length || (C = n('<div class="pt-header-mini-actions"></div>'), x.prepend(C));
     let I = n("#font-size-toggle");
-    I.length ? I.closest(".pt-header-mini-actions").length || k.append(I) : (I = n(
+    I.length ? I.closest(".pt-header-mini-actions").length || C.append(I) : (I = n(
       '<button id="font-size-toggle" class="font-size-toggle" type="button" title="调节字体大小">Aa</button>'
-    ), k.append(I)), x.removeClass("open").attr("aria-hidden", "true").hide(), I.off("click.presetTransferFontSize").on("click.presetTransferFontSize", function(M) {
-      M.preventDefault(), M.stopPropagation(), x.hasClass("open") ? x.removeClass("open").attr("aria-hidden", "true").hide() : x.addClass("open").attr("aria-hidden", "false").show();
-    }), n(document).off("click.presetTransferFontSize").on("click.presetTransferFontSize", function(M) {
-      n(M.target).closest("#preset-transfer-modal .font-size-wrapper").length || x.removeClass("open").attr("aria-hidden", "true").hide();
+    ), C.append(I)), w.removeClass("open").attr("aria-hidden", "true").hide(), I.off("click.presetTransferFontSize").on("click.presetTransferFontSize", function(T) {
+      T.preventDefault(), T.stopPropagation(), w.hasClass("open") ? w.removeClass("open").attr("aria-hidden", "true").hide() : w.addClass("open").attr("aria-hidden", "false").show();
+    }), n(document).off("click.presetTransferFontSize").on("click.presetTransferFontSize", function(T) {
+      n(T.target).closest("#preset-transfer-modal .font-size-wrapper").length || w.removeClass("open").attr("aria-hidden", "true").hide();
     }), t.on("remove.fontSize", () => {
       n(document).off("click.presetTransferFontSize");
-    }), i1(t);
+    }), l1(t);
   }
-  function l(b) {
-    const { globalSearch: x, includeContent: y } = b || nr();
+  function l(h) {
+    const { globalSearch: w, includeContent: x } = h || nr();
     n(".pt-search-settings-popover").each(function() {
-      const k = n(this);
-      k.find(".pt-search-opt-global").prop("checked", !!x), k.find(".pt-search-opt-content").prop("checked", !!y);
+      const C = n(this);
+      C.find(".pt-search-opt-global").prop("checked", !!w), C.find(".pt-search-opt-content").prop("checked", !!x);
     });
   }
-  function c(b) {
-    const x = n(`.pt-search-settings-btn[data-pt-search-context="${b}"]`), y = n(`.pt-search-settings-popover[data-pt-search-context="${b}"]`);
-    !x.length || !y.length || (n(".pt-search-settings-popover").hide(), y.show());
+  function c(h) {
+    const w = n(`.pt-search-settings-btn[data-pt-search-context="${h}"]`), x = n(`.pt-search-settings-popover[data-pt-search-context="${h}"]`);
+    !w.length || !x.length || (n(".pt-search-settings-popover").hide(), x.show());
   }
   function d() {
     n(".pt-search-settings-popover").hide();
   }
-  p1(e, t, {
+  g1(e, t, {
     closeSearchSettingsPopovers: d,
     closeGlobalSearchPanels: Da
   });
-  function u(b) {
-    return b === "left" ? n("#left-entry-search-inline").closest(".search-input-wrapper") : b === "right" ? n("#right-entry-search-inline").closest(".search-input-wrapper") : n("#entry-search").closest(".search-input-wrapper");
+  function u(h) {
+    return h === "left" ? n("#left-entry-search-inline").closest(".search-input-wrapper") : h === "right" ? n("#right-entry-search-inline").closest(".search-input-wrapper") : n("#entry-search").closest(".search-input-wrapper");
   }
-  function p(b) {
-    const x = nr(), y = !!x.includeContent, k = !!x.globalSearch, M = n(b === "left" ? "#left-entry-search-inline" : b === "right" ? "#right-entry-search-inline" : "#entry-search").val(), z = u(b);
-    if (k) {
-      b === "left" ? Nt("left", "") : b === "right" ? Nt("right", "") : hs(""), e1({
+  function p(h) {
+    const w = nr(), x = !!w.includeContent, C = !!w.globalSearch, T = n(h === "left" ? "#left-entry-search-inline" : h === "right" ? "#right-entry-search-inline" : "#entry-search").val(), B = u(h);
+    if (C) {
+      h === "left" ? Nt("left", "") : h === "right" ? Nt("right", "") : hs(""), r1({
         apiInfo: e,
-        context: b,
-        wrapperSelector: z,
-        searchTerm: M,
-        includeContent: y
+        context: h,
+        wrapperSelector: B,
+        searchTerm: T,
+        includeContent: x
       });
       return;
     }
-    Up(), Da(), b === "left" ? Nt("left", M) : b === "right" ? Nt("right", M) : hs(M);
+    Up(), Da(), h === "left" ? Nt("left", T) : h === "right" ? Nt("right", T) : hs(T);
   }
   function f() {
     n("#entries-container, #single-container, #dual-container").hide(), n(".search-section, .left-search-container, .right-search-container").hide(), n("#left-entries-list, #right-entries-list, #single-entries-list").empty(), n("#left-selection-count, #right-selection-count, #single-selection-count").text(""), n("#entry-search, #left-entry-search-inline, #right-entry-search-inline").val(""), Up(), Da(), d(), go(), window.ptWorldbookPickTarget = null, n("#left-side, #right-side").removeClass("transfer-target"), n("#left-show-new, #right-show-new").removeClass("showing-new").find(".btn-icon").text(""), Object.assign(window, {
@@ -19664,7 +19702,7 @@ function Sb(e, t) {
       singlePresetData: null
     });
   }
-  function g(b) {
+  function g(h) {
     [
       "#preset-transfer-modal",
       "#edit-entry-modal",
@@ -19679,62 +19717,62 @@ function Sb(e, t) {
       "#ai-loading-overlay",
       ".pt-entry-more-btn",
       ".pt-entry-more-menu"
-    ].forEach((y) => {
-      n(y).each((k, I) => {
-        I.style.setProperty("--pt-font-size", b + "px");
+    ].forEach((x) => {
+      n(x).each((C, I) => {
+        I.style.setProperty("--pt-font-size", h + "px");
       });
-    }), n("#font-size-display").text(b + "px"), localStorage.setItem("preset-transfer-font-size", b);
+    }), n("#font-size-display").text(h + "px"), localStorage.setItem("preset-transfer-font-size", h);
   }
-  function h() {
-    const b = localStorage.getItem("preset-transfer-font-size"), x = b ? parseInt(b) : 16;
-    n("#font-size-slider").val(x), g(x);
+  function m() {
+    const h = localStorage.getItem("preset-transfer-font-size"), w = h ? parseInt(h) : 16;
+    n("#font-size-slider").val(w), g(w);
   }
-  f(), mb(), h();
-  const m = Ve(function() {
-    const b = parseInt(n("#font-size-slider").val());
-    g(b);
+  f(), bb(), m();
+  const b = Ve(function() {
+    const h = parseInt(n("#font-size-slider").val());
+    g(h);
   }, 100);
-  n("#font-size-slider").on("input", m), n("#get-current-left").on("click", function(b) {
-    b.preventDefault(), b.stopPropagation(), Ua("left");
-  }), n("#get-current-right").on("click", function(b) {
-    b.preventDefault(), b.stopPropagation(), Ua("right");
+  n("#font-size-slider").on("input", b), n("#get-current-left").on("click", function(h) {
+    h.preventDefault(), h.stopPropagation(), Ua("left");
+  }), n("#get-current-right").on("click", function(h) {
+    h.preventDefault(), h.stopPropagation(), Ua("right");
   }), r.add(o).on("change", function() {
-    const b = n(this);
-    b.is("#left-preset");
-    const x = b.val();
-    b.data("previous-value"), i.prop("disabled", !r.val() && !o.val()), f(), Mi(), x && Zi(x), x && Zi(x), b.data("previous-value", x);
-  }), i.on("click", () => ve(e)), n("#pt-stitch-from-worldbook").on("click", () => S1(K() || e)), n("#pt-version-move-manual").on("click", () => {
-    var y, k;
-    const b = K() || e, x = n("#left-preset").val() || n("#right-preset").val();
-    em(b, x || (((k = (y = V.API).getLoadedPresetName) == null ? void 0 : k.call(y)) ?? null));
+    const h = n(this);
+    h.is("#left-preset");
+    const w = h.val();
+    h.data("previous-value"), i.prop("disabled", !r.val() && !o.val()), f(), Mi(), w && Zi(w), w && Zi(w), h.data("previous-value", w);
+  }), i.on("click", () => ve(e)), n("#pt-stitch-from-worldbook").on("click", () => C1(K() || e)), n("#pt-version-move-manual").on("click", () => {
+    var x, C;
+    const h = K() || e, w = n("#left-preset").val() || n("#right-preset").val();
+    nm(h, w || (((C = (x = V.API).getLoadedPresetName) == null ? void 0 : C.call(x)) ?? null));
   }), n("#batch-delete-presets").on("click", async () => {
-    const b = K();
-    if (!b) {
+    const h = K();
+    if (!h) {
       E.warning("无法获取当前API信息，请确保 SillyTavern 已正确加载");
       return;
     }
-    const x = re();
+    const w = re();
     try {
-      x.id === "worldbook" ? await g1() : await ul(b);
-    } catch (y) {
-      const k = "批量管理";
-      console.error(`${k}打开失败:`, y), E.error(`${k}打开失败: ` + ((y == null ? void 0 : y.message) ?? y));
+      w.id === "worldbook" ? await b1() : await ul(h);
+    } catch (x) {
+      const C = "批量管理";
+      console.error(`${C}打开失败:`, x), E.error(`${C}打开失败: ` + ((x == null ? void 0 : x.message) ?? x));
     }
   });
-  const w = Ve(function(b) {
-    p(b);
+  const y = Ve(function(h) {
+    p(h);
   }, 300);
-  n("#entry-search").on("input", () => w("main")), n("#left-entry-search-inline").on("input", () => w("left")), n("#right-entry-search-inline").on("input", () => w("right")), l(nr()), n(".pt-search-settings-btn").on("click", function(b) {
-    b.preventDefault(), b.stopPropagation(), go();
-    const x = n(this).data("pt-search-context"), k = n(`.pt-search-settings-popover[data-pt-search-context="${x}"]`).is(":visible");
-    d(), k || c(x);
-  }), n(".pt-search-settings-popover").on("click", function(b) {
-    b.stopPropagation();
+  n("#entry-search").on("input", () => y("main")), n("#left-entry-search-inline").on("input", () => y("left")), n("#right-entry-search-inline").on("input", () => y("right")), l(nr()), n(".pt-search-settings-btn").on("click", function(h) {
+    h.preventDefault(), h.stopPropagation(), go();
+    const w = n(this).data("pt-search-context"), C = n(`.pt-search-settings-popover[data-pt-search-context="${w}"]`).is(":visible");
+    d(), C || c(w);
+  }), n(".pt-search-settings-popover").on("click", function(h) {
+    h.stopPropagation();
   }), n(".pt-search-settings-popover .pt-search-opt-global, .pt-search-settings-popover .pt-search-opt-content").on(
     "change",
     function() {
-      const b = n(this).closest(".pt-search-settings-popover"), x = b.find(".pt-search-opt-global").is(":checked"), y = b.find(".pt-search-opt-content").is(":checked"), k = t1({ globalSearch: x, includeContent: y });
-      l(k), n("#left-entry-search-inline").is(":visible") && n("#left-entry-search-inline").val() && p("left"), n("#right-entry-search-inline").is(":visible") && n("#right-entry-search-inline").val() && p("right"), n("#entry-search").is(":visible") && n("#entry-search").val() && p("main");
+      const h = n(this).closest(".pt-search-settings-popover"), w = h.find(".pt-search-opt-global").is(":checked"), x = h.find(".pt-search-opt-content").is(":checked"), C = o1({ globalSearch: w, includeContent: x });
+      l(C), n("#left-entry-search-inline").is(":visible") && n("#left-entry-search-inline").val() && p("left"), n("#right-entry-search-inline").is(":visible") && n("#right-entry-search-inline").val() && p("right"), n("#entry-search").is(":visible") && n("#entry-search").val() && p("main");
     }
   ), n(document).off("click.ptSearchSettings").on("click.ptSearchSettings", function() {
     d();
@@ -19749,77 +19787,77 @@ function Sb(e, t) {
   });
   const { isMobile: _ } = Le();
   if (_) {
-    const b = () => {
-      var k, I;
-      ((I = (k = window.matchMedia) == null ? void 0 : k.call(window, "(pointer: coarse)")) == null ? void 0 : I.matches) === !0 && window.innerHeight <= 680 && window.innerWidth > window.innerHeight && window.innerWidth / window.innerHeight >= 13 / 9 ? n("#dual-container").addClass("mobile-dual-view") : n("#dual-container").removeClass("mobile-dual-view");
+    const h = () => {
+      var C, I;
+      ((I = (C = window.matchMedia) == null ? void 0 : C.call(window, "(pointer: coarse)")) == null ? void 0 : I.matches) === !0 && window.innerHeight <= 680 && window.innerWidth > window.innerHeight && window.innerWidth / window.innerHeight >= 13 / 9 ? n("#dual-container").addClass("mobile-dual-view") : n("#dual-container").removeClass("mobile-dual-view");
     };
-    b(), window.addEventListener("resize", b), t.on("remove.ptMobileDualView", () => {
-      window.removeEventListener("resize", b);
+    h(), window.addEventListener("resize", h), t.on("remove.ptMobileDualView", () => {
+      window.removeEventListener("resize", h);
     });
   }
-  function A(b) {
-    if (!(b != null && b.length)) return;
-    const x = b.find(".group-checkbox"), k = b.next(".pt-transfer-group-container").find(".entry-checkbox"), I = k.filter(":checked").length, M = k.length;
-    I === 0 ? (x.prop("checked", !1), x.prop("indeterminate", !1)) : I === M ? (x.prop("checked", !0), x.prop("indeterminate", !1)) : (x.prop("checked", !1), x.prop("indeterminate", !0));
+  function P(h) {
+    if (!(h != null && h.length)) return;
+    const w = h.find(".group-checkbox"), C = h.next(".pt-transfer-group-container").find(".entry-checkbox"), I = C.filter(":checked").length, T = C.length;
+    I === 0 ? (w.prop("checked", !1), w.prop("indeterminate", !1)) : I === T ? (w.prop("checked", !0), w.prop("indeterminate", !1)) : (w.prop("checked", !1), w.prop("indeterminate", !0));
   }
-  function P(b, x) {
-    const y = n(`#${b}-entries-list`);
-    y.find(".pt-transfer-group-header:visible").each(function() {
-      const k = n(this), I = k.next(".pt-transfer-group-container"), M = I.find(".entry-item:visible .entry-checkbox");
-      (M.length ? M : I.find(".entry-checkbox")).prop("checked", !!x), A(k);
-    }), y.children(".entry-item:visible").find(".entry-checkbox").prop("checked", !!x), Jt();
+  function A(h, w) {
+    const x = n(`#${h}-entries-list`);
+    x.find(".pt-transfer-group-header:visible").each(function() {
+      const C = n(this), I = C.next(".pt-transfer-group-container"), T = I.find(".entry-item:visible .entry-checkbox");
+      (T.length ? T : I.find(".entry-checkbox")).prop("checked", !!w), P(C);
+    }), x.children(".entry-item:visible").find(".entry-checkbox").prop("checked", !!w), Jt();
   }
-  const C = (b) => {
-    var x, y, k;
-    return window.transferMode && (!window.transferMode.toSide || window.transferMode.toSide === b || window.transferMode.toSide === "any") || ((x = window.newEntryMode) == null ? void 0 : x.side) === b || ((y = window.moveMode) == null ? void 0 : y.side) === b || window.ptWorldbookPickTarget && ((k = re()) == null ? void 0 : k.id) === "worldbook";
+  const S = (h) => {
+    var w, x, C;
+    return window.transferMode && (!window.transferMode.toSide || window.transferMode.toSide === h || window.transferMode.toSide === "any") || ((w = window.newEntryMode) == null ? void 0 : w.side) === h || ((x = window.moveMode) == null ? void 0 : x.side) === h || window.ptWorldbookPickTarget && ((C = re()) == null ? void 0 : C.id) === "worldbook";
   };
-  if (["left", "right", "single"].forEach((b) => {
-    $b(document.getElementById(`${b}-entries-list`), {
+  if (["left", "right", "single"].forEach((h) => {
+    kb(document.getElementById(`${h}-entries-list`), {
       itemSelector: ".entry-item:not(.position-item)",
       checkboxSelector: ".entry-checkbox",
       ignoreSelector: ".create-here-btn, .pt-favorite-toggle, button",
-      canSelect: () => !C(b)
+      canSelect: () => !S(h)
     });
   }), n("#left-select-all").on("click", () => {
-    P("left", !0);
+    A("left", !0);
   }), n("#left-select-none").on("click", () => {
-    P("left", !1);
+    A("left", !1);
   }), re().id === "worldbook" ? n("#left-show-new").on("click", () => Zo(e, "left")) : n("#left-show-new").on("click", () => ql(e, "left")), n("#left-edit").on("click", () => ei(e, "left")), n("#left-delete").on("click", () => ri(e, "left")), n("#left-copy").on("click", () => Jo("left", e)), n("#transfer-to-right").on("click", () => Di(e, "left", "right")), n("#right-select-all").on("click", () => {
-    P("right", !0);
+    A("right", !0);
   }), n("#right-select-none").on("click", () => {
-    P("right", !1);
-  }), re().id === "worldbook" ? n("#right-show-new").on("click", () => Zo(e, "right")) : n("#right-show-new").on("click", () => ql(e, "right")), n("#right-edit").on("click", () => ei(e, "right")), n("#right-delete").on("click", () => ri(e, "right")), n("#right-copy").on("click", () => Jo("right", e)), n("#transfer-to-left").on("click", () => Di(e, "right", "left")), n("#left-side, #right-side").off("click.ptWorldbookPickTarget").on("click.ptWorldbookPickTarget", function(b) {
-    const x = re();
-    if ((x == null ? void 0 : x.id) !== "worldbook" || !window.ptWorldbookPickTarget) return;
-    const y = n(b.target);
-    if (y.closest(".pt-global-search-panel, .pt-search-settings-popover, .pt-search-settings-btn, .pt-favorites-panel, .pt-favorites-btn").length || y.closest(".entry-item, .create-here-btn, .entry-checkbox").length) return;
-    b.preventDefault(), b.stopPropagation();
-    const k = this.id === "left-side" ? "left" : "right";
-    $c(k);
+    A("right", !1);
+  }), re().id === "worldbook" ? n("#right-show-new").on("click", () => Zo(e, "right")) : n("#right-show-new").on("click", () => ql(e, "right")), n("#right-edit").on("click", () => ei(e, "right")), n("#right-delete").on("click", () => ri(e, "right")), n("#right-copy").on("click", () => Jo("right", e)), n("#transfer-to-left").on("click", () => Di(e, "right", "left")), n("#left-side, #right-side").off("click.ptWorldbookPickTarget").on("click.ptWorldbookPickTarget", function(h) {
+    const w = re();
+    if ((w == null ? void 0 : w.id) !== "worldbook" || !window.ptWorldbookPickTarget) return;
+    const x = n(h.target);
+    if (x.closest(".pt-global-search-panel, .pt-search-settings-popover, .pt-search-settings-btn, .pt-favorites-panel, .pt-favorites-btn").length || x.closest(".entry-item, .create-here-btn, .entry-checkbox").length) return;
+    h.preventDefault(), h.stopPropagation();
+    const C = this.id === "left-side" ? "left" : "right";
+    $c(C);
   }), n("#compare-entries").on("click", () => mc(e)), n("#single-select-all").on("click", () => {
-    P("single", !0);
+    A("single", !0);
   }), n("#single-select-none").on("click", () => {
-    P("single", !1);
+    A("single", !1);
   }), re().id === "worldbook" && n("#single-show-new").on("click", () => Zo(e, "single")), n("#single-edit").on("click", () => ei(e, "single")), n("#single-delete").on("click", () => ri(e, "single")), n("#single-copy").on("click", () => Jo("single", e)), n("#single-move").on("click", () => Zu("single", e)), n("#close-modal").on("click", () => {
     t.remove();
-  }), t.on("click", (b) => {
-    b.target === t[0] && t.remove();
-  }), n(document).on("keydown.preset-transfer", (b) => {
-    b.key === "Escape" && (t.remove(), n(document).off("keydown.preset-transfer"));
+  }), t.on("click", (h) => {
+    h.target === t[0] && t.remove();
+  }), n(document).on("keydown.preset-transfer", (h) => {
+    h.key === "Escape" && (t.remove(), n(document).off("keydown.preset-transfer"));
   }), Le().isMobile) {
-    const b = n("body").css("overflow");
-    n("body").css("overflow", "hidden"), t.on("remove", () => n("body").css("overflow", b));
+    const h = n("body").css("overflow");
+    n("body").css("overflow", "hidden"), t.on("remove", () => n("body").css("overflow", h));
   }
   t.css("display", "flex");
   try {
-    re().capabilities.supportsMove && wb(e);
-  } catch (b) {
-    console.warn("PresetTransfer: 初始化拖拽功能失败", b);
+    re().capabilities.supportsMove && xb(e);
+  } catch (h) {
+    console.warn("PresetTransfer: 初始化拖拽功能失败", h);
   }
 }
-const kb = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
+const Cb = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
   __proto__: null,
-  bindTransferEvents: Sb
+  bindTransferEvents: _b
 }, Symbol.toStringTag, { value: "Module" })), Ql = {
   // HTML转义函数，防止XSS
   escapeHtml(e) {
@@ -19857,7 +19895,7 @@ ${a}`;
     const r = Y.getVars(), { entries: o, itemHeight: i, visibleCount: s, renderBuffer: a } = e, l = Math.max(0, Math.floor(t / i) - a), c = Math.min(o.length, l + s + a * 2), d = o.slice(l, c), u = l * i;
     return {
       html: d.map((p, f) => {
-        const g = l + f, h = p.content || "", m = h.length > 300 ? h.substring(0, 300) + "..." : h, w = this.escapeHtml(p.name || "未命名"), v = this.escapeHtml(m);
+        const g = l + f, m = p.content || "", b = m.length > 300 ? m.substring(0, 300) + "..." : m, y = this.escapeHtml(p.name || "未命名"), v = this.escapeHtml(b);
         return `
           <div class="virtual-entry-item" style="
             position: absolute;
@@ -19870,7 +19908,7 @@ ${a}`;
             background: ${r.subBg};
           ">
             <div style="font-weight: 600; margin-bottom: 4px; color: ${r.textColor}; font-size: ${r.fontSizeMedium};">
-              ${w}
+              ${y}
               <span style="font-size: ${r.fontSizeSmall}; color: ${r.tipColor};">(${p.injection_position || "relative"}:${p.injection_depth ?? 4})</span>
             </div>
             <div style="font-size: ${r.fontSizeSmall}; color: ${r.tipColor}; font-family: 'Courier New', monospace; white-space: pre-wrap; overflow: hidden; max-height: 80px;">${v}</div>
@@ -19905,7 +19943,7 @@ ${a}`;
   },
   // 显示预览界面
   showPreviewModal(e, t) {
-    const n = S(), r = Y.getVars();
+    const n = k(), r = Y.getVars();
     xe();
     try {
       const o = ee(e, t), i = this.previewPresetEffect(o);
@@ -19963,10 +20001,10 @@ ${a}`;
       let p = null, f = -1;
       c.on("scroll", () => {
         p && clearTimeout(p), p = setTimeout(() => {
-          const g = c.scrollTop(), h = Math.max(0, Math.floor(g / l.itemHeight) - l.renderBuffer);
-          if (h !== f) {
-            const m = this.renderVisibleEntries(l, g, !1);
-            d.html(m.html), f = h;
+          const g = c.scrollTop(), m = Math.max(0, Math.floor(g / l.itemHeight) - l.renderBuffer);
+          if (m !== f) {
+            const b = this.renderVisibleEntries(l, g, !1);
+            d.html(b.html), f = m;
           }
         }, 16);
       }), n("#close-preview").on("click", () => {
@@ -19978,21 +20016,21 @@ ${a}`;
       console.error("预览失败:", o), E.error("预览失败: " + o.message);
     }
   }
-}, _b = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
+}, Ib = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
   __proto__: null,
   QuickPreview: Ql
 }, Symbol.toStringTag, { value: "Module" }));
-function Cb(e) {
+function Ab(e) {
   console.log("初始化增强功能..."), setTimeout(() => {
     try {
-      Ib(e), console.log("增强功能初始化完成");
+      Pb(e), console.log("增强功能初始化完成");
     } catch (t) {
       console.error("增强功能初始化失败", t);
     }
   }, 500);
 }
-function Ib(e) {
-  const t = S();
+function Pb(e) {
+  const t = k();
   if (!t("#left-preview-btn").length) {
     const n = t(`
       <button id="left-preview-btn" class="get-current-btn" title="预览预设">
@@ -20016,13 +20054,13 @@ function Ib(e) {
     }), t("#get-current-right").after(n);
   }
 }
-const Pb = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
+const Eb = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
   __proto__: null,
-  addPreviewButtons: Ib,
-  initializeEnhancedFeatures: Cb
+  addPreviewButtons: Pb,
+  initializeEnhancedFeatures: Ab
 }, Symbol.toStringTag, { value: "Module" }));
-async function k1({ adapterKey: e = "preset" } = {}) {
-  Uy(e);
+async function I1({ adapterKey: e = "preset" } = {}) {
+  Vy(e);
   const t = re();
   console.log("开始创建转移UI...");
   const n = K();
@@ -20036,7 +20074,7 @@ async function k1({ adapterKey: e = "preset" } = {}) {
     E.info("至少需要 1 个预设才能进行操作");
     return;
   }
-  const o = S(), { isMobile: i, isSmallScreen: s, isPortrait: a } = Le();
+  const o = k(), { isMobile: i, isSmallScreen: s, isPortrait: a } = Le();
   xe();
   const l = (v) => `
         <button type="button" class="pt-favorites-btn" data-pt-fav-context="${v}" title="收藏条目">
@@ -20058,7 +20096,7 @@ async function k1({ adapterKey: e = "preset" } = {}) {
                 <div id="pt-favorites-entries-${v}" class="pt-favorites-entries"></div>
             </div>
         </div>
-    `, d = await lh().then((v) => v.manifest).catch(() => null), u = `
+    `, d = await dh().then((v) => v.manifest).catch(() => null), u = `
         <div id="preset-transfer-modal">
             <div class="transfer-modal-content">
                 <div class="modal-header">
@@ -20071,7 +20109,7 @@ async function k1({ adapterKey: e = "preset" } = {}) {
                         <span id="font-size-display">16px</span>
                     </div>
                     <div class="version-info">
-                        <span class="author">V${D(String((d == null ? void 0 : d.version) ?? "dev"))} · 原作 千秋梦 Preset Transfer<br>二改 by Seth-沉</span>
+                        <span class="author">V${G(String((d == null ? void 0 : d.version) ?? "dev"))} · 原作 千秋梦 Preset Transfer<br>二改 by Seth-沉</span>
                     </div>
                 </div>
                 <div class="preset-selection">
@@ -20083,7 +20121,7 @@ async function k1({ adapterKey: e = "preset" } = {}) {
                         <div class="preset-input-group">
                             <select id="left-preset">
                                 <option value="">请选择预设</option>
-                                ${n.presetNames.map((v) => `<option value="${te(v)}">${D(v)}</option>`).join("")}
+                                ${n.presetNames.map((v) => `<option value="${te(v)}">${G(v)}</option>`).join("")}
                             </select>
                             <button id="get-current-left" class="get-current-btn" title="获取当前预设">
                                 ${jd()}
@@ -20098,7 +20136,7 @@ async function k1({ adapterKey: e = "preset" } = {}) {
                         <div class="preset-input-group">
                             <select id="right-preset">
                                 <option value="">请选择预设</option>
-                                ${n.presetNames.map((v) => `<option value="${te(v)}">${D(v)}</option>`).join("")}
+                                ${n.presetNames.map((v) => `<option value="${te(v)}">${G(v)}</option>`).join("")}
                             </select>
                             <button id="get-current-right" class="get-current-btn" title="获取当前预设">
                                 ${jd()}
@@ -20316,61 +20354,61 @@ async function k1({ adapterKey: e = "preset" } = {}) {
   let f = r;
   const g = t.id !== "preset";
   g && (f = []);
-  let h = [], m = 0;
-  const w = (v, { loading: _ = !1 } = {}) => {
-    var I, M;
-    const A = ((I = t == null ? void 0 : t.ui) == null ? void 0 : I.containerLabel) ?? "预设", P = _ ? `正在加载${A}...` : `请选择${A}`, C = o("#left-preset"), b = o("#right-preset");
-    C.prop("disabled", !!_), b.prop("disabled", !!_);
-    const x = (Array.isArray(v) ? v : []).map((z) => String(z ?? "").trim()).filter(Boolean), y = ((M = o("#preset-transfer-modal")[0]) == null ? void 0 : M.ownerDocument) ?? document, k = (z) => {
-      const O = z == null ? void 0 : z[0];
+  let m = [], b = 0;
+  const y = (v, { loading: _ = !1 } = {}) => {
+    var I, T;
+    const P = ((I = t == null ? void 0 : t.ui) == null ? void 0 : I.containerLabel) ?? "预设", A = _ ? `正在加载${P}...` : `请选择${P}`, S = o("#left-preset"), h = o("#right-preset");
+    S.prop("disabled", !!_), h.prop("disabled", !!_);
+    const w = (Array.isArray(v) ? v : []).map((B) => String(B ?? "").trim()).filter(Boolean), x = ((T = o("#preset-transfer-modal")[0]) == null ? void 0 : T.ownerDocument) ?? document, C = (B) => {
+      const O = B == null ? void 0 : B[0];
       if (!O) return;
-      m += 1;
-      const W = String(m);
+      b += 1;
+      const W = String(b);
       O.dataset.ptContainerOptionsToken = W, O.innerHTML = "";
-      const B = (F, X) => {
-        const ce = y.createElement("option");
+      const z = (F, X) => {
+        const ce = x.createElement("option");
         return ce.value = F, ce.textContent = X, ce;
       };
-      if (O.appendChild(B("", P)), x.length === 0) return;
-      const T = h.filter((F) => x.includes(F)), N = T.length ? x.filter((F) => !T.includes(F)) : x;
-      let L = O;
-      if (T.length) {
-        const F = y.createElement("optgroup");
+      if (O.appendChild(z("", A)), w.length === 0) return;
+      const M = m.filter((F) => w.includes(F)), N = M.length ? w.filter((F) => !M.includes(F)) : w;
+      let R = O;
+      if (M.length) {
+        const F = x.createElement("optgroup");
         F.label = "当前角色";
-        for (const X of T) F.appendChild(B(X, X));
-        O.appendChild(F), L = y.createElement("optgroup"), L.label = `其他${A}`, O.appendChild(L);
+        for (const X of M) F.appendChild(z(X, X));
+        O.appendChild(F), R = x.createElement("optgroup"), R.label = `其他${P}`, O.appendChild(R);
       }
-      const R = t.id === "worldbook" ? 60 : 900, j = t.id === "worldbook" ? 40 : 300;
-      if (N.length <= R) {
-        const F = y.createDocumentFragment();
-        for (const X of N) F.appendChild(B(X, X));
+      const D = t.id === "worldbook" ? 60 : 900, j = t.id === "worldbook" ? 40 : 300;
+      if (N.length <= D) {
+        const F = x.createDocumentFragment();
+        for (const X of N) F.appendChild(z(X, X));
         if (O.dataset.ptContainerOptionsToken !== W) return;
-        L.appendChild(F);
+        R.appendChild(F);
         return;
       }
       let U = 0;
       const H = () => {
         if (O.dataset.ptContainerOptionsToken !== W) return;
-        const F = y.createDocumentFragment(), X = Math.min(N.length, U + j);
+        const F = x.createDocumentFragment(), X = Math.min(N.length, U + j);
         for (; U < X; U += 1) {
           const ce = N[U];
-          F.appendChild(B(ce, ce));
+          F.appendChild(z(ce, ce));
         }
-        L.appendChild(F), U < N.length && requestAnimationFrame(H);
+        R.appendChild(F), U < N.length && requestAnimationFrame(H);
       };
       requestAnimationFrame(H);
     };
-    k(C), k(b);
+    C(S), C(h);
   };
-  w(f, { loading: g });
+  y(f, { loading: g });
   try {
     p.find(".modal-header h2").text(t.ui.toolTitle);
     const v = t.id === "worldbook" ? "跨世界书搜索" : "跨预设搜索";
     p.find(".pt-search-settings-popover .pt-search-opt-global").each(function() {
       o(this).closest("label").find("span").last().text(v);
     });
-    const _ = p.find(".preset-selection .preset-field"), A = _.eq(0).find("label span"), P = _.eq(1).find("label span");
-    if (A.eq(0).text(`左侧${t.ui.containerLabel}`), A.eq(1).text(`选择要管理的${t.ui.containerLabel}`), P.eq(0).text(`右侧${t.ui.containerLabel}`), P.eq(1).text(`选择要管理的${t.ui.containerLabel}`), w(f, { loading: g }), o("#batch-delete-presets").text(`批量管理${t.ui.containerLabel}`), t.id === "worldbook") {
+    const _ = p.find(".preset-selection .preset-field"), P = _.eq(0).find("label span"), A = _.eq(1).find("label span");
+    if (P.eq(0).text(`左侧${t.ui.containerLabel}`), P.eq(1).text(`选择要管理的${t.ui.containerLabel}`), A.eq(0).text(`右侧${t.ui.containerLabel}`), A.eq(1).text(`选择要管理的${t.ui.containerLabel}`), y(f, { loading: g }), o("#batch-delete-presets").text(`批量管理${t.ui.containerLabel}`), t.id === "worldbook") {
       try {
         o("#entries-container .entries-header h4").text("双向世界书管理"), o("#entries-container .entries-header p").text(
           "提示：左右两侧显示不同世界书的条目，可以互相转移、编辑、删除；点击上方“新建”可在当前世界书中创建条目。"
@@ -20378,66 +20416,66 @@ async function k1({ adapterKey: e = "preset" } = {}) {
       } catch {
       }
       try {
-        const x = [
+        const w = [
           { value: "default", label: "显示全部" },
           { value: "wb_constant", label: "显示常驻（蓝灯）" },
           { value: "wb_keyword", label: "显示关键词（绿灯）" }
-        ], y = new Set(x.map((I) => I.value)), k = (I) => {
-          const M = String(I ?? "").trim();
-          return !M || M === "include_disabled" ? "default" : y.has(M) ? M : "default";
+        ], x = new Set(w.map((I) => I.value)), C = (I) => {
+          const T = String(I ?? "").trim();
+          return !T || T === "include_disabled" ? "default" : x.has(T) ? T : "default";
         };
         o("#left-display-mode, #right-display-mode, #single-display-mode").each(function() {
-          const I = o(this), M = k(I.val());
+          const I = o(this), T = C(I.val());
           I.empty();
-          for (const z of x)
-            o("<option>").val(z.value).text(z.label).appendTo(I);
-          I.val(M);
+          for (const B of w)
+            o("<option>").val(B.value).text(B.label).appendTo(I);
+          I.val(T);
         });
       } catch {
       }
-      const C = (x) => {
-        const y = o(x);
-        if (!y.length) return;
-        y.attr("title", `双击搜索${t.ui.containerLabel}`);
-        const k = "pt-worldbook-name-datalist";
-        let I = o(`#${k}`);
-        I.length === 0 && (I = o("<datalist>").attr("id", k), o("body").append(I)), y.off("dblclick.ptWorldbookSearch"), y.on("dblclick.ptWorldbookSearch", function(M) {
-          M.preventDefault(), M.stopPropagation();
-          const z = o(this);
-          if (z.data("pt-search-active")) return;
-          z.data("pt-search-active", !0);
-          const O = z.find("option").map((L, R) => String((R == null ? void 0 : R.value) ?? "")).get().filter(Boolean);
+      const S = (w) => {
+        const x = o(w);
+        if (!x.length) return;
+        x.attr("title", `双击搜索${t.ui.containerLabel}`);
+        const C = "pt-worldbook-name-datalist";
+        let I = o(`#${C}`);
+        I.length === 0 && (I = o("<datalist>").attr("id", C), o("body").append(I)), x.off("dblclick.ptWorldbookSearch"), x.on("dblclick.ptWorldbookSearch", function(T) {
+          T.preventDefault(), T.stopPropagation();
+          const B = o(this);
+          if (B.data("pt-search-active")) return;
+          B.data("pt-search-active", !0);
+          const O = B.find("option").map((R, D) => String((D == null ? void 0 : D.value) ?? "")).get().filter(Boolean);
           I.empty();
-          for (const L of O)
-            o("<option>").attr("value", L).appendTo(I);
-          const W = String(z.val() ?? ""), B = o("<input>").attr({
+          for (const R of O)
+            o("<option>").attr("value", R).appendTo(I);
+          const W = String(B.val() ?? ""), z = o("<input>").attr({
             type: "text",
-            list: k,
+            list: C,
             placeholder: `搜索${t.ui.containerLabel}...`
-          }).addClass("pt-container-search-input").val(W), T = (L) => {
-            const R = String(L ?? "").trim();
-            if (!R) return null;
-            const j = O.find((F) => F === R);
+          }).addClass("pt-container-search-input").val(W), M = (R) => {
+            const D = String(R ?? "").trim();
+            if (!D) return null;
+            const j = O.find((F) => F === D);
             if (j) return j;
-            const U = R.toLowerCase(), H = O.filter((F) => String(F).toLowerCase().includes(U));
+            const U = D.toLowerCase(), H = O.filter((F) => String(F).toLowerCase().includes(U));
             return H.length === 1 ? H[0] : null;
-          }, N = (L = !1) => {
-            const R = T(B.val());
-            B.remove(), z.show(), z.data("pt-search-active", !1), L && R && z.val(R).trigger("change");
+          }, N = (R = !1) => {
+            const D = M(z.val());
+            z.remove(), B.show(), B.data("pt-search-active", !1), R && D && B.val(D).trigger("change");
           };
-          z.after(B).hide(), B.focus().select(), B.on("keydown", (L) => {
-            if (L.key === "Escape") {
-              L.preventDefault(), N(!1);
+          B.after(z).hide(), z.focus().select(), z.on("keydown", (R) => {
+            if (R.key === "Escape") {
+              R.preventDefault(), N(!1);
               return;
             }
-            L.key === "Enter" && (L.preventDefault(), N(!0));
-          }), B.on("blur", () => {
+            R.key === "Enter" && (R.preventDefault(), N(!0));
+          }), z.on("blur", () => {
             N(!0);
           });
         });
-      }, b = (x) => xb(o(x), { label: t.ui.containerLabel }) ? (oo("preset-transfer-modal"), !0) : !1;
-      for (const x of ["#left-preset", "#right-preset"])
-        b(x) || C(x);
+      }, h = (w) => Sb(o(w), { label: t.ui.containerLabel }) ? (oo("preset-transfer-modal"), !0) : !1;
+      for (const w of ["#left-preset", "#right-preset"])
+        h(w) || S(w);
     }
     t.capabilities.supportsBatchDeleteContainers || o("#batch-delete-presets").hide(), t.id !== "preset" && (o("#pt-stitch-from-worldbook").hide(), o("#pt-version-move-manual").hide()), t.capabilities.supportsCompare || o("#compare-entries").hide(), t.capabilities.supportsEdit || o("#left-edit, #right-edit, #single-edit").hide(), t.capabilities.supportsCopy || o("#left-copy, #right-copy, #single-copy").hide(), t.capabilities.supportsMove || o("#single-move").hide(), t.capabilities.supportsUninsertedMode || (o('#left-display-mode option[value="show_uninserted"]').remove(), o('#right-display-mode option[value="show_uninserted"]').remove(), o('#single-display-mode option[value="show_uninserted"]').remove()), t.id !== "preset" && o("#get-current-left, #get-current-right, #left-preview-btn, #right-preview-btn").remove(), o(`#pt-adapter-style-${t.id}`).length === 0 && o("head").append(`
         <style id="pt-adapter-style-${t.id}">
@@ -20449,10 +20487,10 @@ async function k1({ adapterKey: e = "preset" } = {}) {
   } catch (v) {
     console.warn("PresetTransfer: adapter UI tweaks failed", v);
   }
-  o("#close-modal").text("关闭"), oc(i, s, a), Sb(n, o("#preset-transfer-modal")), t.id === "preset" && (cl("#left-preset"), cl("#right-preset")), g && setTimeout(() => {
+  o("#close-modal").text("关闭"), oc(i, s, a), _b(n, o("#preset-transfer-modal")), t.id === "preset" && (cl("#left-preset"), cl("#right-preset")), g && setTimeout(() => {
     (async () => {
       try {
-        w([], { loading: !0 });
+        y([], { loading: !0 });
         const v = await ut().listContainers(n);
         if (!Array.isArray(v) || v.length < 1) {
           E.info(`至少需要 1 个${t.ui.containerLabel}才能进行操作`), o("#close-modal").trigger("click");
@@ -20460,21 +20498,21 @@ async function k1({ adapterKey: e = "preset" } = {}) {
         }
         f = v;
         try {
-          h = await gf();
+          m = await gf();
         } catch {
-          h = [];
+          m = [];
         }
-        w(f, { loading: !1 });
+        y(f, { loading: !1 });
       } catch (v) {
         console.error("PresetTransfer: failed to load containers", v), E.error(`加载${t.ui.containerLabel}列表失败: ` + ((v == null ? void 0 : v.message) ?? v)), o("#close-modal").trigger("click");
       }
     })();
-  }, 0), t.id === "preset" && Cb(n);
+  }, 0), t.id === "preset" && Ab(n);
 }
 const _d = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
   __proto__: null,
-  createTransferUI: k1
-}, Symbol.toStringTag, { value: "Module" })), Zl = "pt-snapshot-edit-modal", _1 = 120, Ab = "preset_transfer_snapshot_bundle", C1 = 1;
+  createTransferUI: I1
+}, Symbol.toStringTag, { value: "Module" })), Zl = "pt-snapshot-edit-modal", A1 = 120, Tb = "preset_transfer_snapshot_bundle", P1 = 1;
 let ec = [], Yo = null;
 function ae(e, t) {
   var n;
@@ -20483,10 +20521,10 @@ function ae(e, t) {
 function ru(e) {
   return `${(e / 1024).toFixed(2)} KB`;
 }
-function I1(e, t = "snapshot") {
+function E1(e, t = "snapshot") {
   return String(e ?? "").trim().replace(/[\s.<>:"/\\|?*\x00-\x1F\x7F]+/g, "_").replace(/^_+|_+$/g, "").slice(0, 80) || t;
 }
-function P1(e, t, n = "application/json") {
+function T1(e, t, n = "application/json") {
   if (typeof download == "function") {
     download(e, t, n);
     return;
@@ -20494,7 +20532,7 @@ function P1(e, t, n = "application/json") {
   const r = new Blob([e], { type: n }), o = URL.createObjectURL(r), i = document.createElement("a");
   i.href = o, i.download = t, document.body.appendChild(i), i.click(), document.body.removeChild(i), URL.revokeObjectURL(o);
 }
-function A1(e) {
+function M1(e) {
   return new Promise((t, n) => {
     try {
       const r = new FileReader();
@@ -20507,7 +20545,7 @@ function A1(e) {
     }
   });
 }
-function E1(e = ".json,application/json") {
+function B1(e = ".json,application/json") {
   return new Promise((t) => {
     const n = document.createElement("input");
     let r = !1;
@@ -20529,7 +20567,7 @@ function E1(e = ".json,application/json") {
     ), document.body.appendChild(n), window.addEventListener("focus", i, !0), n.click();
   });
 }
-function T1(e) {
+function z1(e) {
   return e ? new Date(e).toLocaleString("zh-CN", {
     year: "numeric",
     month: "2-digit",
@@ -20538,11 +20576,11 @@ function T1(e) {
     minute: "2-digit"
   }) : "未记录时间";
 }
-function M1(e) {
+function O1(e) {
   const t = String((e == null ? void 0 : e.version) ?? "").trim();
   return t ? `v${t}` : "未标注版本";
 }
-function B1() {
+function N1() {
   var e, t;
   try {
     return ((t = (e = V.API).getLoadedPresetName) == null ? void 0 : t.call(e)) ?? null;
@@ -20550,7 +20588,7 @@ function B1() {
     return null;
   }
 }
-function z1(e, t) {
+function j1(e, t) {
   var n, r;
   try {
     const o = (r = (n = e == null ? void 0 : e.presetManager) == null ? void 0 : n.getCompletionPresetByName) == null ? void 0 : r.call(n, "in_use");
@@ -20560,11 +20598,11 @@ function z1(e, t) {
   }
   return ee(e, t);
 }
-function O1(e) {
+function L1(e) {
   var n;
   return String(((n = e == null ? void 0 : e.prompt) == null ? void 0 : n.name) ?? "").trim() || "未命名条目";
 }
-function Eb(e, t) {
+function Mb(e, t) {
   return String((e == null ? void 0 : e.stitchId) ?? "").trim() || t;
 }
 function tc(e) {
@@ -20581,7 +20619,7 @@ function tc(e) {
       endSourceIndex: Number.isFinite(o == null ? void 0 : o.endSourceIndex) ? o.endSourceIndex : -1
     }, a = JSON.stringify(s);
     (Array.isArray(o == null ? void 0 : o.stitches) ? o.stitches : []).forEach((l, c) => {
-      const d = Eb(l, `run:${i}:${c}`), u = O1(l);
+      const d = Mb(l, `run:${i}:${c}`), u = L1(l);
       t.push({
         key: d,
         stitchId: String((l == null ? void 0 : l.stitchId) ?? "").trim(),
@@ -20596,7 +20634,7 @@ function tc(e) {
     });
   }), t;
 }
-function N1(e, t) {
+function G1(e, t) {
   const n = {
     schema: Number.isFinite(e == null ? void 0 : e.schema) ? e.schema : 1,
     createdAt: (/* @__PURE__ */ new Date()).toISOString(),
@@ -20615,11 +20653,11 @@ function N1(e, t) {
     }));
   }), n.runs = n.runs.filter((i) => Array.isArray(i.stitches) && i.stitches.length > 0), Ye(n);
 }
-function j1(e, t) {
+function R1(e, t) {
   const n = new Set(t), r = me(Ye(e) ?? {});
   return r.runs = (Array.isArray(r.runs) ? r.runs : []).map((o, i) => {
     const s = (Array.isArray(o == null ? void 0 : o.stitches) ? o.stitches : []).filter((a, l) => {
-      const c = Eb(a, `run:${i}:${l}`);
+      const c = Mb(a, `run:${i}:${l}`);
       return !n.has(c);
     });
     return { ...o, stitches: s };
@@ -20632,7 +20670,7 @@ function Cd(e, t, n = {}) {
     let d = -1;
     l && (d = i.findIndex((u) => String((u == null ? void 0 : u.stitchId) ?? "").trim() === l)), d === -1 && c && (d = i.findIndex((u) => String((u == null ? void 0 : u.nameKey) ?? "").trim() === c)), d >= 0 ? i[d] = me(a) : i.push(me(a));
   }
-  const s = Ye(N1((e == null ? void 0 : e.patch) ?? (t == null ? void 0 : t.patch), i));
+  const s = Ye(G1((e == null ? void 0 : e.patch) ?? (t == null ? void 0 : t.patch), i));
   return {
     schema: Es,
     updatedAt: n.updatedAt ?? Date.now(),
@@ -20642,7 +20680,7 @@ function Cd(e, t, n = {}) {
     stitchCount: Be(s)
   };
 }
-function L1(e, t = Date.now()) {
+function D1(e, t = Date.now()) {
   if (!e || typeof e != "object" || Array.isArray(e)) return null;
   const n = String((e == null ? void 0 : e.normalizedBase) ?? "").trim();
   if (!n) return null;
@@ -20661,7 +20699,7 @@ function L1(e, t = Date.now()) {
 function nc(e) {
   const t = /* @__PURE__ */ new Map();
   return e.forEach((n, r) => {
-    const o = L1(n, Date.now() + r);
+    const o = D1(n, Date.now() + r);
     if (!o) return;
     const i = o.normalizedBase, s = t.get(i);
     if (!s) {
@@ -20682,48 +20720,48 @@ function nc(e) {
     });
   }), t;
 }
-function G1(e) {
+function W1(e) {
   if (Array.isArray(e))
     return e;
   if (!e || typeof e != "object")
     throw new Error("快照文件格式无效。");
   if (Array.isArray(e.snapshots)) {
     const t = String(e.type ?? "").trim();
-    if (t && t !== Ab)
+    if (t && t !== Tb)
       throw new Error("这不是 Preset Transfer 的快照导出文件。");
     return e.snapshots;
   }
   throw new Error("快照文件中未找到可导入的数据。");
 }
-async function R1() {
+async function F1() {
   try {
-    const e = await Tb();
+    const e = await Bb();
     if (!e.length) {
       ae("info", "当前没有可导出的快照。");
       return;
     }
-    const t = Array.from(nc(e).values()), n = (/* @__PURE__ */ new Date()).toISOString().slice(0, 19).replace(/[:.]/g, "-"), r = `preset-transfer-snapshots-${I1(n, "export")}.json`, o = {
-      type: Ab,
-      version: C1,
+    const t = Array.from(nc(e).values()), n = (/* @__PURE__ */ new Date()).toISOString().slice(0, 19).replace(/[:.]/g, "-"), r = `preset-transfer-snapshots-${E1(n, "export")}.json`, o = {
+      type: Tb,
+      version: P1,
       metadata: {
         exportTime: (/* @__PURE__ */ new Date()).toISOString(),
         snapshotCount: t.length
       },
       snapshots: t
     };
-    P1(JSON.stringify(o, null, 2), r), ae("success", `已导出 ${t.length} 个快照。`);
+    T1(JSON.stringify(o, null, 2), r), ae("success", `已导出 ${t.length} 个快照。`);
   } catch (e) {
     console.error("[PresetTransfer] Failed to export snapshots:", e), ae("error", e.message || "导出快照失败。");
   }
 }
-async function D1() {
+async function U1() {
   try {
-    const e = await E1();
+    const e = await B1();
     if (!e) return;
-    const t = await A1(e), n = JSON.parse(t), r = G1(n), o = nc(r);
+    const t = await M1(e), n = JSON.parse(t), r = W1(n), o = nc(r);
     if (o.size === 0)
       throw new Error("导入文件中没有有效快照。");
-    const i = await As(), s = nc(i), a = Array.from(o.keys()).filter((p) => s.has(p)).length, l = o.size - a;
+    const i = await Ps(), s = nc(i), a = Array.from(o.keys()).filter((p) => s.has(p)).length, l = o.size - a;
     if (!confirm(
       `将导入 ${o.size} 个快照。
 
@@ -20736,7 +20774,7 @@ async function D1() {
     )) return;
     let d = 0, u = 0;
     for (const [p, f] of o.entries()) {
-      const g = s.get(p), h = g ? {
+      const g = s.get(p), m = g ? {
         ...Cd(g, f, {
           presetName: f.presetName || g.presetName,
           version: f.version || g.version,
@@ -20747,7 +20785,7 @@ async function D1() {
         }),
         normalizedBase: p
       } : f;
-      await Fr(h) ? d += 1 : u += 1;
+      await Fr(m) ? d += 1 : u += 1;
     }
     if (await Id(), u > 0) {
       ae("warning", `快照导入完成：成功 ${d} 个，失败 ${u} 个。`);
@@ -20758,7 +20796,7 @@ async function D1() {
     console.error("[PresetTransfer] Failed to import snapshots:", e), ae("error", e.message || "导入快照失败。");
   }
 }
-async function W1() {
+async function H1() {
   const e = String(prompt(`请选择快照操作：
 1. 导出快照
 2. 导入快照
@@ -20766,19 +20804,19 @@ async function W1() {
 请输入 1 或 2`) ?? "").trim();
   if (e) {
     if (e === "1") {
-      await R1();
+      await F1();
       return;
     }
     if (e === "2") {
-      await D1();
+      await U1();
       return;
     }
     ae("info", "已取消：请输入 1 或 2。");
   }
 }
-async function Tb() {
+async function Bb() {
   try {
-    return ec = (await As()).sort((t, n) => {
+    return ec = (await Ps()).sort((t, n) => {
       const r = Number(t == null ? void 0 : t.updatedAt) || 0;
       return (Number(n == null ? void 0 : n.updatedAt) || 0) - r;
     }), ec;
@@ -20786,8 +20824,8 @@ async function Tb() {
     return console.error("[PresetTransfer] Failed to load snapshots:", e), [];
   }
 }
-function F1(e) {
-  const n = S()("#pt-snapshot-list");
+function V1(e) {
+  const n = k()("#pt-snapshot-list");
   if (!n.length) return;
   if (e.length === 0) {
     n.html(`
@@ -20802,17 +20840,17 @@ function F1(e) {
   const o = e.map((i) => {
     const s = JSON.stringify(i).length;
     return r += s, `
-        <div class="pt-snapshot-item" data-base="${D(i.normalizedBase)}">
+        <div class="pt-snapshot-item" data-base="${G(i.normalizedBase)}">
           <div class="pt-snapshot-header">
             <div class="pt-snapshot-title">
-              <strong>${D(i.presetName || i.normalizedBase)}</strong>
-              <span class="pt-snapshot-version">${D(M1(i))}</span>
+              <strong>${G(i.presetName || i.normalizedBase)}</strong>
+              <span class="pt-snapshot-version">${G(O1(i))}</span>
             </div>
             <div class="pt-snapshot-actions">
               <button
                 type="button"
                 class="pt-snapshot-edit menu_button"
-                data-base="${D(i.normalizedBase)}"
+                data-base="${G(i.normalizedBase)}"
                 title="编辑此快照"
                 aria-label="编辑此快照"
               >
@@ -20821,7 +20859,7 @@ function F1(e) {
               <button
                 type="button"
                 class="pt-snapshot-delete menu_button"
-                data-base="${D(i.normalizedBase)}"
+                data-base="${G(i.normalizedBase)}"
                 title="删除此快照"
                 aria-label="删除此快照"
               >
@@ -20837,7 +20875,7 @@ function F1(e) {
               <i class="fa fa-database"></i> ${ru(s)}
             </span>
             <span class="pt-snapshot-info-item">
-              <i class="fa fa-clock"></i> ${T1(i.updatedAt)}
+              <i class="fa fa-clock"></i> ${z1(i.updatedAt)}
             </span>
           </div>
         </div>
@@ -20852,15 +20890,15 @@ function F1(e) {
   `);
 }
 async function Id() {
-  const e = await Tb();
-  F1(e);
+  const e = await Bb();
+  V1(e);
 }
 function ou() {
   Yo && clearTimeout(Yo), Yo = setTimeout(() => {
     Yo = null, Id();
-  }, _1);
+  }, A1);
 }
-async function U1(e) {
+async function K1(e) {
   const t = ec.find((o) => o.normalizedBase === e);
   if (!t || !confirm(
     `确定要删除快照“${t.presetName || t.normalizedBase}”吗？
@@ -20873,18 +20911,18 @@ async function U1(e) {
   }
   ae("success", `已删除快照：${t.presetName || t.normalizedBase}`);
 }
-async function H1() {
+async function Y1() {
   try {
     const e = K();
     if (!(e != null && e.presetManager))
       throw new Error("无法获取当前预设管理器。");
-    const t = String(B1() ?? "").trim();
+    const t = String(N1() ?? "").trim();
     if (!t)
       throw new Error("当前没有已加载的预设。");
-    const n = z1(e, t);
+    const n = j1(e, t);
     if (!n || typeof n != "object")
       throw new Error("无法读取当前预设数据。");
-    const r = Re(t), o = r != null && r.normalizedBase ? await Ps(r.normalizedBase) : null, i = await Oc(t, n, { deleteIfEmpty: !1 });
+    const r = Re(t), o = r != null && r.normalizedBase ? await As(r.normalizedBase) : null, i = await Oc(t, n, { deleteIfEmpty: !1 });
     if ((i == null ? void 0 : i.status) === "saved") {
       ae("success", o ? "当前预设快照已覆盖保存。" : "当前预设快照已保存。");
       return;
@@ -20899,21 +20937,21 @@ async function H1() {
   }
 }
 function jt() {
-  S()(`#${Zl}`).remove();
+  k()(`#${Zl}`).remove();
 }
 function iu(e, t, n) {
   const r = tc(t == null ? void 0 : t.patch), o = r.length > 0 ? r.map((i) => {
     const s = i.kind === "run" ? "已插入" : "未插入";
     return `
-              <div class="pt-snapshot-entry-item" data-key="${D(i.key)}">
+              <div class="pt-snapshot-entry-item" data-key="${G(i.key)}">
                 <div class="pt-snapshot-entry-main">
-                  <div class="pt-snapshot-entry-name">${D(i.name)}</div>
-                  <div class="pt-snapshot-entry-meta">${D(s)}</div>
+                  <div class="pt-snapshot-entry-name">${G(i.name)}</div>
+                  <div class="pt-snapshot-entry-meta">${G(s)}</div>
                 </div>
                 <button
                   type="button"
                   class="pt-snapshot-entry-remove menu_button"
-                  data-key="${D(i.key)}"
+                  data-key="${G(i.key)}"
                   title="删除此条目"
                   aria-label="删除此条目"
                 >
@@ -20928,7 +20966,7 @@ function iu(e, t, n) {
         `;
   e.find(".pt-snapshot-editor-count").text(`${r.length} 条缝合`), e.find(".pt-snapshot-editor-base").text(n), e.find(".pt-snapshot-entry-list").html(o);
 }
-async function V1(e, t, n, r) {
+async function q1(e, t, n, r) {
   const o = String(r.find(".pt-snapshot-editor-name").val() ?? "").trim();
   if (!o) {
     ae("error", "快照预设名不能为空。");
@@ -20964,7 +21002,7 @@ async function V1(e, t, n, r) {
     jt(), ae("success", "快照已更新。");
     return;
   }
-  const c = await Ps(s);
+  const c = await As(s);
   if (c) {
     if (!confirm(
       `目标快照“${c.presetName || s}”已存在。
@@ -20994,13 +21032,13 @@ async function V1(e, t, n, r) {
   }
   await hn(e) ? ae("success", "快照索引已更新。") : ae("warning", "新索引快照已保存，但旧快照删除失败，请手动检查。"), jt();
 }
-async function K1(e) {
-  const t = await Ps(e);
+async function X1(e) {
+  const t = await As(e);
   if (!t) {
     ae("error", "找不到对应的快照。");
     return;
   }
-  const n = S();
+  const n = k();
   xe(), jt();
   const r = {
     ...me(t),
@@ -21047,7 +21085,7 @@ async function K1(e) {
             <input
               type="text"
               class="text_pole pt-snapshot-editor-name"
-              value="${D(t.presetName || "")}"
+              value="${G(t.presetName || "")}"
               placeholder="输入用于归并或迁移的预设名"
               style="width:100%;"
             />
@@ -21097,31 +21135,31 @@ async function K1(e) {
     jt();
   }), f.on("click", ".pt-snapshot-entry-remove", function() {
     const g = String(n(this).data("key") ?? "").trim();
-    g && (r.patch = j1(r.patch, [g]), iu(f, r, e));
+    g && (r.patch = R1(r.patch, [g]), iu(f, r, e));
   }), f.find(".pt-snapshot-editor-save").on("click", async () => {
-    await V1(e, t, r, f);
+    await q1(e, t, r, f);
   });
 }
-function Y1() {
-  const e = S();
+function J1() {
+  const e = k();
   e("#pt-snapshot-transfer").off("click").on("click", async () => {
-    await W1();
-  }), e("#pt-snapshot-save-current").off("click").on("click", async () => {
     await H1();
+  }), e("#pt-snapshot-save-current").off("click").on("click", async () => {
+    await Y1();
   }), e("#pt-snapshot-list").off("click", ".pt-snapshot-delete").on("click", ".pt-snapshot-delete", async function(t) {
     t.stopPropagation();
     const n = String(e(this).data("base") ?? "").trim();
-    n && await U1(n);
+    n && await K1(n);
   }), e("#pt-snapshot-list").off("click", ".pt-snapshot-edit").on("click", ".pt-snapshot-edit", async function(t) {
     t.stopPropagation();
     const n = String(e(this).data("base") ?? "").trim();
-    n && await K1(n);
+    n && await X1(n);
   });
 }
-function q1() {
+function Q1() {
   const e = q();
   if (e.__ptSnapshotRefreshSourcesBound) return;
-  e.__ptSnapshotRefreshSourcesBound = !0, e.addEventListener(Gg, () => {
+  e.__ptSnapshotRefreshSourcesBound = !0, e.addEventListener(Dg, () => {
     ou();
   });
   const t = () => {
@@ -21142,13 +21180,13 @@ function q1() {
     }
   });
 }
-function X1() {
-  const e = S();
+function Z1() {
+  const e = k();
   if (!e(".pt-snapshot-toolbar").length) return;
   const n = e("#pt-snapshot-transfer");
   n.length && n.html('<i class="fa fa-exchange"></i> 导出/导入快照'), e("#pt-snapshot-import").remove(), e("#pt-snapshot-export").remove();
 }
-function J1() {
+function e_() {
   return `
     <div class="pt-snapshot-panel">
       <div class="pt-snapshot-toolbar">
@@ -21167,24 +21205,24 @@ function J1() {
     </div>
   `;
 }
-async function Q1() {
-  X1(), Y1(), q1(), await Id();
+async function t_() {
+  Z1(), J1(), Q1(), await Id();
 }
-function Z1() {
+function n_() {
   return {
     presetAutoMigrateOnImportEnabled: pe().presetAutoMigrateOnImportEnabled === !0
   };
 }
-function e_(e) {
+function r_(e) {
   const t = pe();
   t.presetAutoMigrateOnImportEnabled = !!e, ze(t);
 }
-const Zs = "preset-transfer-extension-settings", Mb = "preset-transfer-transfer-tools-active-tab", t_ = ["features", "snapshots", "io"];
-function n_() {
-  const e = S(), t = e("#extensions_settings");
+const Zs = "preset-transfer-extension-settings", zb = "preset-transfer-transfer-tools-active-tab", o_ = ["features", "snapshots", "io"];
+function i_() {
+  const e = k(), t = e("#extensions_settings");
   return t.length ? t : e("#extensions_settings2");
 }
-function r_() {
+function s_() {
   var e, t;
   try {
     return ((t = (e = V.API).getLoadedPresetName) == null ? void 0 : t.call(e)) ?? null;
@@ -21192,14 +21230,14 @@ function r_() {
     return null;
   }
 }
-function o_() {
+function a_() {
   var n, r, o, i;
   const e = window.parent && window.parent !== window ? window.parent : window;
   if (e.__ptTransferToolsPresetRefreshBound) return;
   e.__ptTransferToolsPresetRefreshBound = !0;
   const t = () => {
     try {
-      setTimeout(() => Bb(), 0);
+      setTimeout(() => Ob(), 0);
     } catch {
     }
   };
@@ -21210,23 +21248,23 @@ function o_() {
 }
 function eo(e) {
   const t = String(e ?? "").trim();
-  return t_.includes(t) ? t : "features";
+  return o_.includes(t) ? t : "features";
 }
-function i_() {
+function l_() {
   try {
-    return eo(localStorage.getItem(Mb));
+    return eo(localStorage.getItem(zb));
   } catch {
     return "features";
   }
 }
-function s_(e) {
+function c_(e) {
   try {
-    localStorage.setItem(Mb, eo(e));
+    localStorage.setItem(zb, eo(e));
   } catch {
   }
 }
 function su(e, { persist: t = !0 } = {}) {
-  const n = S(), r = n(`#${Zs}`);
+  const n = k(), r = n(`#${Zs}`);
   if (!r.length) return;
   const o = eo(e);
   r.attr("data-pt-transfer-tools-tab", o), r.find(".pt-transfer-tools-tab").each(function() {
@@ -21235,9 +21273,9 @@ function su(e, { persist: t = !0 } = {}) {
   }), r.find(".pt-transfer-tools-panel").each(function() {
     const i = n(this), a = eo(i.data("ptTabPanel")) === o;
     i.toggleClass("is-hidden", !a), i.attr("aria-hidden", a ? "false" : "true");
-  }), t && s_(o);
+  }), t && c_(o);
 }
-function a_() {
+function d_() {
   const e = zi("--SmartThemeEmColor", "currentColor");
   return `
     <div id="${Zs}" class="extension_container">
@@ -21367,49 +21405,49 @@ function a_() {
     </div>
   `;
 }
-function l_(e) {
-  const t = S();
+function p_(e) {
+  const t = k();
   t("#pt-enable-entry-states-panel").prop("checked", !!e.entryStatesPanelEnabled), t("#pt-enable-regex-binding").prop("checked", !!e.regexBindingEnabled), t("#pt-enable-regex-script-grouping").prop("checked", !!e.regexScriptGroupingEnabled), t("#pt-enable-entry-grouping").prop("checked", !!e.entryGroupingEnabled), t("#pt-enable-entry-more-btn").prop("checked", !!e.entryMoreBtnEnabled), t("#pt-enable-worldbook-grouping").prop("checked", !!e.worldbookGroupingEnabled), t("#pt-enable-worldbook-entry-grouping").prop("checked", !!e.worldbookEntryGroupingEnabled), t("#pt-enable-worldbook-common").prop("checked", !!e.worldbookCommonEnabled), t("#pt-enable-theme-grouping").prop("checked", !!e.themeGroupingEnabled), t("#pt-enable-preset-list-grouping").prop("checked", !!e.presetListGroupingEnabled);
 }
-function Bb() {
-  const e = S(), t = Z1();
+function Ob() {
+  const e = k(), t = n_();
   e("#pt-enable-preset-auto-migrate-import").prop("checked", !!t.presetAutoMigrateOnImportEnabled);
 }
-function c_() {
-  const e = S(), t = e(`#${Zs}`);
+function u_() {
+  const e = k(), t = e(`#${Zs}`);
   t.length && (t.off("click.pt-transfer-tools-tabs").on("click.pt-transfer-tools-tabs", ".pt-transfer-tools-tab", function(n) {
     n.preventDefault(), su(e(this).data("ptTab"), { persist: !0 });
-  }), su(i_(), { persist: !1 })), e("#pt-enable-entry-states-panel").off("input.pt").on("input.pt", function() {
-    Tk(e(this).prop("checked")), Xe();
-  }), e("#pt-enable-entry-grouping").off("input.pt").on("input.pt", function() {
-    Mk(e(this).prop("checked")), Xe();
-  }), e("#pt-enable-entry-more-btn").off("input.pt").on("input.pt", function() {
-    Bk(e(this).prop("checked")), Xe();
-  }), e("#pt-enable-worldbook-grouping").off("input.pt").on("input.pt", function() {
-    Ok(e(this).prop("checked")), Xe();
-  }), e("#pt-enable-worldbook-entry-grouping").off("input.pt").on("input.pt", function() {
+  }), su(l_(), { persist: !1 })), e("#pt-enable-entry-states-panel").off("input.pt").on("input.pt", function() {
     zk(e(this).prop("checked")), Xe();
-  }), e("#pt-enable-worldbook-common").off("input.pt").on("input.pt", function() {
+  }), e("#pt-enable-entry-grouping").off("input.pt").on("input.pt", function() {
+    Ok(e(this).prop("checked")), Xe();
+  }), e("#pt-enable-entry-more-btn").off("input.pt").on("input.pt", function() {
     Nk(e(this).prop("checked")), Xe();
-  }), e("#pt-enable-theme-grouping").off("input.pt").on("input.pt", function() {
+  }), e("#pt-enable-worldbook-grouping").off("input.pt").on("input.pt", function() {
     Lk(e(this).prop("checked")), Xe();
-  }), e("#pt-enable-regex-binding").off("input.pt").on("input.pt", async function() {
-    await Rk(e(this).prop("checked")), Xe();
-  }), e("#pt-enable-regex-script-grouping").off("input.pt").on("input.pt", function() {
+  }), e("#pt-enable-worldbook-entry-grouping").off("input.pt").on("input.pt", function() {
     jk(e(this).prop("checked")), Xe();
-  }), e("#pt-enable-preset-list-grouping").off("input.pt").on("input.pt", function() {
+  }), e("#pt-enable-worldbook-common").off("input.pt").on("input.pt", function() {
     Gk(e(this).prop("checked")), Xe();
+  }), e("#pt-enable-theme-grouping").off("input.pt").on("input.pt", function() {
+    Dk(e(this).prop("checked")), Xe();
+  }), e("#pt-enable-regex-binding").off("input.pt").on("input.pt", async function() {
+    await Fk(e(this).prop("checked")), Xe();
+  }), e("#pt-enable-regex-script-grouping").off("input.pt").on("input.pt", function() {
+    Rk(e(this).prop("checked")), Xe();
+  }), e("#pt-enable-preset-list-grouping").off("input.pt").on("input.pt", function() {
+    Wk(e(this).prop("checked")), Xe();
   }), e("#pt-enable-preset-auto-migrate-import").off("input.pt").on("input.pt", function() {
-    e_(e(this).prop("checked"));
+    r_(e(this).prop("checked"));
   }), e("#pt-export-preset-bundle").off("click.pt").on("click.pt", async function() {
     try {
-      const n = r_();
+      const n = s_();
       if (!n) {
         E.error("请先选择一个预设");
         return;
       }
       const r = e("#pt-export-global-worldbooks").prop("checked");
-      await Nm(n, { includeGlobalWorldbooks: r });
+      await Lm(n, { includeGlobalWorldbooks: r });
     } catch (n) {
       console.error("导出预设包失败", n), E.error("导出失败: " + ((n == null ? void 0 : n.message) ?? n));
     }
@@ -21420,7 +21458,7 @@ function c_() {
     const r = (i = (o = n == null ? void 0 : n.target) == null ? void 0 : o.files) == null ? void 0 : i[0];
     if (r)
       try {
-        await jm(r);
+        await Gm(r);
       } catch (s) {
         console.error("导入预设包失败", s), E.error("导入失败: " + ((s == null ? void 0 : s.message) ?? s));
       } finally {
@@ -21428,23 +21466,23 @@ function c_() {
       }
   });
 }
-function d_() {
-  const e = S(), t = n_();
+function f_() {
+  const e = k(), t = i_();
   if (!(t != null && t.length)) return !1;
   if (e(`#${Zs}`).length) return !0;
-  t.append(a_()), e("#pt-transfer-tools-panel-snapshots").html(J1());
-  const n = lb();
-  return l_(n), Bb(), c_(), o_(), Q1().catch((r) => {
+  t.append(d_()), e("#pt-transfer-tools-panel-snapshots").html(e_());
+  const n = db();
+  return p_(n), Ob(), u_(), a_(), t_().catch((r) => {
     console.error("[PresetTransfer] 初始化快照管理面板失败:", r);
   }), !0;
 }
-const zb = "#extensionsMenu", au = "preset-transfer-menu-item", lu = "worldbook-transfer-menu-item", cu = "preset-transfer-global-styles";
-function p_({ pollIntervalMs: e = 500 } = {}) {
+const Nb = "#extensionsMenu", au = "preset-transfer-menu-item", lu = "worldbook-transfer-menu-item", cu = "preset-transfer-global-styles";
+function g_({ pollIntervalMs: e = 500 } = {}) {
   return new Promise((t) => {
     function n() {
       try {
-        const r = (S == null ? void 0 : S()) ?? window.jQuery;
-        if (r && r(zb).length) {
+        const r = (k == null ? void 0 : k()) ?? window.jQuery;
+        if (r && r(Nb).length) {
           console.log("扩展菜单已就绪"), t();
           return;
         }
@@ -21456,7 +21494,7 @@ function p_({ pollIntervalMs: e = 500 } = {}) {
     n();
   });
 }
-function u_(e) {
+function m_(e) {
   e(`#${cu}`).remove(), e("head").append(`
       <style id="${cu}">
         @keyframes pt-fadeIn { from { opacity: 0; } to { opacity: 1; } }
@@ -21556,12 +21594,12 @@ function u_(e) {
       </style>
     `);
 }
-function f_({ MainUI: e } = {}) {
+function h_({ MainUI: e } = {}) {
   try {
-    const t = (S == null ? void 0 : S()) ?? window.jQuery;
+    const t = (k == null ? void 0 : k()) ?? window.jQuery;
     if (!t)
       return console.warn("PresetTransfer: jQuery 未就绪，暂时无法添加菜单项"), !1;
-    const n = t(zb);
+    const n = t(Nb);
     if (!n.length)
       return console.error("PresetTransfer: 未找到 #extensionsMenu 容器"), !1;
     if (t(`#${au}`).length === 0) {
@@ -21596,12 +21634,12 @@ function f_({ MainUI: e } = {}) {
         }
       });
     }
-    return u_(t), console.log("PresetTransfer: 已添加菜单项到扩展菜单"), !0;
+    return m_(t), console.log("PresetTransfer: 已添加菜单项到扩展菜单"), !0;
   } catch (t) {
     return console.error("PresetTransfer: 集成扩展菜单失败", t), !1;
   }
 }
-async function Ob(e = {}) {
+async function jb(e = {}) {
   var c;
   const {
     MainUI: t,
@@ -21621,7 +21659,7 @@ async function Ob(e = {}) {
     } catch (d) {
       console.warn("初始化导出清理钩子失败:", d);
     }
-    await p_(), f_({ MainUI: t });
+    await g_(), h_({ MainUI: t });
     try {
       (c = n == null ? void 0 : n.initializeThemeSettings) == null || c.call(n);
     } catch (d) {
@@ -21648,15 +21686,15 @@ async function Ob(e = {}) {
     }
     console.log("预设转移工具初始化完成");
   } catch (d) {
-    console.error("初始化失败:", d), setTimeout(() => Ob(e), l);
+    console.error("初始化失败:", d), setTimeout(() => jb(e), l);
   }
 }
-function g_(e = {}) {
+function b_(e = {}) {
   const t = async () => {
-    await Ob(e);
+    await jb(e);
   };
   try {
-    const n = (S == null ? void 0 : S()) ?? window.jQuery;
+    const n = (k == null ? void 0 : k()) ?? window.jQuery;
     if (typeof n == "function") {
       n(t);
       return;
@@ -21669,10 +21707,10 @@ function g_(e = {}) {
   }
   t();
 }
-function m_(e) {
+function y_(e) {
   window.PresetTransfer = e;
 }
-function h_(e) {
+function w_(e) {
   try {
     for (const t of e)
       if (!(!t || typeof t != "object"))
@@ -21685,38 +21723,38 @@ function h_(e) {
     );
   }
 }
-m_({
+y_({
   Utils: rc,
-  APICompat: ey,
-  Constants: ty,
+  APICompat: ny,
+  Constants: ry,
   CommonStyles: bu,
   Theme: _c,
   PresetManager: ho,
   BatchDelete: yg,
   NewVersionFields: _u,
-  EntryStates: um,
+  EntryStates: gm,
   EntryGrouping: Vu,
   DragDropCore: Mg,
-  RegexBinding: ym,
-  ImportExport: Rm,
-  PresetStitchAutomation: tm,
-  SnapshotUtils: Wm,
-  GlobalListener: Om,
+  RegexBinding: vm,
+  ImportExport: Wm,
+  PresetStitchAutomation: rm,
+  SnapshotUtils: Um,
+  GlobalListener: jm,
   WorldbookCommon: Rf,
-  WorldbookCommonIntegration: ih,
+  WorldbookCommonIntegration: ah,
   AIAssistant: hf,
-  EntryBeautify: jv,
+  EntryBeautify: Gv,
   EntryBeautifyModal: xd,
-  NativeEntryMoreBtn: v$,
+  NativeEntryMoreBtn: S$,
   MainUI: _d,
-  RegexUI: Mm,
+  RegexUI: zm,
   NativePanel: rd,
   CompareModal: bc,
   EditModal: og,
   BatchEditor: Tu,
-  QuickPreview: _b,
+  QuickPreview: Ib,
   StylesApplication: yu,
-  DragDropUI: Ag,
+  DragDropUI: Pg,
   EntryGroupingUI: Fs,
   EntryOperations: $f,
   CoreOperations: of,
@@ -21725,44 +21763,44 @@ m_({
   EntrySaving: Jf,
   EntryDisplay: kc,
   UIUpdates: vf,
-  SearchFilter: gb,
-  EventBinding: kb,
+  SearchFilter: hb,
+  EventBinding: Cb,
   CompareEvents: _f,
-  DragDropEvents: vb,
+  DragDropEvents: $b,
   SettingsManager: cf,
-  SettingsApplication: hb,
-  EnhancedFeatures: Pb,
+  SettingsApplication: yb,
+  EnhancedFeatures: Eb,
   BatchModifications: Bu,
-  WorldbookCommonPanel: Qm,
-  WorldbookCommonEventButton: nh
+  WorldbookCommonPanel: eh,
+  WorldbookCommonEventButton: oh
 });
-h_([
+w_([
   rc,
   bu,
   _c,
   ho,
   yg,
   _u,
-  um,
+  gm,
   Vu,
   Mg,
-  ym,
-  Rm,
-  tm,
+  vm,
   Wm,
-  Om,
+  rm,
+  Um,
+  jm,
   Rf,
-  ih,
+  ah,
   hf,
   _d,
-  Mm,
+  zm,
   rd,
   bc,
   og,
   Tu,
-  _b,
+  Ib,
   yu,
-  Ag,
+  Pg,
   Fs,
   $f,
   of,
@@ -21771,23 +21809,23 @@ h_([
   Jf,
   kc,
   vf,
-  gb,
-  kb,
-  _f,
-  vb,
-  cf,
   hb,
-  Pb,
+  Cb,
+  _f,
+  $b,
+  cf,
+  yb,
+  Eb,
   Bu,
-  Qm,
-  nh
+  eh,
+  oh
 ]);
-g_({
+b_({
   MainUI: _d,
   Theme: _c,
-  checkForExtensionUpdate: Z0,
-  initExportSanitizer: s$,
-  initTransferToolsSettingsPanel: d_,
+  checkForExtensionUpdate: n$,
+  initExportSanitizer: c$,
+  initTransferToolsSettingsPanel: f_,
   applyTransferToolFeatureToggles: Xe,
-  initPresetStitchAutomation: Zg
+  initPresetStitchAutomation: tm
 });

@@ -61,4 +61,38 @@ assert.equal(tag2[id2('顶头')]?.groupId, 'n-open');
 const t3 = { prompts: [author('a1', '起笔')], prompt_order: [{ character_id: 100001, order: [{ identifier: 'a1', enabled: true }] }] };
 applyStitchPatch(t3, JSON.parse(JSON.stringify(patch)));
 assert.equal(t3.extensions, undefined);
+// 目标只有本工具分组（成员表，Raindrop 这种）：缝的条目进成员表，柏宝箱头回载入照它搭组
+const eg = (prompts, order, groups) => ({
+  prompts,
+  prompt_order: [{ character_id: 100001, order: order.map(identifier => ({ identifier, enabled: true })) }],
+  extensions: { entryGrouping: groups.map(([id, name, members]) => ({ id, name, memberIdentifiers: members, mode: 'inclusive' })) },
+});
+const t4 = eg(
+  [author('a1', '起笔'), author('a2', '文风甲'), author('a3', '文风乙'), author('b1', '收尾'), author('x1', '写在前面')],
+  ['x1', 'a1', 'a2', 'a3', 'b1'],
+  [['e-open', '开头', ['a1']], ['e-style', '文风', ['a2', 'a3']], ['e-end', '结尾', ['b1']]],
+);
+const a4 = applyStitchPatch(t4, JSON.parse(JSON.stringify(patch)));
+const id4 = name => t4.prompts.find(p => p.name === name).identifier;
+const members4 = gid => t4.extensions.entryGrouping.find(g => g.id === gid)?.memberIdentifiers ?? [];
+assert.ok(members4('e-style').includes(id4('🌷语言净化')), '成员表：同名组');
+assert.ok(members4('e-end').includes(id4('收尾补丁')), '成员表：跟正上方那条');
+assert.ok(members4('e-open').includes(id4('顶头')), '成员表：顶头那条进同名组');
+const mine4 = t4.extensions.entryGrouping.find(g => g.name === '只在旧版有的组');
+assert.ok(mine4?.memberIdentifiers.includes(id4('我的私货')), '成员表：整组缝合条目照原样建组');
+assert.equal(a4.groupedStitches, 4);
+assert.equal(t4.extensions.baibaiToolkit, undefined, '没有柏宝箱登记就不凭空造一份');
+assert.ok(!t4.extensions.entryGrouping.some(g => g.memberIdentifiers.includes('x1')), '作者本来在组外的条目不动');
+const seen4 = t4.extensions.entryGrouping.flatMap(g => g.memberIdentifiers);
+assert.equal(seen4.length, new Set(seen4).size, '一条只进一个组');
+
+// 源预设也只有成员表：组名照样带过去
+const src5 = eg(
+  [author('a2', '文风甲'), stitch('s9', '源里缝的')],
+  ['a2', 's9'],
+  [['q-style', '文风', ['a2', 's9']]],
+);
+const p5 = extractStitchPatch(src5);
+assert.equal(p5.runs.flatMap(r => r.stitches)[0].groupName, '文风');
+
 console.log('stitch-groups: 过');
