@@ -194,6 +194,14 @@ function getBaibaiGroupName(store, identifier) {
   return group ? String(group.name ?? '').trim() : '';
 }
 
+function findGroupIdByName(store, name) {
+  if (!store || !name) return '';
+  const exact = store.groups.find(g => String(g?.name ?? '').trim() === name);
+  const key = getNameMatchKey(name);
+  const group = exact ?? (key ? store.groups.find(g => getNameMatchKey(String(g?.name ?? '')) === key) : null);
+  return String(group?.id ?? '');
+}
+
 // 缝进来的条目进组：先找同名组；源预设里整组都是缝合条目的就照原样建组；否则跟正上方那条（顶上没有就跟正下方那条）
 // 有柏宝箱登记就登记进柏宝箱，没有就进本工具分组的成员表
 function tagStitchesIntoGroups(targetData, stitchGroups) {
@@ -203,7 +211,6 @@ function tagStitchesIntoGroups(targetData, stitchGroups) {
   const store = baibai ?? storeFromEntryGrouping(targetData);
   if (!store) return 0;
 
-  const groupIdByName = name => String(store.groups.find(g => String(g?.name ?? '').trim() === name)?.id ?? '');
   const groupIdOf = identifier => {
     const id = String(store.prompts[identifier]?.groupId ?? '');
     return id && store.groups.some(g => String(g?.id ?? '') === id) ? id : '';
@@ -220,7 +227,7 @@ function tagStitchesIntoGroups(targetData, stitchGroups) {
   order.forEach((identifier, index) => {
     if (!stitchGroups.has(identifier)) return;
     const { name, ownGroup } = stitchGroups.get(identifier);
-    let groupId = name ? groupIdByName(name) : '';
+    let groupId = findGroupIdByName(store, name);
     if (!groupId && name && ownGroup) groupId = createGroup(name);
     if (!groupId && index > 0) groupId = groupIdOf(order[index - 1]);
     if (!groupId && index === 0) {
@@ -259,6 +266,40 @@ function chooseInsertIndex(targetOrderArray, run) {
   return targetOrderArray.length;
 }
 
+// 缝合条目在目标同名组里站哪：紧挨着的作者条目还在就贴着它；认不出来时，原来在组尾的还放组尾、组头的放组头，中间的贴最近认得出的那条
+function chooseIndexInGroup(targetOrderArray, memberIds, promptMap, stitch) {
+  const members = targetOrderArray.map(o => o?.identifier).filter(id => memberIds.has(id));
+  if (members.length === 0) return null;
+
+  const find = anchor => {
+    if (memberIds.has(anchor.identifier)) return anchor.identifier;
+    const same = anchor.nameKey ? members.filter(id => getNameMatchKey(promptMap.get(id)?.name) === anchor.nameKey) : [];
+    return same.find(id => promptMap.get(id)?.role === anchor.role) ?? same[0] ?? null;
+  };
+  const nearest = list => {
+    for (let distance = 0; distance < list.length; distance++) {
+      const identifier = find(list[distance]);
+      if (identifier) return { identifier, distance };
+    }
+    return { identifier: null, distance: Infinity };
+  };
+  const at = identifier => targetOrderArray.findIndex(o => o?.identifier === identifier);
+  const below = identifier => ({ index: at(identifier) + 1, after: true });
+  const above = identifier => ({ index: at(identifier), after: false });
+
+  const { groupBefore, groupAfter } = stitch;
+  const prev = nearest(groupBefore);
+  const next = nearest(groupAfter);
+  if (prev.distance === 0) return below(prev.identifier);
+  if (next.distance === 0) return above(next.identifier);
+  if (groupAfter.length === 0) return below(members[members.length - 1]);
+  if (groupBefore.length === 0) return above(members[0]);
+  if (prev.identifier && prev.distance <= next.distance) return below(prev.identifier);
+  if (next.identifier) return above(next.identifier);
+  const skip = Math.round((groupBefore.length / (groupBefore.length + groupAfter.length)) * members.length);
+  return skip > 0 ? below(members[skip - 1]) : above(members[0]);
+}
+
 function extractStitchPatch(presetData, options = {}) {
   const { includeUninserted = true, anchorWindowSize = 5, compressForSnapshot = false } = options;
 
@@ -284,6 +325,19 @@ function extractStitchPatch(presetData, options = {}) {
     const stitchId = getStitchId(prompt);
     if (stitchId) insertedStitchIds.add(stitchId);
   }
+
+  const groupIdOf = identifier => String(sourceStore?.prompts?.[identifier]?.groupId ?? '');
+  const groupAnchorsAt = new Map();
+  orderItems.forEach((item, index) => {
+    const prompt = promptMap.get(item?.identifier);
+    const groupId = groupIdOf(item?.identifier);
+    if (!prompt || !groupId || isStitchEntry(prompt)) return;
+    if (!groupAnchorsAt.has(groupId)) groupAnchorsAt.set(groupId, []);
+    groupAnchorsAt.get(groupId).push({
+      index,
+      anchor: { identifier: String(prompt.identifier), nameKey: getNameMatchKey(prompt.name), role: prompt.role ?? 'system' },
+    });
+  });
 
   const runs = [];
   let lastAnchor = null;
@@ -318,8 +372,11 @@ function extractStitchPatch(presetData, options = {}) {
         };
       }
 
+      const groupAnchors = groupAnchorsAt.get(groupIdOf(identifier)) ?? [];
       currentRun.stitches.push({
         stitchId,
+        groupBefore: groupAnchors.filter(a => a.index < i).map(a => a.anchor).reverse(),
+        groupAfter: groupAnchors.filter(a => a.index > i).map(a => a.anchor),
         prompt: compressForSnapshot ? compressPromptForSnapshot(prompt) : cloneDeep(prompt),
         enabled: Boolean(item?.enabled),
         groupName: getBaibaiGroupName(sourceStore, identifier),
@@ -453,6 +510,17 @@ function applyStitchPatch(targetData, patch, options = {}) {
 
   const matcher = createAnchorMatcher(targetData);
 
+  const groupStore = readGroupStore(targetData);
+  const groupMembers = name => {
+    const groupId = findGroupIdByName(groupStore, name);
+    if (!groupId) return new Set();
+    return new Set(
+      [...promptMap.values()]
+        .filter(p => !isStitchEntry(p) && String(groupStore.prompts?.[p.identifier]?.groupId ?? '') === groupId)
+        .map(p => p.identifier),
+    );
+  };
+
   const stitchGroups = new Map();
   let addedPrompts = 0;
   let updatedPrompts = 0;
@@ -549,7 +617,14 @@ function applyStitchPatch(targetData, patch, options = {}) {
       endSourceIndex: Number.isFinite(run.endSourceIndex) ? run.endSourceIndex : -1,
     });
 
-    let offset = 0;
+    const afterPrev = insertIndex > 0 && targetOrder.order[insertIndex - 1]?.identifier === prevResolved.identifier;
+    const skipPlaced = (index, samePlace) => {
+      while (samePlace(stitchGroups.get(targetOrder.order[index]?.identifier))) index += 1;
+      return index;
+    };
+    // 前一批缝合条目也贴着同一条时，排到它们后面，不插队
+    let runIndex = afterPrev ? skipPlaced(insertIndex, Boolean) : insertIndex;
+
     for (const stitch of run.stitches) {
       const identifier = upsertStitchPrompt(stitch);
       if (!identifier) continue;
@@ -561,15 +636,23 @@ function applyStitchPatch(targetData, patch, options = {}) {
         movedOrder += 1;
       }
 
-      targetOrder.order.splice(insertIndex + offset, 0, {
+      const groupName = typeof stitch?.groupName === 'string' ? stitch.groupName.trim() : '';
+      const inGroup =
+        groupName && Array.isArray(stitch.groupBefore) && Array.isArray(stitch.groupAfter)
+          ? chooseIndexInGroup(targetOrder.order, groupMembers(groupName), promptMap, stitch)
+          : null;
+      let index = runIndex;
+      if (inGroup) index = inGroup.after ? skipPlaced(inGroup.index, p => p?.name === groupName) : inGroup.index;
+      if (index <= runIndex) runIndex += 1;
+
+      targetOrder.order.splice(index, 0, {
         identifier,
         enabled: typeof insertedEnabled === 'boolean' ? insertedEnabled : stitch?.enabled === true,
       });
       stitchGroups.set(identifier, {
-        name: typeof stitch?.groupName === 'string' ? stitch.groupName.trim() : '',
+        name: groupName,
         ownGroup: stitch?.groupOnlyStitches === true,
       });
-      offset += 1;
       insertedOrder += 1;
     }
   }
