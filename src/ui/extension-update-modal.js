@@ -1,4 +1,4 @@
-import { escapeHtml, getJQuery, getParentWindow } from '../core/utils.js';
+import { ensureViewportCssVars, escapeHtml, getJQuery, getParentWindow } from '../core/utils.js';
 import { CommonStyles } from '../styles/common-styles.js';
 import { UPDATE_EVENT_NAME, getExtensionUpdateState, updateExtensionViaServer } from '../features/extension-update.js';
 
@@ -15,6 +15,7 @@ function showExtensionUpdateModal(updateState) {
   const $ = getJQuery();
   const parentWindow = getParentWindow();
   const vars = CommonStyles.getVars();
+  ensureViewportCssVars();
 
   $(`#${UPDATE_MODAL_ID}`).remove();
 

@@ -1,5 +1,5 @@
 import { SCRIPT_TYPES as na, getScriptsByType as Wb, saveScriptsByType as Fb } from "../../../regex/engine.js";
-function me(e) {
+function he(e) {
   if (e === null || typeof e != "object")
     return e;
   try {
@@ -51,7 +51,7 @@ function Ge() {
   const e = q(), t = e.innerWidth <= 768, n = e.innerWidth <= 480, r = e.innerHeight > e.innerWidth;
   return { isMobile: t, isSmallScreen: n, isPortrait: r };
 }
-function xe() {
+function fe() {
   var r, o;
   const e = q(), t = ((r = e.document) == null ? void 0 : r.documentElement) || document.documentElement;
   if (e.__presetTransferViewportCssVarsBound) {
@@ -172,11 +172,11 @@ function Kb(e, t, n) {
 }
 const rc = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
   __proto__: null,
-  cloneDeep: me,
+  cloneDeep: he,
   createIdentifierMap: Vb,
   debounce: Ke,
   ensureUniqueIdentifier: mo,
-  ensureViewportCssVars: xe,
+  ensureViewportCssVars: fe,
   escapeAttr: te,
   escapeHtml: D,
   escapeRegExp: pu,
@@ -1235,7 +1235,7 @@ function fy(e, t) {
   const n = uy(t);
   if (n.length === 0)
     return e;
-  const r = me(e), o = /* @__PURE__ */ new Set(), i = /* @__PURE__ */ new Set();
+  const r = he(e), o = /* @__PURE__ */ new Set(), i = /* @__PURE__ */ new Set();
   if (n.length === r.length)
     for (let c = 0; c < r.length; c++) {
       const d = n[c].name.trim(), u = String(r[c].name ?? "").trim();
@@ -1276,7 +1276,7 @@ const Eu = {
   // 显示批量编辑对话框
   showBatchEditDialog(e, t) {
     const n = k(), r = Y.getVars();
-    xe(), n("#batch-edit-modal").remove();
+    fe(), n("#batch-edit-modal").remove();
     const o = py(e), i = `
       <div id="batch-edit-modal" style="--pt-font-size: ${r.fontSize}; position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; height: 100dvh; height: calc(var(--pt-vh, 1vh) * 100); background: rgba(0, 0, 0, 0.5); backdrop-filter: blur(8px); z-index: 10002; display: flex; align-items: center; justify-content: center; padding: ${r.margin}; padding-top: calc(${r.margin} + env(safe-area-inset-top)); padding-bottom: calc(${r.margin} + env(safe-area-inset-bottom));">
         <div style="background: ${r.bgColor}; border-radius: ${r.borderRadius}; padding: ${r.padding}; max-width: 600px; width: 100%; max-height: ${r.maxHeight}; max-height: 80dvh; max-height: calc(var(--pt-vh, 1vh) * 80); overflow-y: auto; color: ${r.textColor}; box-shadow: 0 20px 40px rgba(0,0,0,0.1);">
@@ -1636,7 +1636,7 @@ async function Sy(e, t, n, r) {
     if (!o)
       return E.warning("无法确定目标预设"), !1;
     const i = Eu.applyBatchModifications(t, n), s = ee(r, o);
-    return wy(s, i), await r.presetManager.savePreset(o, s, { skipUpdate: !0 }), await Pt(r, o, s), E.success(`已对 ${t.length} 个条目应用批量修改`), ve(r, e), !0;
+    return wy(s, i), await r.presetManager.savePreset(o, s, { skipUpdate: !0 }), await Pt(r, o, s), E.success(`已对 ${t.length} 个条目应用批量修改`), xe(r, e), !0;
   } catch (o) {
     return console.error("批量修改失败:", o), E.error("批量修改失败: " + o.message), !1;
   }
@@ -2746,7 +2746,7 @@ async function Qy(e, t) {
     const h = l ? l(a) : Xy(a);
     a.entries[String(h)] = { uid: h, ...m };
   }
-  await s.saveWorldInfo(o, a, !0), ve(t, e);
+  await s.saveWorldInfo(o, a, !0), xe(t, e);
 }
 async function dc(e, t, n, r = {}) {
   const { refreshDisplay: o = !0, side: i = null } = r;
@@ -2795,7 +2795,7 @@ async function dc(e, t, n, r = {}) {
         reassignOptions: { targetGroupId: w }
       });
   }
-  return await e.presetManager.savePreset(t, a, { skipUpdate: !0 }), await Pt(e, t, a), o && ve(e, i || "both"), u;
+  return await e.presetManager.savePreset(t, a, { skipUpdate: !0 }), await Pt(e, t, a), o && xe(e, i || "both"), u;
 }
 async function Jo(e, t) {
   if (re().id === "worldbook") {
@@ -2871,7 +2871,7 @@ async function ef(e, t, n, r, o, i = {}) {
     targetIdentifier: r
   }), await e.presetManager.savePreset(t, s, { skipUpdate: !0 }), await Pt(e, t, s), console.log(
     `成功移动 ${n.length} 个条目到${o === "top" ? "顶部" : o === "bottom" ? "底部" : "指定位置"}`
-  ), ve(e, i.side || "both");
+  ), xe(e, i.side || "both");
 }
 async function qa(e, t, n, r, o = {}) {
   const i = k();
@@ -3659,7 +3659,7 @@ function Od(e) {
 function gc(e, t, n) {
   var m;
   const r = k(), { isMobile: o, isSmallScreen: i } = Ge();
-  xe(), r("#pt-worldbook-edit-modal").remove(), r("#pt-worldbook-edit-modal-styles").remove();
+  fe(), r("#pt-worldbook-edit-modal").remove(), r("#pt-worldbook-edit-modal-styles").remove();
   const s = ((m = n == null ? void 0 : n.raw) == null ? void 0 : m.uid) ?? Number(n == null ? void 0 : n.identifier);
   if (!Number.isFinite(s)) {
     E.error("无法识别世界书条目的 UID，无法编辑");
@@ -4067,7 +4067,7 @@ function gc(e, t, n) {
         _.role = M;
       } else
         _.role = null;
-      await yw(t, v), g(), await ve(e);
+      await yw(t, v), g(), await xe(e);
     } catch (v) {
       console.error("保存世界书条目失败:", v), E.error("保存失败: " + v.message);
     } finally {
@@ -4223,7 +4223,7 @@ function Sw() {
 }
 function kw(e, t, n) {
   const r = k();
-  xe();
+  fe();
   const o = String(t ?? "").trim(), s = (Array.isArray(n) ? n : []).map($w).filter((d) => Number.isFinite(d));
   if (!o) {
     E.warning("请先选择世界书");
@@ -4315,7 +4315,7 @@ function kw(e, t, n) {
         let M = null;
         p === "constant" ? M = !0 : p === "keywords" && (M = !1), M !== null && (I.constant = M), h !== null && Number.isFinite(h) && (I.depth = h), v !== null && Number.isFinite(v) && (I.order = v), P && ((M !== null ? M : !!I.constant) ? b += 1 : I.key = _.slice()), A += 1;
       }
-      await vw(o, C), c(), await ve(e);
+      await vw(o, C), c(), await xe(e);
       const x = b ? `已批量更新 ${A} 个条目（其中 ${b} 个常驻条目未修改关键词）` : `已批量更新 ${A} 个条目`;
       E.success(x);
     } catch (p) {
@@ -4419,9 +4419,9 @@ async function Zo(e, t) {
         depth: 4,
         triggers: []
       };
-      l = { uid: d, ...me(u) }, a.entries[String(d)] = l;
+      l = { uid: d, ...he(u) }, a.entries[String(d)] = l;
     }
-    i || (l.disable = !0), await s.saveWorldInfo(o, a, !0), await ve(e, t || "both"), gc(e, o, {
+    i || (l.disable = !0), await s.saveWorldInfo(o, a, !0), await xe(e, t || "both"), gc(e, o, {
       identifier: String(l.uid),
       name: String(l.comment ?? ""),
       content: String(l.content ?? ""),
@@ -4477,7 +4477,7 @@ async function Di(e, t, n) {
         r("#preset-transfer-modal").remove();
         return;
       }
-      await ve(e, n || "both");
+      await xe(e, n || "both");
     } catch (w) {
       console.error("转移失败:", w), E.error("转移失败: " + w.message);
     }
@@ -4567,7 +4567,7 @@ ${y}`);
       o("#preset-transfer-modal").remove();
       return;
     }
-    await ve(e, n || "both");
+    await xe(e, n || "both");
   } catch (C) {
     console.error("转移失败:", C), E.error("转移失败: " + C.message);
   } finally {
@@ -4608,7 +4608,7 @@ async function Za(e, t, n, r, o) {
     if (!i)
       throw new Error(`无法获取预设 "${n}" 的数据`);
     const { targetData: s } = my(i, o, r);
-    await e.presetManager.savePreset(n, s, { skipUpdate: !0 }), await Pt(e, n, s), await ve(e, "right"), k()("#compare-modal").remove();
+    await e.presetManager.savePreset(n, s, { skipUpdate: !0 }), await Pt(e, n, s), await xe(e, "right"), k()("#compare-modal").remove();
     const { showCompareModal: l } = await Promise.resolve().then(() => bc);
     l(e);
   } catch (i) {
@@ -4707,7 +4707,7 @@ function Sf(e, t) {
 }
 function tl(e, t) {
   const n = k();
-  xe(), n("#confirm-dialog-modal").remove();
+  fe(), n("#confirm-dialog-modal").remove();
   const r = Y.getVars(), o = Tw(e), i = `
     <div id="confirm-dialog-modal" style="--pt-font-size:${r.fontSize};position:fixed;top:0;left:0;width:100vw;height:100vh;height:100dvh;height:calc(var(--pt-vh, 1vh) * 100);background:rgba(0,0,0,0.6);backdrop-filter:blur(8px);z-index:10010;display:flex;align-items:center;justify-content:center;padding:20px;padding-top:calc(20px + env(safe-area-inset-top));padding-bottom:calc(20px + env(safe-area-inset-bottom));animation:pt-fadeIn .2s ease-out">
         <div style="background:${r.bgColor};border-radius:16px;padding:24px;max-width:400px;width:90%;color:${r.textColor};box-shadow:0 10px 30px rgba(0,0,0,0.15);border:1px solid ${r.borderColor};animation:pt-slideUp .2s ease-out">
@@ -4738,7 +4738,7 @@ const _f = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
 }, Symbol.toStringTag, { value: "Module" }));
 function mc(e) {
   const t = k();
-  xe();
+  fe();
   const n = t("#left-preset").val(), r = t("#right-preset").val();
   if (!n || !r || n === r) {
     E.warning("请选择两个不同的预设进行比较");
@@ -5564,7 +5564,7 @@ async function $c(e) {
       insertPosition: null,
       autoEnable: s,
       displayMode: i
-    }), await ve(r.apiInfo), E.success(`已转移到目标世界书: ${o}`);
+    }), await xe(r.apiInfo), E.success(`已转移到目标世界书: ${o}`);
   } catch (s) {
     console.error("世界书转移失败:", s), E.error("转移失败: " + s.message);
   } finally {
@@ -5577,7 +5577,7 @@ function Dd(e, t = {}) {
   const r = k();
   return e === "left" ? String(r("#left-preset").val() ?? "").trim() : e === "right" ? String(r("#right-preset").val() ?? "").trim() : e === "single" ? String(window.singlePresetName ?? "").trim() : e === "favorites" ? String(window.ptFavoriteContainerName ?? "").trim() : "";
 }
-async function ve(e, t = "both") {
+async function xe(e, t = "both") {
   const n = k(), r = n("#left-preset").val(), o = n("#right-preset").val();
   if (!r && !o) {
     E.warning("请至少选择一个预设");
@@ -5732,13 +5732,13 @@ function Ot(e, t, n = {}) {
           return;
         }
         if (window.transferMode && (!window.transferMode.toSide || window.transferMode.toSide === N || window.transferMode.toSide === "any")) {
-          const F = parseInt(G.data("index")), X = G.attr("data-identifier"), ce = re(), be = String(G.closest(".pt-transfer-group-container").attr("data-group-id") ?? "").trim();
+          const F = parseInt(G.data("index")), X = G.attr("data-identifier"), ce = re(), ye = String(G.closest(".pt-transfer-group-container").attr("data-group-id") ?? "").trim();
           let ue = F;
           if ((ce == null ? void 0 : ce.id) !== "worldbook") {
             const Xe = N === "single" ? window.singlePresetName : r(`#${N}-preset`).val();
             ue = Fr(Xe, "include_disabled").findIndex((We) => We.identifier === X), ue < 0 && (ue = F);
           }
-          window.transferMode.targetGroupId = be, window.transferMode.targetIdentifier = String(X ?? "").trim(), Wi(
+          window.transferMode.targetGroupId = ye, window.transferMode.targetIdentifier = String(X ?? "").trim(), Wi(
             window.transferMode.apiInfo,
             window.transferMode.fromSide,
             N,
@@ -5747,7 +5747,7 @@ function Ot(e, t, n = {}) {
           return;
         }
         if (window.newEntryMode && window.newEntryMode.side === N) {
-          const F = parseInt(G.data("index")), X = G.attr("data-identifier"), ce = String(G.closest(".pt-transfer-group-container").attr("data-group-id") ?? "").trim(), be = N === "single" ? window.singlePresetName : r(`#${N}-preset`).val(), Xe = Fr(be, "include_disabled").findIndex((mt) => mt.identifier === X);
+          const F = parseInt(G.data("index")), X = G.attr("data-identifier"), ce = String(G.closest(".pt-transfer-group-container").attr("data-group-id") ?? "").trim(), ye = N === "single" ? window.singlePresetName : r(`#${N}-preset`).val(), Xe = Fr(ye, "include_disabled").findIndex((mt) => mt.identifier === X);
           window.newEntryMode.targetGroupId = ce, window.newEntryMode.targetIdentifier = String(X ?? "").trim(), Qa(window.newEntryMode.apiInfo, N, Xe >= 0 ? Xe : F);
           return;
         }
@@ -5772,7 +5772,7 @@ function Ot(e, t, n = {}) {
         E.error("无法获取API信息");
         return;
       }
-      const F = L.closest(".entry-item"), X = F.attr("data-identifier"), ce = String(F.closest(".pt-transfer-group-container").attr("data-group-id") ?? "").trim(), be = Fr(W, "include_disabled"), ue = X ? be.findIndex((We) => We.identifier === X) : G, Xe = {
+      const F = L.closest(".entry-item"), X = F.attr("data-identifier"), ce = String(F.closest(".pt-transfer-group-container").attr("data-group-id") ?? "").trim(), ye = Fr(W, "include_disabled"), ue = X ? ye.findIndex((We) => We.identifier === X) : G, Xe = {
         name: "新提示词",
         content: "",
         role: "system",
@@ -5797,7 +5797,7 @@ function Ot(e, t, n = {}) {
           targetIdentifier: String(X ?? "").trim()
         }
       ).then(() => {
-        E.success("已在此处新建空白条目"), ve(H, t);
+        E.success("已在此处新建空白条目"), xe(H, t);
       }).catch((We) => {
         console.error("在此处新建失败:", We), E.error("在此处新建失败: " + We.message);
       });
@@ -5886,7 +5886,7 @@ const kc = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
   commitWorldbookPickTarget: $c,
   displayEntries: Ot,
   getSelectedEntries: Et,
-  loadAndDisplayEntries: ve,
+  loadAndDisplayEntries: xe,
   loadDualPresetMode: Kf,
   loadSinglePresetMode: Vf,
   removeRenderedEntriesInPlace: qf,
@@ -5928,7 +5928,7 @@ const Jf = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
 }, Symbol.toStringTag, { value: "Module" }));
 function Qf() {
   const e = k();
-  xe();
+  fe();
   const t = Y.getVars();
   e("#find-replace-modal").remove();
   const n = `
@@ -6024,7 +6024,7 @@ async function ri(e, t) {
           n("#preset-transfer-modal").remove();
           return;
         }
-        qf(t, i) || ve(e, t);
+        qf(t, i) || xe(e, t);
       } catch (l) {
         console.error("删除失败:", l), E.error("删除失败: " + l.message);
       } finally {
@@ -6086,7 +6086,7 @@ function av(e) {
 }
 function tg(e, t, n, r = null, o = !1, i = null, s = null, a = "default", l = !1, c = null) {
   const d = k(), { isMobile: u, isSmallScreen: p, isPortrait: f } = Ge();
-  xe(), d("#edit-entry-modal").remove();
+  fe(), d("#edit-entry-modal").remove();
   const g = n.isNewEntry || !1, m = g ? "新建条目" : "编辑条目", h = Y.getVars(), w = g ? Su({ name: "新提示词" }) : ct(n), v = w.injection_position, _ = v == "relative" || v == null || v === "", P = v == "1" || v == "absolute", C = [
     { value: "relative", label: "相对", selected: _ },
     { value: "1", label: "聊天中", selected: P }
@@ -6421,7 +6421,7 @@ function rg(e, t, n, r = null, o = !1, i = null, s = "default", a = !1, l = null
           mc(e);
         }, 100));
       }
-      c("#preset-transfer-modal").length && (!u && i ? Yf(i, n, g) || ve(e, i) : ve(e, i || "both"));
+      c("#preset-transfer-modal").length && (!u && i ? Yf(i, n, g) || xe(e, i) : xe(e, i || "both"));
     } catch (f) {
       console.error(u ? "创建条目失败:" : "保存条目失败:", f), alert((u ? "创建失败: " : "保存失败: ") + f.message);
       const g = u ? "创建条目" : "保存";
@@ -6508,7 +6508,7 @@ function pv() {
   }
   if (e("#entries-container").is(":visible")) {
     const p = K();
-    p && ve(p);
+    p && xe(p);
   }
 }
 function uv() {
@@ -7646,7 +7646,7 @@ function hn({
   onUngroup: c
 } = {}) {
   const d = k(), u = Y.getVars();
-  xe(), Ic(e, t);
+  fe(), Ic(e, t);
   const p = d(`
     <div id="${e}" style="
       position: fixed; top: 0; left: 0; width: 100vw;
@@ -7701,7 +7701,7 @@ function hg({
   onDissolve: o
 } = {}) {
   const i = k(), s = Y.getVars();
-  xe(), Ic(e, t);
+  fe(), Ic(e, t);
   const a = i(`
     <div id="${t}" style="
       position: fixed; top: 0; left: 0; width: 100vw;
@@ -7742,7 +7742,7 @@ function zv({
   onToggleGrouping: i
 } = {}) {
   const s = k(), a = Y.getVars();
-  xe(), Ic(e, t);
+  fe(), Ic(e, t);
   const l = r ? "取消分组" : "显示分组", c = s(`
     <div id="${t}" style="
       position: fixed; top: 0; left: 0; width: 100vw;
@@ -7801,7 +7801,7 @@ async function ul(e) {
     }
     t("#batch-delete-modal").remove(), t("#batch-delete-modal-styles").remove(), t(`#${Lo}`).remove(), t(`#${Go}`).remove(), t(document).off("keydown.batch-delete");
   };
-  i(), o = !1, xe();
+  i(), o = !1, fe();
   const s = Y.getVars();
   t("body").append(
     dg({
@@ -8938,7 +8938,7 @@ function vr(e, t = {}) {
         stitchId: j,
         groupBefore: U.filter((B) => B.index < x).map((B) => B.anchor).reverse(),
         groupAfter: U.filter((B) => B.index > x).map((B) => B.anchor),
-        prompt: o ? ep(I) : me(I),
+        prompt: o ? ep(I) : he(I),
         enabled: !!(y != null && y.enabled),
         groupName: ex(s, S),
         groupOnlyStitches: !a.has(String(((C = (P = s == null ? void 0 : s.prompts) == null ? void 0 : P[S]) == null ? void 0 : C.groupId) ?? ""))
@@ -8971,7 +8971,7 @@ function vr(e, t = {}) {
       const S = Gt(y);
       S && (u.has(S) || _.push({
         stitchId: S,
-        prompt: o ? ep(y) : me(y)
+        prompt: o ? ep(y) : he(y)
       }));
     }
   }
@@ -9581,7 +9581,7 @@ function Sx(e) {
 }
 function kx({ targetName: e, targetData: t, candidates: n }) {
   const r = k(), o = q(), i = Y.getVars(), s = o.document;
-  r(`#${Do}`, s).remove();
+  fe(), r(`#${Do}`, s).remove();
   const a = (u, p, f = !1) => `
     <button id="${u}" type="button" style="
       border: 1px solid ${i.borderColor};
@@ -12013,7 +12013,7 @@ function bl(e) {
   t && typeof t == "object" && !Array.isArray(t) && Object.prototype.hasOwnProperty.call(t, "presetTransfer") && (delete t.presetTransfer, Object.keys(t).length === 0 && delete e.pt_meta), Object.values(e).forEach(bl);
 }
 function a0(e) {
-  const t = me(e);
+  const t = he(e);
   return bl(t), t;
 }
 async function l0() {
@@ -12156,7 +12156,7 @@ async function Wm(e) {
 }
 async function Fm(e, t, n, r) {
   const o = k(), i = Y.getVars(), s = zi("--SmartThemeEmColor", i.textColor);
-  return xe(), new Promise((a) => {
+  return fe(), new Promise((a) => {
     var g, m, h;
     const l = e.metadata.presetName, c = D(String(l ?? "")), d = Array.isArray((g = e == null ? void 0 : e.worldbooks) == null ? void 0 : g.items) && e.worldbooks.items.length > 0, u = ((h = (m = e == null ? void 0 : e.worldbooks) == null ? void 0 : m.items) == null ? void 0 : h.length) ?? 0, p = !!t || ((n == null ? void 0 : n.length) ?? 0) > 0 || ((r == null ? void 0 : r.length) ?? 0) > 0, f = `
       <div id="conflict-resolution-dialog" style="--pt-font-size: ${i.fontSize}; position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; height: 100dvh; height: calc(var(--pt-vh, 1vh) * 100); background: rgba(0, 0, 0, 0.5); backdrop-filter: blur(8px); z-index: 10003; display: flex; align-items: center; justify-content: center; padding: 20px; padding-top: calc(20px + env(safe-area-inset-top)); padding-bottom: calc(20px + env(safe-area-inset-bottom));">
@@ -12731,7 +12731,7 @@ function L0(e) {
 }
 async function ns() {
   if (ts) return;
-  ts = !0, xe(), Qm();
+  ts = !0, fe(), Qm();
   const e = k();
   e("head").append(`<style id="${Jm}">${I0()}</style>`);
   const t = `
@@ -13149,7 +13149,7 @@ function ss(e) {
   t && typeof t == "object" && !Array.isArray(t) && Object.prototype.hasOwnProperty.call(t, kl) && (delete t[kl], Object.keys(t).length === 0 && delete e[Sl]), Object.values(e).forEach(ss);
 }
 function s$(e) {
-  const t = me(e);
+  const t = he(e);
   return ss(t), t;
 }
 function a$(e) {
@@ -13781,7 +13781,7 @@ async function N$() {
       t.prototype.makeDraggable = function(...r) {
         const o = n.apply(this, r);
         try {
-          we(0);
+          ve(0);
         } catch {
         }
         return o;
@@ -13830,7 +13830,7 @@ function L$(e) {
   var t, n;
   return e.type === "childList" ? Array.from(e.addedNodes).some(kp) || Array.from(e.removedNodes).some(kp) : e.type === "attributes" ? e.attributeName === "data-pm-identifier" && ((t = e.target) == null ? void 0 : t.nodeType) === 1 && ((n = e.target) == null ? void 0 : n.tagName) === "LI" : !1;
 }
-function we(e = 150) {
+function ve(e = 150) {
   if (ft) {
     if (Mt && clearTimeout(Mt), e <= 0) {
       Mt = null, O$();
@@ -13846,8 +13846,8 @@ function Sh() {
   hi.length && (hi.forEach((e) => clearTimeout(e)), hi = []);
 }
 function _p() {
-  ft && (Sh(), we(0), [120, 420, 900, 1800].forEach((e) => {
-    hi.push(setTimeout(() => we(0), e));
+  ft && (Sh(), ve(0), [120, 420, 900, 1800].forEach((e) => {
+    hi.push(setTimeout(() => ve(0), e));
   }));
 }
 function kh() {
@@ -13888,7 +13888,7 @@ function G$() {
 }
 function R$() {
   k()(document).off("click.pt-entry-grouping-toggle").on("click.pt-entry-grouping-toggle", ".prompt-manager-toggle-action", () => {
-    we(0), setTimeout(() => we(0), 200);
+    ve(0), setTimeout(() => ve(0), 200);
   });
 }
 function Ip(e) {
@@ -13905,11 +13905,11 @@ function D$(e) {
 function W$() {
   const e = document.body;
   e && (wt && pi === e || (wt && (wt.disconnect(), wt = null, pi = null), wt = new MutationObserver((t) => {
-    ur || t.some(D$) && (we(0), setTimeout(() => we(0), 150));
+    ur || t.some(D$) && (ve(0), setTimeout(() => ve(0), 150));
   }), wt.observe(e, { childList: !0, subtree: !0 }), pi = e));
 }
 function yi() {
-  ft = !0, N$(), W$(), G$(), Y$(), Ws(), R$(), we(600), we(1800);
+  ft = !0, N$(), W$(), G$(), Y$(), Ws(), R$(), ve(600), ve(1800);
 }
 function Ws() {
   ot && (ot.disconnect(), ot = null, fo = null);
@@ -13919,7 +13919,7 @@ function Ws() {
     return;
   }
   ot = new MutationObserver((t) => {
-    ur || t.some(L$) && (t.some((r) => r.type !== "childList" ? !1 : Array.from(r.removedNodes).some(Sp) || Array.from(r.addedNodes).some(Sp)) ? (we(0), setTimeout(() => we(0), 150)) : we(150));
+    ur || t.some(L$) && (t.some((r) => r.type !== "childList" ? !1 : Array.from(r.removedNodes).some(Sp) || Array.from(r.addedNodes).some(Sp)) ? (ve(0), setTimeout(() => ve(0), 150)) : ve(150));
   }), ot.observe(e[0], {
     childList: !0,
     subtree: !0,
@@ -13942,7 +13942,7 @@ function Ws() {
     Gr = null;
     const o = String(((d = (c = n == null ? void 0 : n.item) == null ? void 0 : c.attr) == null ? void 0 : d.call(c, "data-pm-identifier")) ?? "").trim(), i = String((r == null ? void 0 : r.identifier) ?? o).trim(), s = String((r == null ? void 0 : r.presetName) ?? ((p = (u = V.API).getLoadedPresetName) == null ? void 0 : p.call(u)) ?? "").trim(), a = z$(n == null ? void 0 : n.item, t), l = gr();
     if (!i || !s) {
-      we(0);
+      ve(0);
       return;
     }
     setTimeout(async () => {
@@ -13954,7 +13954,7 @@ function Ws() {
           targetGroupId: a.targetGroupId,
           targetIdentifier: a.targetIdentifier
         }
-      ), we(0);
+      ), ve(0);
     }, 0);
   }), fo = e[0];
 }
@@ -13979,7 +13979,7 @@ function mr() {
         return;
       }
       Lu(t, a).then((h) => {
-        h.length > 0 && we(0);
+        h.length > 0 && ve(0);
       });
       const c = Ct(t, a), d = P$(t, a, c);
       if (c.length === 0) {
@@ -14016,7 +14016,7 @@ function mr() {
         return { ...h, memberIdentifiers: v, anchorIndex: _ };
       }).filter(Boolean).sort((h, w) => (h.anchorIndex ?? Number.MAX_SAFE_INTEGER) - (w.anchorIndex ?? Number.MAX_SAFE_INTEGER));
       if (m.length === 0) {
-        _a !== t && (_a = t, Ho = 0), Ho < 3 && (Ho += 1, setTimeout(() => we(0), 450), setTimeout(() => we(0), 1200)), yt();
+        _a !== t && (_a = t, Ho = 0), Ho < 3 && (Ho += 1, setTimeout(() => ve(0), 450), setTimeout(() => ve(0), 1200)), yt();
         return;
       }
       _a = null, Ho = 0;
@@ -14117,11 +14117,11 @@ function U$(e, { presetName: t, groupIndex: n, grouping: r }) {
           null,
           g,
           gr()
-        ), mr(), we(200), E.success("分组名称已更新"));
+        ), mr(), ve(200), E.success("分组名称已更新"));
       }
     });
   }), c.find(".pt-entry-group-delete-action").on("click", async () => {
-    Vo(), confirm("确定要解除这个分组吗？") && (await Hu(t, n, gr()), Rr(), mr(), we(200), E.success("分组已解除"));
+    Vo(), confirm("确定要解除这个分组吗？") && (await Hu(t, n, gr()), Rr(), mr(), ve(200), E.success("分组已解除"));
   }), setTimeout(() => {
     o(document).off("pointerdown.pt-entry-group-more-menu mousedown.pt-entry-group-more-menu click.pt-entry-group-more-menu").on("pointerdown.pt-entry-group-more-menu mousedown.pt-entry-group-more-menu click.pt-entry-group-more-menu", (g) => {
       o(g.target).closest(".pt-entry-group-more-menu, .pt-entry-group-more-btn").length || Vo();
@@ -14300,7 +14300,7 @@ function X$(e) {
         a,
         m,
         h
-      ), Rr(), mr(), we(200), E.success("分组已创建");
+      ), Rr(), mr(), ve(200), E.success("分组已创建");
     },
     onCancel: () => {
       Rr();
@@ -15634,7 +15634,7 @@ function RS() {
 }
 function Vh(e, t, n) {
   const r = k(), o = Y.getVars();
-  xe();
+  fe();
   const i = r(`
     <div class="entry-grouping-input-dialog" style="
       position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; height: 100dvh; height: calc(var(--pt-vh, 1vh) * 100);
@@ -15853,7 +15853,7 @@ function Ma(e) {
     a.has(c) || s.push(Xt(c));
   return { order: s, groups: o };
 }
-function he(e) {
+function be(e) {
   const t = e && typeof e == "object" ? e : {}, n = Ll(), r = t.prefs && typeof t.prefs == "object" ? t.prefs : {}, o = r.titles && typeof r.titles == "object" ? r.titles : {}, i = r.enabled && typeof r.enabled == "object" ? r.enabled : {}, s = typeof r.bootstrappedDefaultGroups == "boolean" ? r.bootstrappedDefaultGroups : !1, l = (r.mode === "flat" ? "flat" : "binding") === "flat" ? { bound: !1, unbound: !1 } : { bound: !0, unbound: !0 }, c = t.binding && typeof t.binding == "object" ? t.binding : t.bound || t.unbound ? { bound: t.bound, unbound: t.unbound } : n.binding;
   return {
     version: 4,
@@ -15909,25 +15909,25 @@ function Jh() {
     const e = VS();
     if (e) {
       const t = typeof e == "string" ? JSON.parse(e) : e && typeof e == "object" ? e : null;
-      if (t) return he(t);
+      if (t) return be(t);
     }
   } catch {
   }
   try {
     const e = US(Kh);
     if (!e) return Ll();
-    const t = JSON.parse(e), n = he(t);
+    const t = JSON.parse(e), n = be(t);
     return Xh(n), n;
   } catch {
     return Ll();
   }
 }
 function et(e) {
-  const t = he(e), n = Xh(t);
+  const t = be(e), n = Xh(t);
   return HS(Kh, JSON.stringify(t)), n;
 }
 function Tp(e, t) {
-  const n = he(e), r = (o) => {
+  const n = be(e), r = (o) => {
     const i = {};
     for (const [d, u] of Object.entries(o.groups || {})) {
       const p = Ys(u).filter((f) => t.has(f));
@@ -15960,7 +15960,7 @@ function Tp(e, t) {
   return n.binding.bound = r(n.binding.bound), n.binding.unbound = r(n.binding.unbound), n.flat = r(n.flat), n;
 }
 function Qh(e, t) {
-  const n = he(e), r = new Set(
+  const n = be(e), r = new Set(
     (Array.isArray(t) ? t : []).map((i) => String(i ?? "").trim()).filter(Boolean)
   );
   if (!r.size) return n;
@@ -15983,12 +15983,12 @@ function Qh(e, t) {
       return !1;
     });
   };
-  return o(n.binding.bound), o(n.binding.unbound), o(n.flat), he(n);
+  return o(n.binding.bound), o(n.binding.unbound), o(n.flat), be(n);
 }
 function KS(e, { worldbookNames: t, groupName: n, boundSet: r }) {
   const o = String(n ?? "").trim();
-  if (!o) return he(e);
-  let i = he(e);
+  if (!o) return be(e);
+  let i = be(e);
   const s = (Array.isArray(t) ? t : []).map((p) => String(p ?? "").trim()).filter(Boolean);
   if (!s.length) return i;
   i = Qh(i, s);
@@ -16017,12 +16017,12 @@ function KS(e, { worldbookNames: t, groupName: n, boundSet: r }) {
       return !!(g && (a.groups[g] || []).length > 0);
     }
     return !0;
-  }), he(i);
+  }), be(i);
 }
 function YS(e, t, n) {
   const r = String(n ?? "").trim();
-  if (!r) return he(e);
-  const o = he(e), i = t === "bound" ? o.binding.bound : t === "unbound" ? o.binding.unbound : t === "flat" ? o.flat : null;
+  if (!r) return be(e);
+  const o = be(e), i = t === "bound" ? o.binding.bound : t === "unbound" ? o.binding.unbound : t === "flat" ? o.flat : null;
   if (!i) return o;
   delete i.groups[r];
   const s = Xt(r);
@@ -16034,12 +16034,12 @@ function YS(e, t, n) {
       return !!(c && c !== r && (i.groups[c] || []).length > 0);
     }
     return !0;
-  }), s && (i.order = i.order.filter((a) => a !== s)), he(o);
+  }), s && (i.order = i.order.filter((a) => a !== s)), be(o);
 }
 function qS(e, t, n, r) {
   const o = String(n ?? "").trim(), i = String(r ?? "").trim();
-  if (!o || !i || o === i) return he(e);
-  const s = he(e), a = t === "bound" ? s.binding.bound : t === "unbound" ? s.binding.unbound : t === "flat" ? s.flat : null;
+  if (!o || !i || o === i) return be(e);
+  const s = be(e), a = t === "bound" ? s.binding.bound : t === "unbound" ? s.binding.unbound : t === "flat" ? s.flat : null;
   if (!a) return s;
   const l = Array.isArray(a.groups[o]) ? a.groups[o] : [];
   if (!l.length) return s;
@@ -16060,7 +16060,7 @@ function qS(e, t, n, r) {
   });
   for (const [p, f] of Object.entries(a.groups || {}))
     (!f || !f.length) && delete a.groups[p];
-  return he(s);
+  return be(s);
 }
 const un = /* @__PURE__ */ new WeakMap(), Mp = /* @__PURE__ */ new WeakMap(), Ba = /* @__PURE__ */ new WeakMap(), ds = /* @__PURE__ */ new WeakMap(), Gl = "pt-worldbook-grouping-ui-styles", XS = "470px", ps = "pt-world-editor-dropdown";
 function Qr(e) {
@@ -16282,10 +16282,10 @@ async function eb(e) {
         m.set(J, Q), h.push(J);
       }
     }
-    let w = he(Jh());
-    const v = ({ groupKey: Q, title: J, count: ne, children: se, expanded: fe }) => {
-      const ye = document.createElement("li");
-      ye.className = "select2-results__option select2-results__option--group pt-wb-group pt-wb-subgroup", ye.setAttribute("role", "group"), ye.setAttribute("aria-label", J), ye.setAttribute("data-pt-level", "group"), ye.setAttribute("data-pt-group", Q), ye.setAttribute("data-pt-collapsible", "1");
+    let w = be(Jh());
+    const v = ({ groupKey: Q, title: J, count: ne, children: se, expanded: ge }) => {
+      const we = document.createElement("li");
+      we.className = "select2-results__option select2-results__option--group pt-wb-group pt-wb-subgroup", we.setAttribute("role", "group"), we.setAttribute("aria-label", J), we.setAttribute("data-pt-level", "group"), we.setAttribute("data-pt-group", Q), we.setAttribute("data-pt-collapsible", "1");
       const _e = document.createElement("strong");
       _e.className = "select2-results__group";
       const Pe = document.createElement("span");
@@ -16293,9 +16293,9 @@ async function eb(e) {
       const ta = document.createElement("span");
       ta.className = "pt-wb-group-count", ta.textContent = `(${ne})`, _e.appendChild(Pe), _e.appendChild(ta);
       const _r = document.createElement("ul");
-      _r.className = "select2-results__options select2-results__options--nested", _r.setAttribute("role", "none"), ye.classList.toggle("is-expanded", fe), _r.style.display = fe ? "" : "none";
+      _r.className = "select2-results__options select2-results__options--nested", _r.setAttribute("role", "none"), we.classList.toggle("is-expanded", ge), _r.style.display = ge ? "" : "none";
       for (const Db of se) _r.appendChild(Db);
-      return ye.appendChild(_e), ye.appendChild(_r), ye;
+      return we.appendChild(_e), we.appendChild(_r), we;
     }, _ = "g:", P = "w:", C = (Q) => {
       const J = String(Q ?? "").trim();
       return J ? J.startsWith(_) ? { type: "group", value: J.slice(_.length).trim() } : J.startsWith(P) ? { type: "item", value: J.slice(P.length).trim() } : { type: "unknown", value: J } : { type: "empty", value: "" };
@@ -16306,27 +16306,27 @@ async function eb(e) {
     for (const [Q, J] of Object.entries(b)) {
       const ne = String(Q ?? "").trim();
       if (!ne || B.has(ne)) continue;
-      const se = (Array.isArray(J) ? J : []).map((fe) => String(fe ?? "").trim()).filter((fe) => m.has(fe));
+      const se = (Array.isArray(J) ? J : []).map((ge) => String(ge ?? "").trim()).filter((ge) => m.has(ge));
       if (se.length) {
         G[ne] = se;
-        for (const fe of se) N.add(fe);
+        for (const ge of se) N.add(ge);
       }
     }
     const W = ({ groupNames: Q, shouldKeep: J }) => {
       const ne = [], se = /* @__PURE__ */ new Set();
-      for (const fe of Q) {
-        const ye = b[fe];
-        if (Array.isArray(ye))
-          for (const _e of ye) {
+      for (const ge of Q) {
+        const we = b[ge];
+        if (Array.isArray(we))
+          for (const _e of we) {
             const Pe = String(_e ?? "").trim();
             !Pe || se.has(Pe) || !m.has(Pe) || N.has(Pe) || J(Pe) && (se.add(Pe), ne.push(Pe));
           }
       }
       return { merged: ne, seen: se };
     }, H = ({ isBound: Q, enabled: J }) => {
-      var ye;
+      var we;
       if (!J) return [];
-      const ne = Q ? [M, S, I, z] : [z, I, S, M], { merged: se, seen: fe } = W({
+      const ne = Q ? [M, S, I, z] : [z, I, S, M], { merged: se, seen: ge } = W({
         groupNames: ne,
         shouldKeep: (_e) => {
           var Pe;
@@ -16334,35 +16334,35 @@ async function eb(e) {
         }
       });
       for (const _e of h)
-        !_e || fe.has(_e) || N.has(_e) || !!((ye = i == null ? void 0 : i.has) != null && ye.call(i, _e)) !== Q || (fe.add(_e), se.push(_e));
+        !_e || ge.has(_e) || N.has(_e) || !!((we = i == null ? void 0 : i.has) != null && we.call(i, _e)) !== Q || (ge.add(_e), se.push(_e));
       return se;
     }, F = H({ isBound: !1, enabled: U }), X = H({ isBound: !0, enabled: j });
     F.length && (G[z] = F), X.length && (G[M] = X);
-    const ce = new Set([z, M, I, S].filter(Boolean)), be = /* @__PURE__ */ new Set();
+    const ce = new Set([z, M, I, S].filter(Boolean)), ye = /* @__PURE__ */ new Set();
     for (const Q of Object.values(G))
-      for (const J of Q) be.add(J);
-    const ue = h.filter((Q) => !be.has(Q)), Xe = /* @__PURE__ */ new Set(), mt = /* @__PURE__ */ new Set(), We = [], Rb = Array.isArray(A.order) ? A.order : [];
+      for (const J of Q) ye.add(J);
+    const ue = h.filter((Q) => !ye.has(Q)), Xe = /* @__PURE__ */ new Set(), mt = /* @__PURE__ */ new Set(), We = [], Rb = Array.isArray(A.order) ? A.order : [];
     for (const Q of Rb) {
       const J = C(Q);
       if (J.type === "group") {
         const ne = L(J.value), se = G[ne];
         if (!ne || !se || !se.length || Xe.has(ne)) continue;
         Xe.add(ne);
-        const fe = encodeURIComponent(ne), ye = l || (s.groupExpanded.has(fe) ? s.groupExpanded.get(fe) : !1);
+        const ge = encodeURIComponent(ne), we = l || (s.groupExpanded.has(ge) ? s.groupExpanded.get(ge) : !1);
         We.push(
           v({
-            groupKey: fe,
+            groupKey: ge,
             title: ne,
             count: se.length,
             children: se.map((_e) => m.get(_e)).filter(Boolean),
-            expanded: ye
+            expanded: we
           })
         );
         continue;
       }
       if (J.type === "item") {
         const ne = String(J.value ?? "").trim();
-        if (!ne || mt.has(ne) || be.has(ne)) continue;
+        if (!ne || mt.has(ne) || ye.has(ne)) continue;
         const se = m.get(ne);
         if (!se) continue;
         mt.add(ne), We.push(se);
@@ -16394,10 +16394,10 @@ async function eb(e) {
       Q.preventDefault(), Q.stopPropagation();
       const J = t(this).closest(".pt-wb-group"), ne = String(J.attr("data-pt-level") ?? ""), se = String(J.attr("data-pt-group") ?? "");
       if (!ne || !se || Bp() || String(J.attr("data-pt-collapsible") ?? "") !== "1") return;
-      const fe = !J.hasClass("is-expanded");
-      J.toggleClass("is-expanded", fe), J.children("ul.select2-results__options--nested").first().css("display", fe ? "" : "none");
-      const ye = Qr(e);
-      ne === "group" && ye.groupExpanded.set(se, fe);
+      const ge = !J.hasClass("is-expanded");
+      J.toggleClass("is-expanded", ge), J.children("ul.select2-results__options--nested").first().css("display", ge ? "" : "none");
+      const we = Qr(e);
+      ne === "group" && we.groupExpanded.set(se, ge);
     });
   } finally {
     c && c.observe(n[0], { childList: !0, subtree: !0 });
@@ -17673,7 +17673,7 @@ async function Yl(e, t) {
   var I;
   const n = k();
   if (n(`#${Ti}`).length) return;
-  xe();
+  fe();
   let r = null;
   try {
     const { getPresetDataFromManager: M } = await Promise.resolve().then(() => ho), z = Kk();
@@ -18196,7 +18196,7 @@ async function i1({ apiInfo: e, context: t, wrapperSelector: n, searchTerm: r, i
             autoEnable: y,
             displayMode: Fp(t)
           });
-        await ve(e), E.success(`已转移到目标${s.ui.containerLabel}: ${S}`);
+        await xe(e), E.success(`已转移到目标${s.ui.containerLabel}: ${S}`);
       } catch (y) {
         console.error("全局搜索转移失败:", y), E.error("转移失败: " + y.message);
       }
@@ -18446,7 +18446,7 @@ function a1(e) {
 function l1(e) {
   var c, d;
   const t = k(), n = q(), r = Y.getVars();
-  t(`#${Rn}`).remove();
+  fe(), t(`#${Rn}`).remove();
   const o = ((c = e == null ? void 0 : e.local) == null ? void 0 : c.version) || "?", i = ((d = e == null ? void 0 : e.remote) == null ? void 0 : d.version) || "?", s = D(a1(e)), a = `
     <div id="${Rn}" style="
       --pt-font-size: ${r.fontSize};
@@ -18834,7 +18834,7 @@ function Zp({ bucketId: e, groupName: t, members: n }) {
 }
 function y1({ worldbookNames: e, boundSet: t, groupState: n }) {
   var L, G;
-  const r = he(n), o = "flat", i = r.flat || { order: [], groups: {} }, s = Array.isArray(e) ? e : [], a = [], l = /* @__PURE__ */ new Set();
+  const r = be(n), o = "flat", i = r.flat || { order: [], groups: {} }, s = Array.isArray(e) ? e : [], a = [], l = /* @__PURE__ */ new Set();
   for (const N of s) {
     const W = String(N ?? "").trim();
     !W || l.has(W) || (l.add(W), a.push(W));
@@ -18857,8 +18857,8 @@ function y1({ worldbookNames: e, boundSet: t, groupState: n }) {
     for (const X of N) {
       const ce = v[X];
       if (Array.isArray(ce))
-        for (const be of ce) {
-          const ue = String(be ?? "").trim();
+        for (const ye of ce) {
+          const ue = String(ye ?? "").trim();
           !ue || F.has(ue) || !c.has(ue) || x.has(ue) || W(ue) && (F.add(ue), H.push(ue));
         }
     }
@@ -18868,13 +18868,13 @@ function y1({ worldbookNames: e, boundSet: t, groupState: n }) {
     if (!W) return [];
     const H = N ? [g, p, f, m] : [m, f, p, g], { merged: F, seen: X } = y({
       groupNames: H,
-      shouldKeep: (be) => {
+      shouldKeep: (ye) => {
         var ue;
-        return !!((ue = t == null ? void 0 : t.has) != null && ue.call(t, be)) === N;
+        return !!((ue = t == null ? void 0 : t.has) != null && ue.call(t, ye)) === N;
       }
     });
-    for (const be of a)
-      !be || X.has(be) || x.has(be) || !!((ce = t == null ? void 0 : t.has) != null && ce.call(t, be)) !== N || (X.add(be), F.push(be));
+    for (const ye of a)
+      !ye || X.has(ye) || x.has(ye) || !!((ce = t == null ? void 0 : t.has) != null && ce.call(t, ye)) !== N || (X.add(ye), F.push(ye));
     return F;
   }, I = S({ isBound: !1, enabled: w }), M = S({ isBound: !0, enabled: h });
   I.length && (_[m] = I), M.length && (_[g] = M);
@@ -18919,7 +18919,7 @@ async function w1() {
     }
     e("#batch-delete-modal").remove(), e("#batch-delete-modal-styles").remove(), e(`#${Tr}`).remove(), e(`#${Mr}`).remove(), e(document).off("keydown.batch-delete");
   };
-  r(), t = !1, xe();
+  r(), t = !1, fe();
   const o = Y.getVars();
   e("body").append(
     dg({
@@ -18928,7 +18928,7 @@ async function w1() {
   );
   const i = pg(o);
   e("head").append(`<style id="batch-delete-modal-styles">${i}</style>`);
-  let s = [], a = /* @__PURE__ */ new Set(), l = he(Jh());
+  let s = [], a = /* @__PURE__ */ new Set(), l = be(Jh());
   const c = /* @__PURE__ */ new Set(), d = () => !!String(e("#preset-search").val() ?? "").trim(), u = () => {
     e("#preset-list .pt-wb-subgroup").each(function() {
       const b = String(e(this).attr("data-pt-sub") ?? "");
@@ -19060,7 +19060,7 @@ async function w1() {
     b.preventDefault(), b.stopPropagation();
     const x = e(this).closest(".pt-wb-top-group"), y = String(x.attr("data-pt-top") ?? "");
     if (!y) return;
-    const S = he(l), I = ((U = S.prefs) == null ? void 0 : U.titles) ?? {}, M = ((B = S.prefs) == null ? void 0 : B.enabled) ?? { bound: !0, unbound: !0 }, z = y === "bound" ? I.bound : y === "unbound" ? I.unbound : "", j = y === "bound" ? M.bound !== !1 : y === "unbound" ? M.unbound !== !1 : !0;
+    const S = be(l), I = ((U = S.prefs) == null ? void 0 : U.titles) ?? {}, M = ((B = S.prefs) == null ? void 0 : B.enabled) ?? { bound: !0, unbound: !0 }, z = y === "bound" ? I.bound : y === "unbound" ? I.unbound : "", j = y === "bound" ? M.bound !== !1 : y === "unbound" ? M.unbound !== !1 : !0;
     zv({
       dialogId: Tr,
       actionsDialogId: Mr,
@@ -19180,13 +19180,13 @@ ${M.join(`
     isSearchActive: d,
     onBucketOrderChange: ({ bucketId: b, order: x }) => {
       if (!b || !Array.isArray(x)) return;
-      l = he(l);
+      l = be(l);
       const y = P(b);
       y && (y.order = x.slice(), et(l));
     },
     onGroupItemOrderChange: ({ bucketId: b, groupName: x, itemOrder: y }) => {
       if (!b || !x || !Array.isArray(y)) return;
-      l = he(l);
+      l = be(l);
       const S = P(b);
       S && ((!S.groups || typeof S.groups != "object") && (S.groups = {}), S.groups[x] = y.slice(), et(l));
     }
@@ -19199,7 +19199,7 @@ ${M.join(`
     throw console.error("批量管理世界书加载失败:", b), r(), b;
   }
 }
-let ge = null, Wt = null, mn = null, Bi = 0, zt = 0;
+let me = null, Wt = null, mn = null, Bi = 0, zt = 0;
 function $b() {
   Wt && (clearInterval(Wt), Wt = null), mn && (clearTimeout(mn), mn = null);
 }
@@ -19240,7 +19240,7 @@ function v1(e) {
 }
 function eu(e) {
   const t = e || q().document, n = k();
-  $b(), Tc(), qi(), Ki(), n && (n("#preset-transfer-modal").removeClass("pt-dragging"), n(t).off(".presetTransferDrag")), ge = null;
+  $b(), Tc(), qi(), Ki(), n && (n("#preset-transfer-modal").removeClass("pt-dragging"), n(t).off(".presetTransferDrag")), me = null;
 }
 function Sb(e) {
   const t = k();
@@ -19253,9 +19253,9 @@ function Sb(e) {
   const o = t("#entries-container");
   if (!o.length) return;
   function i() {
-    if (!ge || ge.started) return;
-    ge.started = !0, mn && (clearTimeout(mn), mn = null);
-    const { apiInfo: l, side: c, itemElement: d } = ge, u = Eg({
+    if (!me || me.started) return;
+    me.started = !0, mn && (clearTimeout(mn), mn = null);
+    const { apiInfo: l, side: c, itemElement: d } = me, u = Eg({
       apiInfo: l,
       side: c,
       itemElement: d
@@ -19267,13 +19267,13 @@ function Sb(e) {
     t("#preset-transfer-modal").addClass("pt-dragging"), Ag(d, u.dragEntries.length, Bi, zt), navigator.vibrate && navigator.vibrate(50);
   }
   function s(l) {
-    if (!ge || l.pointerId != null && l.pointerId !== ge.pointerId)
+    if (!me || l.pointerId != null && l.pointerId !== me.pointerId)
       return;
     Bi = l.clientX, zt = l.clientY;
-    const c = l.clientX - ge.startX, d = l.clientY - ge.startY, u = c * c + d * d, p = 4 * 4;
-    if (u > 10 * 10 && (ge.moved = !0), !ge.started)
+    const c = l.clientX - me.startX, d = l.clientY - me.startY, u = c * c + d * d, p = 4 * 4;
+    if (u > 10 * 10 && (me.moved = !0), !me.started)
       if (u > p)
-        if (ge.isTouch) {
+        if (me.isTouch) {
           eu(r);
           return;
         } else
@@ -19285,11 +19285,11 @@ function Sb(e) {
     Ec(f), Is(f), v1(f);
   }
   async function a(l) {
-    if (!ge || l.pointerId != null && l.pointerId !== ge.pointerId)
+    if (!me || l.pointerId != null && l.pointerId !== me.pointerId)
       return;
     t(r).off("pointermove.presetTransferDrag pointerup.presetTransferDrag pointercancel.presetTransferDrag"), $b();
-    const d = ge.started, u = ge.isTouch && !ge.moved;
-    if (ge = null, !d || u) {
+    const d = me.started, u = me.isTouch && !me.moved;
+    if (me = null, !d || u) {
       t("#preset-transfer-modal").removeClass("pt-dragging"), Tc(), qi(), Ki(), Yi();
       return;
     }
@@ -19312,7 +19312,7 @@ function Sb(e) {
       return;
     Bi = l.clientX, zt = l.clientY;
     const p = l.pointerType === "touch" || l.pointerType === "pen";
-    ge = {
+    me = {
       apiInfo: e,
       side: u,
       itemElement: l.currentTarget,
@@ -19322,7 +19322,7 @@ function Sb(e) {
       started: !1,
       isTouch: p
     }, p && (mn = setTimeout(() => {
-      ge && !ge.started && i();
+      me && !me.started && i();
     }, 500)), t(r).off("pointermove.presetTransferDrag pointerup.presetTransferDrag pointercancel.presetTransferDrag").on("pointermove.presetTransferDrag", s).on("pointerup.presetTransferDrag pointercancel.presetTransferDrag", a);
   });
 }
@@ -19803,7 +19803,7 @@ function Cb(e, t) {
     b.is("#left-preset");
     const x = b.val();
     b.data("previous-value"), i.prop("disabled", !r.val() && !o.val()), f(), Mi(), x && Zi(x), x && Zi(x), b.data("previous-value", x);
-  }), i.on("click", () => ve(e)), n("#pt-stitch-from-worldbook").on("click", () => A1(K() || e)), n("#pt-version-move-manual").on("click", () => {
+  }), i.on("click", () => xe(e)), n("#pt-stitch-from-worldbook").on("click", () => A1(K() || e)), n("#pt-version-move-manual").on("click", () => {
     var y, S;
     const b = K() || e, x = n("#left-preset").val() || n("#right-preset").val();
     om(b, x || (((S = (y = V.API).getLoadedPresetName) == null ? void 0 : S.call(y)) ?? null));
@@ -19842,7 +19842,7 @@ function Cb(e, t) {
   let v;
   n("#left-display-mode, #right-display-mode, #single-display-mode").on("change", function() {
     n(this), Mi(), clearTimeout(v), v = setTimeout(() => {
-      ve(e);
+      xe(e);
     }, 150);
   }), n("#auto-close-modal, #auto-enable-entry").on("change", Mi), t.on("remove.ptSearchSettings", () => {
     n(document).off("click.ptSearchSettings");
@@ -20006,7 +20006,7 @@ ${a}`;
   // 显示预览界面
   showPreviewModal(e, t) {
     const n = k(), r = Y.getVars();
-    xe();
+    fe();
     try {
       const o = ee(e, t), i = this.previewPresetEffect(o);
       n("#preview-modal").remove();
@@ -20137,7 +20137,7 @@ async function P1({ adapterKey: e = "preset" } = {}) {
     return;
   }
   const o = k(), { isMobile: i, isSmallScreen: s, isPortrait: a } = Ge();
-  xe();
+  fe();
   const l = (v) => `
         <button type="button" class="pt-favorites-btn" data-pt-fav-context="${v}" title="收藏条目">
             ${Ef()}
@@ -20671,10 +20671,10 @@ function tc(e) {
   const t = [], n = qe(e);
   return (Array.isArray(n == null ? void 0 : n.runs) ? n.runs : []).forEach((o, i) => {
     const s = {
-      prevAnchor: me((o == null ? void 0 : o.prevAnchor) ?? null),
-      nextAnchor: me((o == null ? void 0 : o.nextAnchor) ?? null),
-      prevAnchors: me(Array.isArray(o == null ? void 0 : o.prevAnchors) ? o.prevAnchors : []),
-      nextAnchors: me(Array.isArray(o == null ? void 0 : o.nextAnchors) ? o.nextAnchors : []),
+      prevAnchor: he((o == null ? void 0 : o.prevAnchor) ?? null),
+      nextAnchor: he((o == null ? void 0 : o.nextAnchor) ?? null),
+      prevAnchors: he(Array.isArray(o == null ? void 0 : o.prevAnchors) ? o.prevAnchors : []),
+      nextAnchors: he(Array.isArray(o == null ? void 0 : o.nextAnchors) ? o.nextAnchors : []),
       prevAnchorSourceIndex: Number.isFinite(o == null ? void 0 : o.prevAnchorSourceIndex) ? o.prevAnchorSourceIndex : -1,
       nextAnchorSourceIndex: Number.isFinite(o == null ? void 0 : o.nextAnchorSourceIndex) ? o.nextAnchorSourceIndex : -1,
       startSourceIndex: Number.isFinite(o == null ? void 0 : o.startSourceIndex) ? o.startSourceIndex : -1,
@@ -20688,7 +20688,7 @@ function tc(e) {
         name: u,
         nameKey: At(u),
         kind: "run",
-        prompt: me((l == null ? void 0 : l.prompt) ?? {}),
+        prompt: he((l == null ? void 0 : l.prompt) ?? {}),
         enabled: (l == null ? void 0 : l.enabled) === !0,
         runMeta: s,
         runKey: a
@@ -20706,17 +20706,17 @@ function D1(e, t) {
   let r = null, o = "";
   return t.forEach((i) => {
     i.kind === "run" && ((!r || i.runKey !== o) && (r = {
-      ...i.runMeta ? me(i.runMeta) : {},
+      ...i.runMeta ? he(i.runMeta) : {},
       stitches: []
     }, n.runs.push(r), o = i.runKey), r.stitches.push({
       stitchId: i.stitchId,
-      prompt: me(i.prompt),
+      prompt: he(i.prompt),
       enabled: i.enabled === !0
     }));
   }), n.runs = n.runs.filter((i) => Array.isArray(i.stitches) && i.stitches.length > 0), qe(n);
 }
 function W1(e, t) {
-  const n = new Set(t), r = me(qe(e) ?? {});
+  const n = new Set(t), r = he(qe(e) ?? {});
   return r.runs = (Array.isArray(r.runs) ? r.runs : []).map((o, i) => {
     const s = (Array.isArray(o == null ? void 0 : o.stitches) ? o.stitches : []).filter((a, l) => {
       const c = zb(a, `run:${i}:${l}`);
@@ -20726,11 +20726,11 @@ function W1(e, t) {
   }).filter((o) => Array.isArray(o.stitches) && o.stitches.length > 0), r.uninserted = [], qe(r);
 }
 function Id(e, t, n = {}) {
-  const r = tc(e == null ? void 0 : e.patch), o = tc(t == null ? void 0 : t.patch), i = r.map((a) => me(a));
+  const r = tc(e == null ? void 0 : e.patch), o = tc(t == null ? void 0 : t.patch), i = r.map((a) => he(a));
   for (const a of o) {
     const l = String((a == null ? void 0 : a.stitchId) ?? "").trim(), c = String((a == null ? void 0 : a.nameKey) ?? "").trim();
     let d = -1;
-    l && (d = i.findIndex((u) => String((u == null ? void 0 : u.stitchId) ?? "").trim() === l)), d === -1 && c && (d = i.findIndex((u) => String((u == null ? void 0 : u.nameKey) ?? "").trim() === c)), d >= 0 ? i[d] = me(a) : i.push(me(a));
+    l && (d = i.findIndex((u) => String((u == null ? void 0 : u.stitchId) ?? "").trim() === l)), d === -1 && c && (d = i.findIndex((u) => String((u == null ? void 0 : u.nameKey) ?? "").trim() === c)), d >= 0 ? i[d] = he(a) : i.push(he(a));
   }
   const s = qe(D1((e == null ? void 0 : e.patch) ?? (t == null ? void 0 : t.patch), i));
   return {
@@ -20748,7 +20748,7 @@ function F1(e, t = Date.now()) {
   if (!n) return null;
   const r = qe(e.patch), o = Be(r);
   return !r || o === 0 ? null : {
-    ...me(e),
+    ...he(e),
     schema: Number.isFinite(e == null ? void 0 : e.schema) ? e.schema : Es,
     normalizedBase: n,
     presetName: String((e == null ? void 0 : e.presetName) ?? "").trim() || n,
@@ -21049,7 +21049,7 @@ async function J1(e, t, n, r) {
     return;
   }
   const l = {
-    ...me(t),
+    ...he(t),
     presetName: o,
     version: i != null && i.version ? String(i.version) : "",
     updatedAt: Date.now(),
@@ -21101,9 +21101,9 @@ async function Q1(e) {
     return;
   }
   const n = k();
-  xe(), Lt();
+  fe(), Lt();
   const r = {
-    ...me(t),
+    ...he(t),
     patch: qe(t.patch)
   }, o = Y.getVars(), { isMobile: i } = Ge(), s = "calc(var(--pt-font-size) * 1.125)", a = "calc(var(--pt-font-size) * 0.875)", l = "calc(var(--pt-font-size) * 0.8125)", c = `
     ${Y.getModalBaseStyles()}

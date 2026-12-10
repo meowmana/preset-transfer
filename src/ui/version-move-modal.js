@@ -1,4 +1,4 @@
-import { escapeAttr, escapeHtml, getJQuery, getParentWindow } from '../core/utils.js';
+import { ensureViewportCssVars, escapeAttr, escapeHtml, getJQuery, getParentWindow } from '../core/utils.js';
 import { diffText } from '../preset/text-diff.js';
 import { CommonStyles } from '../styles/common-styles.js';
 
@@ -50,6 +50,7 @@ function showVersionMoveModal({ targetName, targetData, candidates }) {
   const parentWindow = getParentWindow();
   const vars = CommonStyles.getVars();
   const doc = parentWindow.document;
+  ensureViewportCssVars();
 
   $(`#${MODAL_ID}`, doc).remove();
 
